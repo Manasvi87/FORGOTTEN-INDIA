@@ -1422,236 +1422,215 @@ a {
 }
 
 /* ==================== FRONT-VIEW BOOK TO LOTUS LOADING SPLASH ==================== */
+.app-shell--splash-active .brand-lotus {
+  opacity: 0;
+}
+
+.brand-lotus {
+  transition: transform 0.2s ease, filter 0.2s ease, opacity 0.15s ease;
+}
+
 .splash-overlay {
   position: fixed;
   inset: 0;
   z-index: 9999;
-  background-color: var(--paper);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  opacity: 1;
-  transition: opacity 0.45s ease;
-}
-
-.splash-overlay--fading {
-  opacity: 0;
   pointer-events: none;
 }
 
+.splash-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: var(--paper);
+  opacity: 1;
+  transition: opacity 0.65s ease;
+}
+
+.splash-overlay--flying .splash-backdrop {
+  opacity: 0;
+}
+
 .splash-logo-stage {
-  width: clamp(190px, 28vw, 270px);
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  width: 220px;
   display: flex;
   align-items: center;
   justify-content: center;
+  transform-origin: center center;
+  transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
 }
 
 .splash-book-lotus-svg {
   width: 100%;
   height: auto;
   overflow: visible;
-  filter: drop-shadow(0 8px 24px rgba(74, 29, 63, 0.14));
+  filter: drop-shadow(0 8px 22px rgba(74, 29, 63, 0.14));
+  transition: filter 0.65s ease;
 }
 
-.bl-closed-spine {
-  animation: bl-spine-open 1.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+.splash-book-lotus-svg--gold {
+  filter: drop-shadow(0 1px 6px rgba(252, 230, 166, 0.28));
 }
 
-.bl-center-petal {
-  animation: bl-center-bloom 1.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+.bl-front-book {
+  animation: bl-book-fade 1.85s ease forwards;
 }
 
-.bl-inner-left {
-  animation: bl-fold-inner-left 1.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+.bl-top-cover-lid {
+  animation: bl-top-lid-lift 1.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
-.bl-inner-right {
-  animation: bl-fold-inner-right 1.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+.bl-cradle-line {
+  animation: bl-cradle-appear 1.85s ease forwards;
 }
 
-.bl-mid-left {
-  animation: bl-fold-mid-left 1.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+.bl-pop-center {
+  animation: bl-pop-petal 1.85s cubic-bezier(0.34, 1.45, 0.64, 1) forwards;
 }
 
-.bl-mid-right {
-  animation: bl-fold-mid-right 1.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+.bl-pop-inner-left,
+.bl-pop-inner-right {
+  animation: bl-pop-petal-inner 1.85s cubic-bezier(0.34, 1.45, 0.64, 1) forwards;
 }
 
-.bl-outer-left {
-  animation: bl-fold-outer-left 1.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+.bl-pop-mid-left,
+.bl-pop-mid-right {
+  animation: bl-pop-petal-mid 1.85s cubic-bezier(0.34, 1.45, 0.64, 1) forwards;
 }
 
-.bl-outer-right {
-  animation: bl-fold-outer-right 1.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+.bl-pop-outer-left,
+.bl-pop-outer-right {
+  animation: bl-pop-petal-outer 1.85s cubic-bezier(0.34, 1.45, 0.64, 1) forwards;
 }
 
-.bl-cradle-base {
-  animation: bl-cradle-widen 1.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-
-@keyframes bl-spine-open {
+@keyframes bl-top-lid-lift {
   0%,
-  20% {
+  16% {
+    transform: translateY(0) scaleY(1) scaleX(1);
     opacity: 1;
-    transform: scaleX(1) scaleY(1);
   }
-  42% {
-    opacity: 0.72;
-    transform: scaleX(1.32) scaleY(0.96);
-  }
-  62%,
-  100% {
-    opacity: 0;
-    transform: scaleX(1.65) scaleY(0.9);
-  }
-}
-
-@keyframes bl-center-bloom {
-  0%,
-  22% {
-    opacity: 0.25;
-    transform: scaleX(0.32) scaleY(0.94);
+  38% {
+    transform: translateY(-28px) scaleY(2.2) scaleX(0.95);
+    opacity: 0.96;
   }
   58% {
-    opacity: 0.95;
-    transform: scaleX(0.94) scaleY(1.01);
+    transform: translateY(-48px) scaleY(0.45) scaleX(0.88);
+    opacity: 0.3;
   }
-  84%,
+  72%,
   100% {
-    opacity: 1;
-    transform: scaleX(1) scaleY(1);
+    transform: translateY(-54px) scaleY(0.1) scaleX(0.85);
+    opacity: 0;
   }
 }
 
-@keyframes bl-fold-outer-left {
+@keyframes bl-book-fade {
   0%,
-  22% {
-    opacity: 0.85;
-    transform: rotate(64deg) scaleX(0.55);
-  }
-  62% {
+  48% {
     opacity: 1;
-    transform: rotate(-3deg) scaleX(1);
+    transform: translateY(0);
   }
-  84%,
+  72%,
   100% {
-    opacity: 1;
-    transform: rotate(0deg) scaleX(1);
+    opacity: 0;
+    transform: translateY(4px);
   }
 }
 
-@keyframes bl-fold-outer-right {
+@keyframes bl-cradle-appear {
   0%,
-  22% {
-    opacity: 0.85;
-    transform: rotate(-64deg) scaleX(0.55);
+  36% {
+    opacity: 0;
   }
-  62% {
-    opacity: 1;
-    transform: rotate(3deg) scaleX(1);
-  }
-  84%,
+  60%,
   100% {
     opacity: 1;
-    transform: rotate(0deg) scaleX(1);
   }
 }
 
-@keyframes bl-fold-mid-left {
+@keyframes bl-pop-petal {
   0%,
-  26% {
-    opacity: 0.75;
-    transform: rotate(44deg) scaleX(0.55);
+  28% {
+    opacity: 0;
+    transform: translateY(18px) scale(0.08);
   }
-  70% {
+  58% {
     opacity: 1;
-    transform: rotate(-2deg) scaleX(1);
+    transform: translateY(-5px) scale(1.06);
+  }
+  76%,
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes bl-pop-petal-inner {
+  0%,
+  34% {
+    opacity: 0;
+    transform: translateY(18px) scale(0.08);
+  }
+  65% {
+    opacity: 1;
+    transform: translateY(-4px) scale(1.05);
+  }
+  82%,
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes bl-pop-petal-mid {
+  0%,
+  40% {
+    opacity: 0;
+    transform: translateY(16px) scale(0.08);
+  }
+  72% {
+    opacity: 1;
+    transform: translateY(-3px) scale(1.04);
   }
   88%,
   100% {
     opacity: 1;
-    transform: rotate(0deg) scaleX(1);
+    transform: translateY(0) scale(1);
   }
 }
 
-@keyframes bl-fold-mid-right {
+@keyframes bl-pop-petal-outer {
   0%,
-  26% {
-    opacity: 0.75;
-    transform: rotate(-44deg) scaleX(0.55);
-  }
-  70% {
-    opacity: 1;
-    transform: rotate(2deg) scaleX(1);
-  }
-  88%,
-  100% {
-    opacity: 1;
-    transform: rotate(0deg) scaleX(1);
-  }
-}
-
-@keyframes bl-fold-inner-left {
-  0%,
-  32% {
-    opacity: 0.65;
-    transform: rotate(24deg) scaleX(0.6);
+  46% {
+    opacity: 0;
+    transform: translateY(12px) scale(0.08);
   }
   78% {
     opacity: 1;
-    transform: rotate(-1.5deg) scaleX(1);
+    transform: translateY(-2px) scale(1.03);
   }
   92%,
   100% {
     opacity: 1;
-    transform: rotate(0deg) scaleX(1);
-  }
-}
-
-@keyframes bl-fold-inner-right {
-  0%,
-  32% {
-    opacity: 0.65;
-    transform: rotate(-24deg) scaleX(0.6);
-  }
-  78% {
-    opacity: 1;
-    transform: rotate(1.5deg) scaleX(1);
-  }
-  92%,
-  100% {
-    opacity: 1;
-    transform: rotate(0deg) scaleX(1);
-  }
-}
-
-@keyframes bl-cradle-widen {
-  0%,
-  20% {
-    transform: scaleX(0.2);
-  }
-  68% {
-    transform: scaleX(1.03);
-  }
-  88%,
-  100% {
-    transform: scaleX(1);
+    transform: translateY(0) scale(1);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .bl-closed-spine {
+  .bl-front-book {
     opacity: 0;
     animation: none;
   }
-  .bl-center-petal,
-  .bl-inner-left,
-  .bl-inner-right,
-  .bl-mid-left,
-  .bl-mid-right,
-  .bl-outer-left,
-  .bl-outer-right,
-  .bl-cradle-base {
+  .bl-cradle-line,
+  .bl-pop-center,
+  .bl-pop-inner-left,
+  .bl-pop-inner-right,
+  .bl-pop-mid-left,
+  .bl-pop-mid-right,
+  .bl-pop-outer-left,
+  .bl-pop-outer-right {
     animation: none;
     transform: none;
     opacity: 1;

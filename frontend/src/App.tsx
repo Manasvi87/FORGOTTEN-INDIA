@@ -44,7 +44,7 @@ export const App: React.FC = () => {
       <AuthProvider>
         <LivingStoriesProvider>
           {showSplash && <LoadingSplash onFinished={() => setShowSplash(false)} />}
-          <div className="app-shell">
+          <div className={`app-shell ${showSplash ? 'app-shell--splash-active' : ''}`}>
           <Navbar
             activePage={activePage}
             onNavigate={handleNavigate}
