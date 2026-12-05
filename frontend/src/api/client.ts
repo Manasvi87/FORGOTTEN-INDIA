@@ -1,0 +1,317 @@
+import type { DebateThread, ShlokaOfDay } from '../data/guideAndDebates';
+import type { TextCollection } from '../data/texts';
+import type { TraditionEntry } from '../data/traditions';
+
+const env = (import.meta as ImportMeta & { env?: { VITE_API_BASE_URL?: string } }).env;
+const rawBaseUrl = env?.VITE_API_BASE_URL || 'http://127.0.0.1:8000';
+
+export const API_BASE_URL = rawBaseUrl.replace(/\/+$/, '');
+
+export interface ApiUser {
+  id: number;
+  email: string;
+  full_name: string;
+  phone_number: string;
+  date_joined: string;
+}
+
+export interface AuthTokenResponse {
+  token: string;
+  user: ApiUser;
+}
+
+export interface OtpRequestResponse {
+  detail: string;
+  channel: 'email' | 'sms';
+  masked_destination: string;
+  expires_in_seconds: number;
+  delivery_mode: 'console' | 'smtp' | 'sms';
+}
+
+export class ApiError extends Error {
+  status: number;
+
+  constructor(message: string, status: number) {
+    super(message);
+    this.name = 'ApiError';
+    this.status = status;
+  }
+}
+
+function extractErrorMessage(payload: unknown, fallback: string): string {
+  if (!payload || typeof payload !== 'object') {
+    return fallback;
+  }
+  const data = payload as Record<string, unknown>;
+  if (typeof data.detail === 'string' && data.detail.trim()) {
+    return data.detail;
+  }
+  for (const value of Object.values(data)) {
+    if (Array.isArray(value) && typeof value[0] === 'string' && value[0].trim()) {
+      return value[0];
+    }
+    if (typeof value === 'string' && value.trim()) {
+      return value;
+    }
+  }
+  return fallback;
+}
+
+export async function apiRequest<T>(
+  path: string,
+  options: {
+    method?: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
+    body?: unknown;
+    token?: string | null;
+  } = {}
+): Promise<T> {
+  const { method = 'GET', body, token } = options;
+  const headers: Record<string, string> = {
+    Accept: 'application/json',
+  };
+  if (body !== undefined) {
+    headers['Content-Type'] = 'application/json';
+  }
+  if (token) {
+    headers.Authorization = `Token ${token}`;
+  }
+
+  let response: Response;
+  try {
+    response = await fetch(`${API_BASE_URL}${path}`, {
+      method,
+      headers,
+      body: body !== undefined ? JSON.stringify(body) : undefined,
+    });
+  } catch {
+    throw new ApiError(
+      'Unable to reach the Forgotten India backend server. Make sure Django is running.',
+      0
+    );
+  }
+
+  let payload: unknown = null;
+  const contentType = response.headers.get('content-type') || '';
+  if (contentType.includes('application/json')) {
+    try {
+      payload = await response.json();
+    } catch {
+      payload = null;
+    }
+  }
+
+  if (!response.ok) {
+    throw new ApiError(
+      extractErrorMessage(payload, `Request failed (${response.status}).`),
+      response.status
+    );
+  }
+
+  return payload as T;
+}
+
+export const authApi = {
+  register(input: {
+    full_name: string;
+    email: string;
+    password: string;
+    confirm_password: string;
+  }): Promise<AuthTokenResponse> {
+    return apiRequest<AuthTokenResponse>('/api/auth/register/', {
+      method: 'POST',
+      body: input,
+    });
+  },
+
+  login(input: { email: string; password: string }): Promise<AuthTokenResponse> {
+    return apiRequest<AuthTokenResponse>('/api/auth/login/', {
+      method: 'POST',
+      body: input,
+    });
+  },
+
+  me(token: string): Promise<{ user: ApiUser }> {
+    return apiRequest<{ user: ApiUser }>('/api/auth/me/', {
+      method: 'GET',
+      token,
+    });
+  },
+
+  logout(token: string): Promise<{ detail: string }> {
+    return apiRequest<{ detail: string }>('/api/auth/logout/', {
+      method: 'POST',
+      token,
+    });
+  },
+
+  requestOtp(contact: string): Promise<OtpRequestResponse> {
+    return apiRequest<OtpRequestResponse>('/api/auth/otp/request/', {
+      method: 'POST',
+      body: { contact },
+    });
+  },
+
+  verifyOtpReset(input: {
+    contact: string;
+    otp: string;
+    new_password: string;
+  }): Promise<{ detail: string }> {
+    return apiRequest<{ detail: string }>('/api/auth/otp/verify-reset/', {
+      method: 'POST',
+      body: input,
+    });
+  },
+};
+
+export interface CommunityStoryDto {
+  id: string;
+  traditionId: string;
+  quote: string;
+  elderName: string;
+  region: string;
+  submittedBy?: string | null;
+  createdAt: string;
+  status: 'pending' | 'approved' | 'rejected';
+}
+
+export interface DebateThreadDto extends DebateThread {
+  userVote?: string | null;
+}
+
+export interface ArchiveSearchResponse {
+  query: string;
+  engine: string;
+  count: number;
+  traditions: TraditionEntry[];
+  texts: TextCollection[];
+  shlokas: ShlokaOfDay[];
+  debates?: DebateThreadDto[];
+}
+
+export const archiveApi = {
+  getTraditions(
+    lang: 'en' | 'hi',
+    category?: string
+  ): Promise<{ count: number; results: TraditionEntry[] }> {
+    const params = new URLSearchParams({ lang });
+    if (category && category !== 'All') {
+      params.set('category', category);
+    }
+    return apiRequest<{ count: number; results: TraditionEntry[] }>(
+      `/api/traditions/?${params.toString()}`
+    );
+  },
+
+  getTradition(slug: string, lang: 'en' | 'hi'): Promise<TraditionEntry> {
+    return apiRequest<TraditionEntry>(`/api/traditions/${encodeURIComponent(slug)}/?lang=${lang}`);
+  },
+
+  getTexts(lang: 'en' | 'hi'): Promise<{ count: number; results: TextCollection[] }> {
+    return apiRequest<{ count: number; results: TextCollection[] }>(`/api/texts/?lang=${lang}`);
+  },
+
+  getShlokas(lang: 'en' | 'hi'): Promise<{ count: number; results: ShlokaOfDay[] }> {
+    return apiRequest<{ count: number; results: ShlokaOfDay[] }>(`/api/shlokas/?lang=${lang}`);
+  },
+
+  getDailyShloka(lang: 'en' | 'hi'): Promise<ShlokaOfDay> {
+    return apiRequest<ShlokaOfDay>(`/api/shlokas/daily/?lang=${lang}`);
+  },
+
+  search(query: string, lang: 'en' | 'hi'): Promise<ArchiveSearchResponse> {
+    const params = new URLSearchParams({ q: query, lang });
+    return apiRequest<ArchiveSearchResponse>(`/api/search/?${params.toString()}`);
+  },
+};
+
+export const communityApi = {
+  getStories(
+    lang: 'en' | 'hi',
+    traditionId?: string
+  ): Promise<{ count: number; results: CommunityStoryDto[] }> {
+    const params = new URLSearchParams({ lang });
+    if (traditionId && traditionId !== 'all') {
+      params.set('tradition_id', traditionId);
+    }
+    return apiRequest<{ count: number; results: CommunityStoryDto[] }>(
+      `/api/stories/?${params.toString()}`
+    );
+  },
+
+  submitStory(
+    token: string,
+    lang: 'en' | 'hi',
+    input: {
+      tradition_id: string;
+      elder_name: string;
+      region: string;
+      quote: string;
+    }
+  ): Promise<{ detail: string; story: CommunityStoryDto }> {
+    return apiRequest<{ detail: string; story: CommunityStoryDto }>(`/api/stories/?lang=${lang}`, {
+      method: 'POST',
+      body: input,
+      token,
+    });
+  },
+
+  getDebates(
+    lang: 'en' | 'hi',
+    token?: string | null
+  ): Promise<{ count: number; results: DebateThreadDto[] }> {
+    return apiRequest<{ count: number; results: DebateThreadDto[] }>(`/api/debates/?lang=${lang}`, {
+      token,
+    });
+  },
+
+  createDebate(
+    token: string,
+    lang: 'en' | 'hi',
+    input: {
+      main_heading: string;
+      body: string;
+      citation?: string;
+    }
+  ): Promise<DebateThreadDto> {
+    return apiRequest<DebateThreadDto>(`/api/debates/?lang=${lang}`, {
+      method: 'POST',
+      body: input,
+      token,
+    });
+  },
+
+  postCounter(
+    token: string,
+    lang: 'en' | 'hi',
+    threadSlug: string,
+    input: {
+      body: string;
+      citation?: string;
+    }
+  ): Promise<DebateThreadDto> {
+    return apiRequest<DebateThreadDto>(
+      `/api/debates/${encodeURIComponent(threadSlug)}/counters/?lang=${lang}`,
+      {
+        method: 'POST',
+        body: input,
+        token,
+      }
+    );
+  },
+
+  toggleVote(
+    token: string,
+    lang: 'en' | 'hi',
+    threadSlug: string,
+    target: string
+  ): Promise<DebateThreadDto> {
+    return apiRequest<DebateThreadDto>(
+      `/api/debates/${encodeURIComponent(threadSlug)}/vote/?lang=${lang}`,
+      {
+        method: 'POST',
+        body: { target },
+        token,
+      }
+    );
+  },
+};

@@ -1,0 +1,44 @@
+sources:
+  - id: src-brihadaranyaka
+    title: "Brihadaranyaka Upanishad"
+    title_hi: "बृहदारण्यक उपनिषद"
+    author_or_corpus: "Shukla Yajurveda (Upanishadic Corpus)"
+    source_type: primary_scripture
+    licence: "Public Domain"
+    url: "https://archive.org/details/brihadaranyaka-upanishad"
+
+  - id: src-asvalayana-grihya
+    title: "Asvalayana Grihya Sutra"
+    title_hi: "आश्वलायन गृह्यसूत्र"
+    author_or_corpus: "Vedic Domestic Sutras"
+    source_type: primary_scripture
+    licence: "Public Domain"
+
+  - id: src-kane-vol2
+    title: "History of Dharmaśāstra Vol. II"
+    title_hi: "धर्मशास्त्र का इतिहास (भाग 2)"
+    author_or_corpus: "P.V. Kane (Bhandarkar Oriental Research Institute, 1941)"
+    source_type: historical_scholarship
+    licence: "Academic Citation"
+
+  - id: src-env-biomass-2019
+    title: "Indoor Biomass and Oil-Lamp Particulate Emissions"
+    title_hi: "घरेलू बायोमास एवं तेल-दीप कण उत्सर्जन अध्ययन"
+    author_or_corpus: "Journal of Environmental Science (2019)"
+    source_type: peer_reviewed_study
+    licence: "Academic Citation"
+
+  - id: src-combustion-stoich-2020
+    title: "Combustion Stoichiometry — OpenStax Chemistry (2e, 2020)"
+    title_hi: "दहन रससमीकरणमिति संदर्भ"
+    author_or_corpus: "OpenStax Chemistry"
+    source_type: peer_reviewed_study
+    licence: "CC BY 4.0"
+    url: "https://openstax.org/books/chemistry-2e"
+
+  - id: src-bhagavad-gita
+    title: "Bhagavad Gita (Mahabharata, Bhishma Parva)"
+    title_hi: "भगवद्गीता (महाभारत, भीष्म पर्व)"
+    author_or_corpus: "Veda Vyasa (BORI Critical Edition)"
+    source_type: primary_scripture
+    licence: "Public Domain"

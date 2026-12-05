@@ -1,0 +1,75 @@
+slug: lighting-a-lamp
+title_en: "Lighting a Lamp Before Prayer"
+title_hi: "पूजा से पहले दीप जलाना"
+hindi_title: "दीप प्रज्वलन"
+sanskrit_or_local_term: "Deepa Prajwalana"
+category: daily-ritual
+short_summary_en: "Beginning morning or evening rituals and public gatherings by lighting a ghee or oil diya."
+short_summary_hi: "सुबह-शाम की प्रार्थना और शुभ कार्यक्रमों की शुरुआत घी या तेल का दीपक जलाकर करना।"
+
+then:
+  summary_en: "Before electricity, lighting a ghee or oil lamp marked a transition from daily labour to focused study and prayer; fire was revered as witness (sakshi) and clarity."
+  summary_hi: "बिजली से पहले, घी या तेल का दीप कामकाज से पूजा या अध्ययन की ओर एकाग्र होने का संकेत था; अग्नि को ज्ञान और स्पष्टता का साक्षी माना जाता था।"
+  sources:
+    - id: src-asvalayana-grihya
+      locator: "Grihya Sutra"
+    - id: src-brihadaranyaka
+      locator: "1.3.28"
+
+now:
+  summary_en: "Lit in home shrines today as well as formal openings of schools, concerts, and cultural gatherings across India."
+  summary_hi: "आज यह घर के पूजा-स्थल के साथ-साथ विद्यालयों, सम्मेलनों और सांस्कृतिक आयोजनों के औपचारिक उद्घाटन में भी प्रचलित है।"
+  shift_note_en: "Evolved from practical illumination and Vedic Agni-remembrance into a universal cultural symbol of auspicious beginnings."
+  shift_note_hi: "व्यावहारिक प्रकाश और वैदिक अग्नि-स्मरण से विकसित होकर शुभ आरंभ का साझा प्रतीक बना।"
+
+myth_check:
+  popular_en: "\"A lit ghee lamp generates fresh oxygen and cleanses air in a 10 km radius.\""
+  popular_hi: "“घी का दीया जलाने से ऑक्सीजन उत्पन्न होती है और 10 किमी तक की हवा शुद्ध हो जाती है।”"
+  reality_en: "Every flame consumes oxygen and emits CO2 and trace particulates. Lighting a diya carries deep philosophical meaning — it is not a biological air-purifier."
+  reality_hi: "कोई भी लौ ऑक्सीजन का उपयोग करती है और कार्बन डाइऑक्साइड तथा सूक्ष्म कण छोड़ती है। दीप का महत्व दार्शनिक और प्रतीकात्मक है।"
+  sources:
+    - id: src-combustion-stoich-2020
+      locator: "Ch. 4.1"
+
+living_story:
+  quote_en: "My grandmother lit the brass lamp at twilight before anyone opened a textbook — it meant the house was shifting from chatter to quiet attention."
+  quote_hi: "मेरी दादी संध्या होते ही किसी भी किताब के खुलने से पहले पीतल का दीया जलाती थीं — यह संकेत था कि अब घर शोर से शांत एकाग्रता की ओर जा रहा है।"
+  elder_en: "Sulochana Devi"
+  elder_hi: "सुलोचना देवी"
+  region_en: "Varanasi, Uttar Pradesh"
+  region_hi: "वाराणसी, उत्तर प्रदेश"
+
+claims:
+  - id: lamp-symbolic-origin
+    evidence: supported
+    claim_en: "The diya serves as a traditional symbol of knowledge, hospitality, and mental focus."
+    claim_hi: "दीपक ज्ञान, आतिथ्य और एकाग्रता का पारंपरिक प्रतीक रहा है।"
+    explanation_en: "Grihya Sutras and Upanishads explicitly frame light (jyoti) as dispelling ignorance and marking reverence."
+    explanation_hi: "गृह्यसूत्र और उपनिषद स्पष्ट रूप से प्रकाश (ज्योति) को अज्ञान दूर करने और सम्मान प्रकट करने से जोड़ते हैं।"
+    sources:
+      - id: src-brihadaranyaka
+        locator: "1.3.28"
+      - id: src-kane-vol2
+        locator: "Vol. II"
+
+  - id: lamp-soot-ghee
+    evidence: uncertain
+    label_override_en: "Mixed / Context-Dependent"
+    label_override_hi: "मिश्रित / परिस्थिति पर निर्भर"
+    claim_en: "Pure ghee lamps produce fewer synthetic volatiles than paraffin candles."
+    claim_hi: "पेट्रोलियम मोमबत्ती की तुलना में शुद्ध घी का दीप कम रसायन छोड़ता है।"
+    explanation_en: "Wick material, ventilation, and oil purity strongly alter particulate emissions; any open combustion flame still releases fine soot."
+    explanation_hi: "बाती, हवा और तेल की शुद्धता से धुएँ पर असर पड़ता है, यद्यपि कोई भी खुली लौ सूक्ष्म कण (काजल) उत्पन्न करती है।"
+    sources:
+      - id: src-env-biomass-2019
+        locator: "Particulate Study 2019"
+
+  - id: lamp-oxygen-myth
+    evidence: unsupported
+    claim_en: "\"A ghee lamp produces oxygen and purifies air for 10 km.\""
+    claim_hi: "“घी का दीपक ऑक्सीजन पैदा करता है और 10 किमी तक हवा शुद्ध करता है।”"
+    explanation_en: "Combustion chemically consumes O2 to oxidize fuel into CO2 and water vapour — it cannot generate oxygen."
+    explanation_hi: "दहन की रासायनिक प्रक्रिया ईंधन को जलाने के लिए ऑक्सीजन की खपत करती है; यह ऑक्सीजन उत्पन्न नहीं कर सकती।"
+    sources:
+      - id: src-combustion-stoich-2020
+        locator: "Sec. 4.1"

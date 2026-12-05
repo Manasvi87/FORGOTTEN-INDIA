@@ -1,0 +1,23 @@
+"""URL routes for Phase D read-only archive endpoints."""
+
+from django.urls import path
+
+from .views import (
+    ArchiveSearchView,
+    DailyShlokaView,
+    ShlokaListView,
+    TextCollectionDetailView,
+    TextCollectionListView,
+    TraditionDetailView,
+    TraditionListView,
+)
+
+urlpatterns = [
+    path("traditions/", TraditionListView.as_view(), name="tradition-list"),
+    path("traditions/<slug:slug>/", TraditionDetailView.as_view(), name="tradition-detail"),
+    path("texts/", TextCollectionListView.as_view(), name="text-list"),
+    path("texts/<slug:slug>/", TextCollectionDetailView.as_view(), name="text-detail"),
+    path("shlokas/", ShlokaListView.as_view(), name="shloka-list"),
+    path("shlokas/daily/", DailyShlokaView.as_view(), name="shloka-daily"),
+    path("search/", ArchiveSearchView.as_view(), name="archive-search"),
+]

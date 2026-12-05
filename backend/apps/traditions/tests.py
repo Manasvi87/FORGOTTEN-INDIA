@@ -1,0 +1,335 @@
+"""Tests for custom User, publish_tradition() source gate, Admin, and seed_traditions."""
+
+from io import StringIO
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from unittest.mock import patch
+
+from django.conf import settings
+from django.contrib.auth import get_user_model
+from django.core.management import CommandError, call_command
+from django.test import TestCase
+from rest_framework import status
+from rest_framework.test import APITestCase
+
+from apps.traditions.audit import audit_citation
+from apps.traditions.models import Claim, ClaimSource, ShlokaOfDay, Source, TextCollection, Tradition, VerseEntry
+from apps.traditions.search import _postgres_fts_and_trigram_search
+from apps.traditions.services import TraditionPublishError, publish_tradition
+
+User = get_user_model()
+
+
+class CustomUserTests(TestCase):
+    def test_create_email_user_with_phone(self) -> None:
+        user = User.objects.create_user(
+            email="reader@example.com",
+            password="strong-password-123",
+            full_name="Manasvi Chandra",
+            phone_number="+91 98765 43210",
+        )
+        self.assertEqual(user.email, "reader@example.com")
+        self.assertEqual(user.phone_number, "+91 98765 43210")
+        self.assertTrue(user.check_password("strong-password-123"))
+        self.assertFalse(user.is_staff)
+
+
+class PublishTraditionRuleTests(TestCase):
+    def _create_tradition(self, then_citation="Asvalayana Grihya Sutra 1.4") -> Tradition:
+        return Tradition.objects.create(
+            slug="sample-tradition",
+            title="Sample Tradition",
+            sanskrit_or_local_term="Sample",
+            category=Tradition.Category.DAILY_RITUAL,
+            short_summary="A test tradition.",
+            then_summary="Began as a documented custom.",
+            then_citation=then_citation,
+            now_summary="Practised today.",
+        )
+
+    def test_cannot_publish_with_zero_claims(self) -> None:
+        tradition = self._create_tradition()
+        with self.assertRaises(TraditionPublishError):
+            publish_tradition(tradition)
+        tradition.refresh_from_db()
+        self.assertEqual(tradition.status, Tradition.Status.DRAFT)
+
+    def test_cannot_publish_when_claim_has_blank_source(self) -> None:
+        tradition = self._create_tradition()
+        Claim.objects.create(
+            tradition=tradition,
+            claim_id="unsourced-claim",
+            claim_text="Claim without citation.",
+            evidence_level=Claim.EvidenceLevel.SUPPORTED,
+            explanation="Explanation.",
+            citation="",
+            verification_status=Claim.VerificationStatus.VERIFIED,
+        )
+        with self.assertRaises(TraditionPublishError) as ctx:
+            publish_tradition(tradition)
+        self.assertIn("no source citation", " ".join(ctx.exception.messages))
+        tradition.refresh_from_db()
+        self.assertEqual(tradition.status, Tradition.Status.DRAFT)
+
+    def test_cannot_publish_when_claim_has_vague_source_or_draft_status(self) -> None:
+        tradition = self._create_tradition()
+        Claim.objects.create(
+            tradition=tradition,
+            claim_id="vague-claim",
+            claim_text="Claim backed only by vague studies.",
+            evidence_level=Claim.EvidenceLevel.UNCERTAIN,
+            explanation="Needs exact study.",
+            citation="Public microbiology studies",
+            verification_status=Claim.VerificationStatus.DRAFT,
+        )
+        with self.assertRaises(TraditionPublishError):
+            publish_tradition(tradition)
+        tradition.refresh_from_db()
+        self.assertEqual(tradition.status, Tradition.Status.DRAFT)
+
+    def test_cannot_publish_when_then_citation_is_missing(self) -> None:
+        tradition = self._create_tradition(then_citation="")
+        Claim.objects.create(
+            tradition=tradition,
+            claim_id="good-claim",
+            claim_text="Backed by Upanishad.",
+            evidence_level=Claim.EvidenceLevel.SUPPORTED,
+            explanation="Verified.",
+            citation="Brihadaranyaka Upanishad 1.3.28",
+            verification_status=Claim.VerificationStatus.VERIFIED,
+        )
+        with self.assertRaises(TraditionPublishError):
+            publish_tradition(tradition)
+
+    def test_publishes_successfully_when_all_claims_have_verified_real_sources(self) -> None:
+        tradition = self._create_tradition()
+        Claim.objects.create(
+            tradition=tradition,
+            claim_id="verified-claim-1",
+            claim_text="Rooted in Upanishadic prayer.",
+            evidence_level=Claim.EvidenceLevel.SUPPORTED,
+            explanation="Verified citation.",
+            citation="Brihadaranyaka Upanishad 1.3.28",
+            verification_status=Claim.VerificationStatus.VERIFIED,
+        )
+        Claim.objects.create(
+            tradition=tradition,
+            claim_id="verified-claim-2",
+            claim_text="Also documented in Dharmaśāstra.",
+            evidence_level=Claim.EvidenceLevel.SUPPORTED,
+            explanation="Verified scholar monograph.",
+            citation="P.V. Kane, History of Dharmaśāstra Vol. II",
+            verification_status=Claim.VerificationStatus.VERIFIED,
+        )
+
+        published = publish_tradition(tradition)
+        self.assertEqual(published.status, Tradition.Status.PUBLISHED)
+        self.assertIsNotNone(published.published_at)
+
+
+class CitationAuditAndSeedTests(TestCase):
+    def test_audit_citation_distinguishes_real_vs_vague_sources(self) -> None:
+        self.assertTrue(audit_citation("Rigveda 3.62.10").is_real_source)
+        self.assertTrue(audit_citation("P.V. Kane, History of Dharmaśāstra Vol. II").is_real_source)
+        self.assertFalse(audit_citation("Public microbiology studies").is_real_source)
+        self.assertFalse(audit_citation("WhatsApp viral post").is_real_source)
+        self.assertFalse(audit_citation("").is_real_source)
+
+    def test_seed_traditions_imports_six_traditions_and_demotes_vague_claims_to_draft(self) -> None:
+        out = StringIO()
+        call_command(
+            "seed_traditions",
+            frontend_dir=str(settings.FRONTEND_DIR),
+            stdout=out,
+        )
+
+        self.assertEqual(Tradition.objects.count(), 6)
+        self.assertEqual(Claim.objects.count(), 18)
+
+        verified_claims = Claim.objects.filter(verification_status=Claim.VerificationStatus.VERIFIED)
+        draft_claims = Claim.objects.filter(verification_status=Claim.VerificationStatus.DRAFT)
+        self.assertGreater(verified_claims.count(), 0)
+        self.assertGreater(draft_claims.count(), 0)
+
+        # Because starter traditions contain generic placeholder citations (e.g. 'studies'/'archives'),
+        # none should slip into `published` prematurely.
+        self.assertEqual(
+            Tradition.objects.filter(status=Tradition.Status.PUBLISHED).count(),
+            0,
+        )
+
+
+class PhaseDReadOnlyAPITests(APITestCase):
+    def setUp(self) -> None:
+        out = StringIO()
+        call_command("seed_traditions", frontend_dir=str(settings.FRONTEND_DIR), stdout=out)
+        call_command("seed_archive", frontend_dir=str(settings.FRONTEND_DIR), stdout=out)
+
+        # Verify & publish one starter tradition so `/api/traditions/` serves a real published item
+        lamp = Tradition.objects.get(slug="lighting-a-lamp")
+        lamp.claims.filter(claim_id="lamp-soot-ghee").update(
+            citation="Indoor Biomass Particulate Study, Journal of Environmental Science 2019",
+            verification_status=Claim.VerificationStatus.VERIFIED,
+        )
+        lamp.claims.filter(claim_id="lamp-oxygen-myth").update(
+            citation="Standard Combustion Stoichiometry (OpenStax Chemistry 2020, Sec. 4.1)",
+            verification_status=Claim.VerificationStatus.VERIFIED,
+        )
+        publish_tradition(lamp)
+
+    def test_traditions_api_serves_published_only_and_matches_ts_shape(self) -> None:
+        resp = self.client.get("/api/traditions/")
+        self.assertEqual(resp.status_code, status.HTTP_200_OK)
+        self.assertEqual(resp.data["count"], 1)
+
+        entry = resp.data["results"][0]
+        self.assertEqual(entry["id"], "lighting-a-lamp")
+        self.assertEqual(entry["category"], "Daily Ritual")
+        self.assertIn("then", entry)
+        self.assertIn("now", entry)
+        self.assertIn("mythCheck", entry)
+        self.assertIn("livingStory", entry)
+        self.assertEqual(len(entry["claims"]), 3)
+        self.assertIn("citation", entry["claims"][0])
+
+        # Hindi localization query parameter works cleanly
+        hi_resp = self.client.get("/api/traditions/lighting-a-lamp/?lang=hi")
+        self.assertEqual(hi_resp.status_code, status.HTTP_200_OK)
+        self.assertEqual(hi_resp.data["title"], "पूजा से पहले दीप जलाना")
+
+        # Draft traditions remain hidden from public detail endpoint
+        draft_resp = self.client.get("/api/traditions/touching-elders-feet/")
+        self.assertEqual(draft_resp.status_code, status.HTTP_404_NOT_FOUND)
+
+    def test_texts_and_shlokas_endpoints_match_ts_shapes(self) -> None:
+        texts_resp = self.client.get("/api/texts/")
+        self.assertEqual(texts_resp.status_code, status.HTTP_200_OK)
+        self.assertEqual(texts_resp.data["count"], 8)
+        self.assertEqual(texts_resp.data["results"][0]["id"], "bhagavad-gita")
+        self.assertGreaterEqual(len(texts_resp.data["results"][0]["verses"]), 2)
+        bg_v1 = texts_resp.data["results"][0]["verses"][0]
+        bg_v2 = texts_resp.data["results"][0]["verses"][1]
+        self.assertEqual(bg_v1.get("verseNumber"), "2.47")
+        self.assertIsNotNone(bg_v1.get("divergence"))
+        # Verse without a divergence source omits `divergence`
+        self.assertNotIn("divergence", bg_v2)
+
+        texts_hi = self.client.get("/api/texts/valmiki-ramayana/?lang=hi")
+        self.assertEqual(texts_hi.status_code, status.HTTP_200_OK)
+        self.assertEqual(texts_hi.data["verses"][0]["section"], "बालकांड")
+        self.assertEqual(texts_hi.data["verses"][0]["verseNumber"], "1.1")
+        self.assertEqual(texts_hi.data["verses"][0]["reference"], "वाल्मीकि रामायण, बालकांड 1.1")
+        self.assertEqual(texts_hi.data["verses"][0]["wordMeanings"][0]["word"], "तपः")
+        self.assertEqual(texts_hi.data["verses"][0]["wordMeanings"][0]["meaning"], "तपस्या / साधना")
+        vr_div = texts_hi.data["verses"][0].get("divergence")
+        self.assertIsNotNone(vr_div)
+        self.assertIn("तुलसीदास", vr_div["otherTelling"])
+
+        shloka_daily = self.client.get("/api/shlokas/daily/?lang=hi")
+        self.assertEqual(shloka_daily.status_code, status.HTTP_200_OK)
+        self.assertEqual(shloka_daily.data["id"], "satyameva-jayate")
+        self.assertEqual(shloka_daily.data["dateLabel"], "आज का श्लोक")
+
+        shloka_list = self.client.get("/api/shlokas/")
+        self.assertEqual(shloka_list.status_code, status.HTTP_200_OK)
+        self.assertEqual(shloka_list.data["count"], 3)
+
+    def test_search_across_english_hindi_and_postgres_fts_builder(self) -> None:
+        # English search finds published tradition + text/verse
+        res_lamp = self.client.get("/api/search/?q=lamp")
+        self.assertEqual(res_lamp.status_code, status.HTTP_200_OK)
+        self.assertEqual(len(res_lamp.data["traditions"]), 1)
+        self.assertEqual(res_lamp.data["traditions"][0]["id"], "lighting-a-lamp")
+
+        # Hindi Devanagari search matches seeded tradition & shloka without Hindi FTS stemmer
+        res_hi = self.client.get("/api/search/?q=सत्य&lang=hi")
+        self.assertEqual(res_hi.status_code, status.HTTP_200_OK)
+        self.assertEqual(res_hi.data["shlokas"][0]["id"], "satyameva-jayate")
+
+        # Draft traditions do not leak into search results
+        res_draft = self.client.get("/api/search/?q=elders")
+        self.assertEqual(res_draft.status_code, status.HTTP_200_OK)
+        self.assertEqual(len(res_draft.data["traditions"]), 0)
+
+        # Verify the Postgres FTS + pg_trgm expression builder compiles valid SearchVector/TrigramSimilarity SQL
+        with patch("apps.traditions.search.connection") as mock_conn:
+            mock_conn.vendor = "postgresql"
+            qs = _postgres_fts_and_trigram_search(
+                ShlokaOfDay.objects.all(),
+                "satyam",
+                ("source", "sanskrit_line"),
+                ("source", "sanskrit_line"),
+            )
+            sql = str(qs.query)
+            self.assertIn("to_tsvector", sql.lower())
+            self.assertIn("similarity", sql.lower())
+
+
+class ContentYAMLImportTests(TestCase):
+    def test_import_content_validates_and_imports_yaml_and_csv(self) -> None:
+        out = StringIO()
+        call_command("import_content", str(settings.PROJECT_ROOT / "content"), "--check", stdout=out)
+        self.assertEqual(Tradition.objects.count(), 0)
+
+        call_command("import_content", str(settings.PROJECT_ROOT / "content"), stdout=out)
+        self.assertGreaterEqual(Source.objects.count(), 6)
+        self.assertEqual(Tradition.objects.filter(slug="lighting-a-lamp").count(), 1)
+        tradition = Tradition.objects.get(slug="lighting-a-lamp")
+        self.assertEqual(tradition.status, Tradition.Status.DRAFT)
+        self.assertGreater(ClaimSource.objects.filter(claim__tradition=tradition).count(), 0)
+        self.assertEqual(TextCollection.objects.filter(slug="bhagavad-gita").count(), 1)
+        ramayana_verse = VerseEntry.objects.get(verse_id="vr-1-1-1")
+        self.assertEqual(ramayana_verse.collection.slug, "valmiki-ramayana")
+        self.assertEqual(ramayana_verse.verse_number, "1.1")
+        self.assertEqual(len(ramayana_verse.word_meanings), 10)
+        self.assertEqual(ramayana_verse.word_meanings[0]["meaning_hi"], "तपस्या / साधना")
+        self.assertNotIn("__line__", ramayana_verse.word_meanings[0])
+
+        # Re-running is idempotent and does not duplicate
+        call_command("import_content", str(settings.PROJECT_ROOT / "content"), stdout=out)
+        self.assertEqual(Tradition.objects.filter(slug="lighting-a-lamp").count(), 1)
+
+    def test_import_content_rejects_missing_source_id_with_file_and_line(self) -> None:
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "sources.yaml").write_text(
+                "sources:\n  - id: src-1\n    title: Valid\n    licence: Public Domain\n",
+                encoding="utf-8",
+            )
+            (root / "traditions").mkdir()
+            bad_yaml = root / "traditions" / "sample.yaml"
+            bad_yaml.write_text(
+                "\n".join(
+                    [
+                        "slug: sample-item",
+                        "title_en: Sample",
+                        "category: daily-ritual",
+                        "short_summary_en: Summary",
+                        "then:",
+                        "  summary_en: Then summary",
+                        "  sources:",
+                        "    - id: src-1",
+                        "      locator: '1.1'",
+                        "now:",
+                        "  summary_en: Now summary",
+                        "claims:",
+                        "  - id: claim-1",
+                        "    evidence: supported",
+                        "    claim_en: A claim",
+                        "    explanation_en: Because",
+                        "    sources:",
+                        "      - id: src-missing",
+                        "        locator: '2.2'",
+                    ]
+                ),
+                encoding="utf-8",
+            )
+
+            err_buf = StringIO()
+            with self.assertRaises(CommandError):
+                call_command("import_content", str(root), stderr=err_buf)
+
+            err_text = err_buf.getvalue()
+            self.assertIn("sample.yaml:18:", err_text)
+            self.assertIn("src-missing", err_text)
+            self.assertEqual(Tradition.objects.count(), 0)

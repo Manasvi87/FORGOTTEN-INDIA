@@ -1,0 +1,20 @@
+# Node / Vite / Frontend build artifacts
+node_modules/
+dist/
+.vite/
+*.tsbuildinfo
+.env
+.env.*
+!.env.example
+
+# Python / Django / Local DB
+.venv/
+__pycache__/
+*.py[cod]
+db.sqlite3
+staticfiles/
+media/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
