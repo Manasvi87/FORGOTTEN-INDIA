@@ -484,20 +484,22 @@ export const TextsPage: React.FC<TextsPageProps> = ({
             </p>
           </div>
 
-          <div
-            style={{
-              display: 'flex',
-              alignItems: 'flex-start',
-              gap: 9,
-              fontSize: '0.91rem',
-              color: 'rgba(250,247,242,0.88)',
-            }}
-          >
-            <Info size={16} color="#B8893B" style={{ flexShrink: 0, marginTop: 3 }} />
-            <div>
-              <strong>{t.texts.contextLabel}</strong> {activeVerse.context}
+          {activeVerse.context?.trim() && (
+            <div
+              style={{
+                display: 'flex',
+                alignItems: 'flex-start',
+                gap: 9,
+                fontSize: '0.91rem',
+                color: 'rgba(250,247,242,0.88)',
+              }}
+            >
+              <Info size={16} color="#B8893B" style={{ flexShrink: 0, marginTop: 3 }} />
+              <div>
+                <strong>{t.texts.contextLabel}</strong> {activeVerse.context}
+              </div>
             </div>
-          </div>
+          )}
 
           {activeVerse.divergence && activeVerse.divergence.source.trim() && (
             <div
