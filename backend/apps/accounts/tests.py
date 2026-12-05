@@ -1,7 +1,9 @@
 """API tests for user registration, email login, logout, and email OTP reset."""
 
+import json
 import re
 from datetime import timedelta
+from unittest.mock import MagicMock, patch
 
 from django.contrib.auth import get_user_model
 from django.core import mail
@@ -202,3 +204,42 @@ class AccountsAndOTPTests(APITestCase):
         )
         self.assertTrue(su.is_superuser)
         self.assertIsNone(su.email)
+
+    def test_https_email_api_delivery_and_error_handling(self) -> None:
+        User.objects.create_user(
+            email="rhea@example.com",
+            password="ArchivePassword123!",
+            full_name="Rhea Sen",
+        )
+
+        mock_resp = MagicMock()
+        mock_resp.status = 201
+        mock_resp.__enter__.return_value = mock_resp
+
+        with (
+            override_settings(BREVO_API_KEY="xkeysib-test", RESEND_API_KEY="", DEFAULT_FROM_EMAIL="sender@example.com"),
+            patch("urllib.request.urlopen", return_value=mock_resp) as mock_open,
+        ):
+            res_brevo = self.client.post(
+                "/api/auth/otp/request/",
+                {"contact": "rhea@example.com"},
+                format="json",
+            )
+            self.assertEqual(res_brevo.status_code, status.HTTP_200_OK)
+            self.assertEqual(res_brevo.data["delivery_mode"], "brevo")
+            req = mock_open.call_args[0][0]
+            self.assertEqual(req.full_url, "https://api.brevo.com/v3/smtp/email")
+            body = json.loads(req.data.decode("utf-8"))
+            self.assertEqual(body["to"][0]["email"], "rhea@example.com")
+
+        with (
+            override_settings(BREVO_API_KEY="", RESEND_API_KEY="re_test", DEFAULT_FROM_EMAIL="sender@example.com"),
+            patch("urllib.request.urlopen", side_effect=OSError("blocked")),
+        ):
+            res_err = self.client.post(
+                "/api/auth/otp/request/",
+                {"contact": "rhea@example.com"},
+                format="json",
+            )
+            self.assertEqual(res_err.status_code, status.HTTP_503_SERVICE_UNAVAILABLE)
+            self.assertIn("BREVO_API_KEY", res_err.data["detail"])

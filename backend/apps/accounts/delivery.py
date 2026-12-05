@@ -1,6 +1,7 @@
 """OTP generation and real Email / SMS delivery helpers."""
 
 import base64
+import json
 import logging
 import secrets
 import urllib.parse
@@ -29,11 +30,29 @@ def mask_destination(destination: str, channel: str) -> str:
     return "******"
 
 
+def _post_json_email(url: str, headers: dict[str, str], payload: dict) -> None:
+    """Send a JSON HTTPS request to an email API provider over port 443."""
+    req = urllib.request.Request(
+        url,
+        data=json.dumps(payload).encode("utf-8"),
+        headers={
+            "Content-Type": "application/json",
+            "Accept": "application/json",
+            "User-Agent": "ForgottenIndia/1.0",
+            **headers,
+        },
+        method="POST",
+    )
+    with urllib.request.urlopen(req, timeout=10) as resp:  # noqa: S310
+        if resp.status >= 400:
+            raise RuntimeError(f"Email API error ({resp.status})")
+
+
 def send_otp_email(email: str, code: str, recipient_name: str = "") -> str:
     """
-    Send the 6-digit OTP via Django's configured email backend.
+    Send the 6-digit OTP via HTTPS API (Brevo / Resend) or Django's EMAIL_BACKEND.
 
-    Returns 'smtp' when delivered over SMTP or 'console' when using Django's dev console backend.
+    HTTPS providers work reliably on Render Free tier where outbound SMTP ports are blocked.
     """
     greeting = f"Namaste {recipient_name}," if recipient_name else "Namaste,"
     subject = "Forgotten India — Your Password Reset OTP"
@@ -44,6 +63,35 @@ def send_otp_email(email: str, code: str, recipient_name: str = "") -> str:
         "you can safely ignore this message.\n\n"
         "— Forgotten India Archive"
     )
+
+    brevo_key = getattr(settings, "BREVO_API_KEY", "").strip()
+    if brevo_key:
+        _post_json_email(
+            "https://api.brevo.com/v3/smtp/email",
+            {"api-key": brevo_key},
+            {
+                "sender": {"name": "Forgotten India", "email": settings.DEFAULT_FROM_EMAIL},
+                "to": [{"email": email, "name": recipient_name or email}],
+                "subject": subject,
+                "textContent": body,
+            },
+        )
+        return "brevo"
+
+    resend_key = getattr(settings, "RESEND_API_KEY", "").strip()
+    if resend_key:
+        _post_json_email(
+            "https://api.resend.com/emails",
+            {"Authorization": f"Bearer {resend_key}"},
+            {
+                "from": f"Forgotten India <{settings.DEFAULT_FROM_EMAIL}>",
+                "to": [email],
+                "subject": subject,
+                "text": body,
+            },
+        )
+        return "resend"
+
     send_mail(
         subject=subject,
         message=body,

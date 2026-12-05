@@ -25,7 +25,7 @@ export interface OtpRequestResponse {
   channel: 'email' | 'sms';
   masked_destination: string;
   expires_in_seconds: number;
-  delivery_mode: 'console' | 'smtp' | 'sms';
+  delivery_mode: 'console' | 'smtp' | 'sms' | 'brevo' | 'resend';
 }
 
 export class ApiError extends Error {

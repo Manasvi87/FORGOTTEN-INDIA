@@ -1,9 +1,13 @@
 """DRF views for real user accounts, token auth, and email OTP password reset."""
 
+import logging
+
 from rest_framework import permissions, status
 from rest_framework.authtoken.models import Token
 from rest_framework.response import Response
 from rest_framework.views import APIView
+
+logger = logging.getLogger(__name__)
 
 from .delivery import (
     generate_otp_code,
@@ -93,7 +97,21 @@ class RequestOTPView(APIView):
             raw_code=code,
         )
 
-        delivery_mode = send_otp_email(user.email, code, recipient_name=user.full_name)
+        try:
+            delivery_mode = send_otp_email(user.email, code, recipient_name=user.full_name)
+        except Exception as exc:
+            logger.exception("OTP email delivery failed for user_id=%s", user.pk)
+            return Response(
+                {
+                    "detail": (
+                        "Could not send OTP email from the server. "
+                        "If hosted on Render free tier, configure BREVO_API_KEY or RESEND_API_KEY "
+                        "because outbound SMTP ports are blocked."
+                    ),
+                    "error": str(exc),
+                },
+                status=status.HTTP_503_SERVICE_UNAVAILABLE,
+            )
 
         return Response(
             {

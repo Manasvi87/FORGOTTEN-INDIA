@@ -542,7 +542,11 @@ export const AuthPage: React.FC<AuthPageProps> = ({ onBackHome }) => {
                           </span>
                         </div>
                         <div className="muted-meta" style={{ fontSize: '0.78rem' }}>
-                          {t.otpConsoleHint}
+                          {otpDelivery.delivery_mode === 'console'
+                            ? t.otpConsoleHint
+                            : lang === 'hi'
+                            ? 'कृपया अपने ईमेल इनबॉक्स या स्पैम फ़ोल्डर में 6-अंकीय कोड देखें।'
+                            : 'Check your email inbox (or spam folder) for the 6-digit verification code.'}
                         </div>
                       </div>
                       <span className="ev-badge ev-badge--neutral" style={{ flexShrink: 0 }}>
