@@ -516,7 +516,7 @@ export const AuthPage: React.FC<AuthPageProps> = ({ onBackHome }) => {
 
                       <label className="auth-field">
                         <span>{t.emailLabel}</span>
-                        <div style={{ display: 'flex', gap: 8 }}>
+                        <div className="auth-otp-row">
                           <input
                             type="email"
                             value={email}
@@ -527,7 +527,6 @@ export const AuthPage: React.FC<AuthPageProps> = ({ onBackHome }) => {
                               }
                             }}
                             placeholder="you@example.com"
-                            style={{ flex: 1 }}
                             required
                           />
                           <button
@@ -535,7 +534,7 @@ export const AuthPage: React.FC<AuthPageProps> = ({ onBackHome }) => {
                             className="btn-secondary"
                             onClick={handleRequestSignupOtp}
                             disabled={isRequestingSignupOtp}
-                            style={{ whiteSpace: 'nowrap', borderRadius: 10 }}
+                            style={{ borderRadius: 10 }}
                           >
                             <RefreshCw size={14} />{' '}
                             {signupOtpDelivery ? t.regenerateOtpBtn : t.generateOtpBtn}
@@ -545,18 +544,7 @@ export const AuthPage: React.FC<AuthPageProps> = ({ onBackHome }) => {
 
                       {signupOtpDelivery && (
                         <>
-                          <div
-                            style={{
-                              padding: '12px 14px',
-                              borderRadius: 10,
-                              background: 'var(--saffron-soft)',
-                              border: '1px solid rgba(212, 107, 30, 0.35)',
-                              display: 'flex',
-                              alignItems: 'center',
-                              justifyContent: 'space-between',
-                              gap: 10,
-                            }}
-                          >
+                          <div className="auth-otp-banner">
                             <div style={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
                               <div
                                 style={{
@@ -589,7 +577,7 @@ export const AuthPage: React.FC<AuthPageProps> = ({ onBackHome }) => {
 
                           <label className="auth-field">
                             <span>{t.enterOtpLabel}</span>
-                            <div style={{ display: 'flex', gap: 8 }}>
+                            <div className="auth-otp-row">
                               <input
                                 type="text"
                                 inputMode="numeric"
@@ -597,7 +585,6 @@ export const AuthPage: React.FC<AuthPageProps> = ({ onBackHome }) => {
                                 value={signupOtpInput}
                                 onChange={(e) => setSignupOtpInput(e.target.value)}
                                 placeholder="000000"
-                                style={{ flex: 1 }}
                                 required
                               />
                               <button
@@ -605,7 +592,6 @@ export const AuthPage: React.FC<AuthPageProps> = ({ onBackHome }) => {
                                 className="btn-primary"
                                 onClick={handleVerifySignupOtp}
                                 disabled={isVerifyingSignupOtp}
-                                style={{ whiteSpace: 'nowrap' }}
                               >
                                 {t.verifyEmailBtn}
                               </button>
@@ -740,7 +726,7 @@ export const AuthPage: React.FC<AuthPageProps> = ({ onBackHome }) => {
 
                   <label className="auth-field">
                     <span>{t.emailOrPhoneLabel}</span>
-                    <div style={{ display: 'flex', gap: 8 }}>
+                    <div className="auth-otp-row">
                       <input
                         type="email"
                         value={resetContact}
@@ -751,14 +737,13 @@ export const AuthPage: React.FC<AuthPageProps> = ({ onBackHome }) => {
                             setOtpSecondsLeft(0);
                           }
                         }}
-                        style={{ flex: 1 }}
                       />
                       <button
                         type="button"
                         className="btn-secondary"
                         onClick={handleGenerateOtp}
                         disabled={isRequestingOtp}
-                        style={{ whiteSpace: 'nowrap', borderRadius: 10 }}
+                        style={{ borderRadius: 10 }}
                       >
                         <RefreshCw size={14} />{' '}
                         {otpDelivery && resetContact.trim() ? t.regenerateOtpBtn : t.generateOtpBtn}
@@ -767,18 +752,7 @@ export const AuthPage: React.FC<AuthPageProps> = ({ onBackHome }) => {
                   </label>
 
                   {otpDelivery && resetContact.trim() && (
-                    <div
-                      style={{
-                        padding: '12px 14px',
-                        borderRadius: 10,
-                        background: 'var(--saffron-soft)',
-                        border: '1px solid rgba(212, 107, 30, 0.35)',
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'space-between',
-                        gap: 10,
-                      }}
-                    >
+                    <div className="auth-otp-banner">
                       <div style={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
                         <div
                           style={{

@@ -191,8 +191,8 @@ export const TextsPage: React.FC<TextsPageProps> = ({
       </div>
 
       {/* Main reader */}
-      <div className="two-col-grid" style={{ gridTemplateColumns: '0.92fr 1.25fr', alignItems: 'start' }}>
-        <section className="paper-card" style={{ padding: '22px 24px' }}>
+      <div className="texts-reader-grid">
+        <section className="paper-card texts-section-card">
           <span className="ev-badge ev-badge--neutral" style={{ marginBottom: 10 }}>
             {activeCollection.eraNote}
           </span>
@@ -358,7 +358,7 @@ export const TextsPage: React.FC<TextsPageProps> = ({
         </section>
 
         {/* Plum Verse Reader Card */}
-        <article className="plum-panel" style={{ padding: '26px 28px' }}>
+        <article className="plum-panel texts-shloka-card">
           <FolioCorners />
           <div className="plum-archive-layer">
             <img
@@ -376,10 +376,9 @@ export const TextsPage: React.FC<TextsPageProps> = ({
 
           <div className="verse-margin-rule">
             <p
-              className="devanagari-text"
+              className="devanagari-text texts-verse-devanagari"
               style={{
                 margin: lang === 'hi' ? 0 : '0 0 8px',
-                fontSize: 'clamp(1.75rem, 2.5vw, 2.25rem)',
                 lineHeight: 1.4,
                 color: '#FFFFFF',
                 fontWeight: 600,

@@ -282,6 +282,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectTraditio
                 <div
                   style={{
                     display: 'flex',
+                    flexWrap: 'wrap',
                     alignItems: 'center',
                     justifyContent: 'space-between',
                     gap: 8,
@@ -372,6 +373,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectTraditio
               <div
                 style={{
                   display: 'flex',
+                  flexWrap: 'wrap',
                   alignItems: 'center',
                   justifyContent: 'space-between',
                   gap: 10,

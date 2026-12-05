@@ -184,9 +184,8 @@ export const TodaysDebatePage: React.FC = () => {
       {showNewForm && (
         <form
           onSubmit={handlePublishThread}
-          className="paper-card"
+          className="paper-card debate-card"
           style={{
-            padding: '24px 26px',
             marginBottom: 26,
             borderTop: '3px solid var(--plum)',
             display: 'flex',
@@ -273,7 +272,7 @@ export const TodaysDebatePage: React.FC = () => {
           const counterPct = 100 - critiquePct;
 
           return (
-            <article key={thread.id} className="paper-card" style={{ padding: '24px 26px' }}>
+            <article key={thread.id} className="paper-card debate-card">
               {/* Main Heading */}
               <div
                 style={{

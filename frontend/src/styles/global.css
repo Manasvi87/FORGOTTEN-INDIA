@@ -1344,6 +1344,75 @@ a {
   }
 }
 
+/* Prevent intrinsic grid/flex overflow on mobile */
+.hero-grid > *,
+.two-col-grid > *,
+.texts-reader-grid > *,
+.ways-grid > *,
+.traditions-layout > *,
+.text-collection-grid > *,
+.guide-shell > *,
+.auth-layout > *,
+.then-now-pair > *,
+.footer-directory-grid > * {
+  min-width: 0;
+}
+
+.texts-reader-grid {
+  display: grid;
+  grid-template-columns: 0.92fr 1.25fr;
+  gap: 22px;
+  align-items: start;
+}
+
+.texts-section-card {
+  padding: 22px 24px;
+}
+
+.texts-shloka-card {
+  padding: 26px 28px;
+}
+
+.texts-verse-devanagari {
+  font-size: clamp(1.45rem, 2.3vw, 2.2rem);
+}
+
+.traditions-detail-body {
+  padding: 24px 28px 28px;
+}
+
+.debate-card {
+  padding: 24px 26px;
+}
+
+.auth-otp-row {
+  display: flex;
+  gap: 8px;
+  align-items: stretch;
+}
+
+.auth-otp-row > input {
+  flex: 1;
+  min-width: 0;
+}
+
+.auth-otp-row > button {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.auth-otp-banner {
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--saffron-soft);
+  border: 1px solid rgba(212, 107, 30, 0.35);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
 /* ==================== RESPONSIVE BREAKPOINTS ==================== */
 @media (max-width: 1060px) {
   .ways-grid,
@@ -1357,6 +1426,7 @@ a {
 
   .hero-grid,
   .traditions-layout,
+  .texts-reader-grid,
   .guide-shell,
   .auth-layout {
     grid-template-columns: 1fr;
@@ -1393,15 +1463,104 @@ a {
   }
 
   .two-col-grid,
+  .texts-reader-grid,
   .then-now-pair,
   .footer-directory-grid {
     grid-template-columns: 1fr;
+  }
+
+  .inner-page-shell {
+    padding: 24px 18px 48px;
+  }
+
+  .band {
+    padding: 34px 18px;
+  }
+
+  .band--hero {
+    padding: 26px 18px 34px;
+  }
+
+  .footer-directory-band {
+    padding: 30px 18px 26px;
+  }
+
+  .auth-cultural-panel {
+    min-height: auto;
+  }
+
+  .auth-collage-header {
+    height: 145px;
+  }
+
+  .auth-cultural-body {
+    padding: 14px 20px 20px;
+  }
+
+  .auth-diya-stage {
+    width: 92px;
+    height: 84px;
+    margin: 4px 0 10px;
+  }
+
+  .auth-diya-svg {
+    width: 80px;
+    height: 74px;
+  }
+
+  .auth-mandala-orbit {
+    width: 148px;
+    height: 148px;
+    bottom: -32px;
+    right: -32px;
+  }
+
+  .tradition-preview-banner {
+    height: auto;
+    min-height: 78px;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
   }
 }
 
 @media (max-width: 560px) {
   .header-inner {
-    padding: 0 16px;
+    height: 58px;
+    padding: 0 12px;
+    gap: 10px;
+  }
+
+  .brand-button {
+    gap: 8px;
+    min-width: 0;
+  }
+
+  .brand-lotus {
+    width: 42px;
+    height: 26px;
+  }
+
+  .brand-wordmark {
+    font-size: 1.24rem;
+  }
+
+  .header-actions {
+    gap: 6px;
+  }
+
+  .lang-toggle-btn {
+    padding: 4px 8px;
+    font-size: 0.74rem;
+  }
+
+  .mobile-menu-btn {
+    padding: 6px;
+  }
+
+  .mobile-drawer {
+    padding: 12px;
   }
 
   .band,
@@ -1411,13 +1570,92 @@ a {
     padding-right: 14px;
   }
 
+  .band {
+    padding-top: 28px;
+    padding-bottom: 28px;
+  }
+
+  .band--hero {
+    padding-top: 22px;
+    padding-bottom: 28px;
+  }
+
+  .inner-page-shell {
+    padding-top: 20px;
+    padding-bottom: 40px;
+  }
+
   .ways-grid,
   .text-collection-grid {
     grid-template-columns: 1fr;
   }
 
-  .shloka-spotlight {
-    padding: 22px 18px;
+  .hero-demo-body {
+    padding: 16px;
+  }
+
+  .shloka-spotlight,
+  .texts-shloka-card {
+    padding: 20px 16px;
+  }
+
+  .texts-section-card,
+  .traditions-detail-body,
+  .debate-card {
+    padding: 18px 16px;
+  }
+
+  .folio-corners {
+    inset: 8px;
+  }
+
+  .folio-corner {
+    width: 10px;
+    height: 10px;
+  }
+
+  .shloka-devanagari-hero {
+    font-size: clamp(1.62rem, 6.2vw, 2.3rem);
+    line-height: 1.38;
+  }
+
+  .shloka-sanskrit {
+    font-size: 1.02rem;
+  }
+
+  .texts-verse-devanagari {
+    font-size: clamp(1.32rem, 5.4vw, 1.85rem);
+  }
+
+  .claim-citation {
+    flex-wrap: wrap;
+    overflow-wrap: anywhere;
+  }
+
+  .btn-primary,
+  .btn-secondary {
+    padding: 9px 15px;
+    font-size: 0.88rem;
+  }
+
+  .auth-otp-row {
+    flex-direction: column;
+  }
+
+  .auth-otp-row > button {
+    width: 100%;
+  }
+
+  .footer-directory-band {
+    padding: 26px 14px 22px;
+  }
+
+  .footer-inner {
+    padding: 16px 14px;
+  }
+
+  .footer-links {
+    gap: 12px;
   }
 }
 
@@ -1447,7 +1685,7 @@ a {
   position: fixed;
   top: 50%;
   left: 50%;
-  width: 232px;
+  width: min(232px, 58vw);
   display: flex;
   align-items: center;
   justify-content: center;

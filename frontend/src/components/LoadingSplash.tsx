@@ -222,6 +222,7 @@ export const LoadingSplash: React.FC<LoadingSplashProps> = ({ onFinished }) => {
     null
   );
   const finishedRef = useRef(false);
+  const stageRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     const prefersReducedMotion =
@@ -232,10 +233,11 @@ export const LoadingSplash: React.FC<LoadingSplashProps> = ({ onFinished }) => {
       const targetEl = document.querySelector('.brand-lotus');
       if (!targetEl) return null;
       const rect = targetEl.getBoundingClientRect();
+      const stageWidth = stageRef.current?.offsetWidth || START_WIDTH;
       return {
         dx: rect.left + rect.width / 2 - window.innerWidth / 2,
         dy: rect.top + rect.height / 2 - window.innerHeight / 2,
-        scale: rect.width / START_WIDTH,
+        scale: rect.width / stageWidth,
       };
     };
 
@@ -423,6 +425,7 @@ export const LoadingSplash: React.FC<LoadingSplashProps> = ({ onFinished }) => {
       <div className="splash-backdrop" style={{ opacity: backdropOpacity }} />
 
       <div
+        ref={stageRef}
         className="splash-logo-stage"
         style={{
           transform: `translate(calc(-50% + ${curDx}px), calc(-50% + ${curDy}px)) scale(${curScale})`,

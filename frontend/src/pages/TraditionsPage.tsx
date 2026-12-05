@@ -144,7 +144,7 @@ export const TraditionsPage: React.FC<TraditionsPageProps> = ({
               </span>
             </div>
 
-            <div style={{ padding: '24px 28px 28px' }}>
+            <div className="traditions-detail-body">
               <div
                 style={{
                   paddingBottom: 16,
