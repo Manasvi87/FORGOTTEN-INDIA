@@ -21,6 +21,13 @@ export const App: React.FC = () => {
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedTraditionId, setSelectedTraditionId] = useState(TRADITIONS[0].id);
   const [selectedCollectionId, setSelectedCollectionId] = useState(TEXT_COLLECTIONS[0].id);
+  const [openReaderSignal, setOpenReaderSignal] = useState(0);
+
+  const openCollectionInReader = (id: string) => {
+    setSelectedCollectionId(id);
+    setOpenReaderSignal((prev) => prev + 1);
+    handleNavigate('texts');
+  };
 
   const handleNavigate = (page: PageId) => {
     if (page !== 'search' && searchQuery) {
@@ -73,6 +80,7 @@ export const App: React.FC = () => {
                     <TextsPage
                       selectedCollectionId={selectedCollectionId}
                       onSelectCollection={setSelectedCollectionId}
+                      openReaderSignal={openReaderSignal}
                     />
                   )}
 
@@ -89,10 +97,7 @@ export const App: React.FC = () => {
                         setSelectedTraditionId(id);
                         handleNavigate('traditions');
                       }}
-                      onOpenCollection={(id) => {
-                        setSelectedCollectionId(id);
-                        handleNavigate('texts');
-                      }}
+                      onOpenCollection={openCollectionInReader}
                       onOpenDebate={() => handleNavigate('todays-debate')}
                     />
                   )}
@@ -104,10 +109,7 @@ export const App: React.FC = () => {
           <Footer
             showDirectory={activePage === 'home'}
             onNavigate={handleNavigate}
-            onOpenCollection={(id) => {
-              setSelectedCollectionId(id);
-              handleNavigate('texts');
-            }}
+            onOpenCollection={openCollectionInReader}
           />
         </div>
         </LivingStoriesProvider>

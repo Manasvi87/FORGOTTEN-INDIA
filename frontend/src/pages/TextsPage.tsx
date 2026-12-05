@@ -1,5 +1,16 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { BookOpen, ChevronDown, ChevronRight, Info, Layers } from 'lucide-react';
+import {
+  ArrowLeft,
+  ArrowRight,
+  BookOpen,
+  ChevronDown,
+  ChevronLeft,
+  ChevronRight,
+  Info,
+  Layers,
+  PanelLeft,
+  X,
+} from 'lucide-react';
 import { archiveApi } from '../api/client';
 import { FolioCorners } from '../components/FolioCorners';
 import { TEXT_COLLECTIONS, TextCollection, VerseEntry } from '../data/texts';
@@ -54,15 +65,40 @@ function matchRamayanaKandaKey(sectionName: string): string | null {
 interface TextsPageProps {
   selectedCollectionId: string;
   onSelectCollection: (id: string) => void;
+  openReaderSignal?: number;
 }
 
 export const TextsPage: React.FC<TextsPageProps> = ({
   selectedCollectionId,
   onSelectCollection,
+  openReaderSignal = 0,
 }) => {
   const { lang } = useSiteLanguage();
   const t = UI_STRINGS[lang];
   const [apiCollections, setApiCollections] = useState<TextCollection[] | null>(null);
+  const [isReaderOpen, setIsReaderOpen] = useState(openReaderSignal > 0);
+  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+
+  useEffect(() => {
+    if (openReaderSignal > 0) {
+      setIsReaderOpen(true);
+      setIsSidebarOpen(false);
+      setVerseIdx(0);
+      setSelectedWordIndex(0);
+      setOpenSectionKey(null);
+    }
+  }, [openReaderSignal]);
+
+  useEffect(() => {
+    if (!isSidebarOpen) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setIsSidebarOpen(false);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isSidebarOpen]);
 
   useEffect(() => {
     let cancelled = false;
@@ -145,217 +181,411 @@ export const TextsPage: React.FC<TextsPageProps> = ({
       ? openSectionKey
       : activeSectionKey;
 
-  return (
-    <div className={lang === 'hi' ? 'devanagari-text' : ''}>
-      <header style={{ marginBottom: 24 }}>
-        <span className="section-eyebrow">
-          <BookOpen size={13} /> {t.texts.eyebrow}
-        </span>
-        <h1 className="display-heading" style={{ fontSize: 'clamp(1.9rem, 3.3vw, 2.7rem)' }}>
-          {t.texts.heading}
-        </h1>
-        <p className="lead-copy">{t.texts.lead}</p>
-      </header>
+  const openCollectionReader = (collectionId: string) => {
+    onSelectCollection(collectionId);
+    setVerseIdx(0);
+    setSelectedWordIndex(0);
+    setOpenSectionKey(null);
+    setIsReaderOpen(true);
+    setIsSidebarOpen(false);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
 
-      {/* 8-collection selector */}
-      <div className="text-collection-grid" role="tablist" aria-label="Text collections">
-        {localizedCollections.map((col) => {
-          const isActive = col.id === activeCollection.id;
-          return (
-            <button
-              key={col.id}
-              type="button"
-              role="tab"
-              aria-selected={isActive}
-              className={`collection-pill-btn ${isActive ? 'collection-pill-btn--active' : ''}`}
-              onClick={() => {
-                onSelectCollection(col.id);
-                setVerseIdx(0);
-                setSelectedWordIndex(0);
-                setOpenSectionKey(null);
-              }}
-            >
-              <div style={{ fontWeight: 600, fontSize: '0.96rem' }}>{col.name}</div>
-              <div
-                style={{
-                  fontSize: '0.78rem',
-                  marginTop: 3,
-                  color: isActive ? 'rgba(250, 247, 242, 0.78)' : 'var(--muted)',
-                }}
-              >
-                {col.eraNote}
-              </div>
-            </button>
-          );
-        })}
-      </div>
-
-      {/* Main reader */}
-      <div className="texts-reader-grid">
-        <section className="paper-card texts-section-card">
-          <span className="ev-badge ev-badge--neutral" style={{ marginBottom: 10 }}>
-            {activeCollection.eraNote}
+  if (!isReaderOpen) {
+    return (
+      <div className={lang === 'hi' ? 'devanagari-text' : ''}>
+        <header style={{ marginBottom: 24 }}>
+          <span className="section-eyebrow">
+            <BookOpen size={13} /> {t.texts.eyebrow}
           </span>
-          <h2 className="section-heading" style={{ fontSize: '1.55rem' }}>
-            {activeCollection.name}
-          </h2>
-          <p style={{ margin: '0 0 18px', fontSize: '0.93rem', color: 'var(--muted)', lineHeight: 1.55 }}>
-            {activeCollection.description}
-          </p>
+          <h1 className="display-heading" style={{ fontSize: 'clamp(1.9rem, 3.3vw, 2.7rem)' }}>
+            {t.texts.heading}
+          </h1>
+          <p className="lead-copy">{t.texts.lead}</p>
+        </header>
 
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-            {groupedSections.map((group) => {
-              const hasNamedSection = Boolean(group.section);
-              const isOpen = !hasNamedSection || resolvedOpenSectionKey === group.key;
-
-              const verseBoxes =
-                group.items.length > 0 ? (
+        <div className="text-collection-grid" role="list" aria-label="Text collections">
+          {localizedCollections.map((col) => {
+            const verseCountLabel =
+              lang === 'hi'
+                ? `${col.verses.length} श्लोक`
+                : `${col.verses.length} ${col.verses.length === 1 ? 'verse' : 'verses'}`;
+            return (
+              <button
+                key={col.id}
+                type="button"
+                role="listitem"
+                className="texts-lobby-card"
+                onClick={() => openCollectionReader(col.id)}
+              >
+                <div>
                   <div
                     style={{
                       display: 'flex',
-                      flexWrap: 'wrap',
-                      gap: 8,
-                    }}
-                  >
-                    {group.items.map(({ verse, index }) => {
-                      const isSelected = index === safeVerseIdx;
-                      return (
-                        <button
-                          key={verse.id}
-                          type="button"
-                          onClick={() => {
-                            setVerseIdx(index);
-                            setSelectedWordIndex(0);
-                            setOpenSectionKey(group.key);
-                          }}
-                          title={verse.reference}
-                          style={{
-                            minWidth: 74,
-                            padding: '8px 14px',
-                            borderRadius: 10,
-                            border: isSelected
-                              ? '1.5px solid var(--plum)'
-                              : '1px solid var(--line)',
-                            background: isSelected ? 'var(--plum)' : 'var(--surface)',
-                            color: isSelected ? '#FAF7F2' : 'var(--plum)',
-                            fontWeight: 600,
-                            fontSize: '0.9rem',
-                            textAlign: 'center',
-                            cursor: 'pointer',
-                            transition: 'all 0.16s ease',
-                          }}
-                        >
-                          {getShortVerseLabel(verse)}
-                        </button>
-                      );
-                    })}
-                  </div>
-                ) : (
-                  <p style={{ margin: 0, fontSize: '0.84rem', color: 'var(--muted)', lineHeight: 1.5 }}>
-                    {lang === 'hi'
-                      ? 'इस कांड के श्लोक जोड़े जाने पर यहाँ दिखाई देंगे।'
-                      : 'Verses for this Kanda will appear here once added.'}
-                  </p>
-                );
-
-              if (!hasNamedSection) {
-                return <div key={group.key || 'default-section'}>{verseBoxes}</div>;
-              }
-
-              const countLabel =
-                lang === 'hi'
-                  ? group.items.length === 0
-                    ? 'आगामी'
-                    : `${group.items.length} श्लोक`
-                  : group.items.length === 0
-                  ? '0'
-                  : `${group.items.length}`;
-
-              return (
-                <div
-                  key={group.key}
-                  style={{
-                    borderRadius: 12,
-                    border: isOpen ? '1.5px solid var(--plum)' : '1px solid var(--line)',
-                    background: isOpen ? '#FFFFFF' : 'var(--surface)',
-                    overflow: 'hidden',
-                    transition: 'border-color 0.16s ease, background 0.16s ease',
-                  }}
-                >
-                  <button
-                    type="button"
-                    aria-expanded={isOpen}
-                    onClick={() => {
-                      if (isOpen) {
-                        setOpenSectionKey('');
-                        return;
-                      }
-                      setOpenSectionKey(group.key);
-                      if (
-                        group.items.length > 0 &&
-                        !group.items.some((item) => item.index === safeVerseIdx)
-                      ) {
-                        setVerseIdx(group.items[0].index);
-                        setSelectedWordIndex(0);
-                      }
-                    }}
-                    style={{
-                      width: '100%',
-                      display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'space-between',
-                      gap: 10,
-                      padding: '11px 14px',
-                      background: isOpen ? 'rgba(65, 29, 58, 0.05)' : 'transparent',
-                      border: 'none',
-                      cursor: 'pointer',
-                      textAlign: 'left',
-                      color: 'var(--plum)',
+                      gap: 8,
+                      flexWrap: 'wrap',
+                      marginBottom: 10,
                     }}
                   >
-                    <span
-                      style={{
-                        display: 'flex',
-                        alignItems: 'center',
-                        gap: 8,
-                        fontWeight: 700,
-                        fontSize: '0.94rem',
-                        letterSpacing: '0.01em',
-                      }}
-                    >
-                      {isOpen ? <ChevronDown size={16} /> : <ChevronRight size={16} />}
-                      {group.section}
+                    <span className="ev-badge ev-badge--neutral">{col.eraNote}</span>
+                    <span className="muted-meta" style={{ fontSize: '0.76rem', fontWeight: 600 }}>
+                      {verseCountLabel}
                     </span>
-                    <span
-                      style={{
-                        fontSize: '0.75rem',
-                        fontWeight: 600,
-                        padding: '2px 9px',
-                        borderRadius: 999,
-                        background:
-                          group.items.length > 0 ? 'rgba(65, 29, 58, 0.1)' : 'rgba(110, 96, 86, 0.1)',
-                        color: group.items.length > 0 ? 'var(--plum)' : 'var(--muted)',
-                      }}
-                    >
-                      {countLabel}
-                    </span>
-                  </button>
-
-                  {isOpen && (
-                    <div
-                      style={{
-                        padding: '12px 14px',
-                        borderTop: '1px solid var(--line)',
-                      }}
-                    >
-                      {verseBoxes}
-                    </div>
-                  )}
+                  </div>
+                  <h2 className="section-heading" style={{ fontSize: '1.22rem', margin: '0 0 6px' }}>
+                    {col.name}
+                  </h2>
+                  <p style={{ margin: 0, fontSize: '0.86rem', color: 'var(--muted)', lineHeight: 1.5 }}>
+                    {col.description}
+                  </p>
                 </div>
-              );
-            })}
+
+                <span
+                  style={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: 6,
+                    fontSize: '0.84rem',
+                    fontWeight: 600,
+                    color: 'var(--teal)',
+                    marginTop: 4,
+                  }}
+                >
+                  {lang === 'hi' ? 'ग्रंथ पढ़ें' : 'Read text'} <ArrowRight size={14} />
+                </span>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className={lang === 'hi' ? 'devanagari-text' : ''}>
+      {/* Collapsible Sidebar Drawer containing collections, Kandas, and verse buttons */}
+      {isSidebarOpen && (
+        <>
+          <div
+            className="texts-sidebar-backdrop"
+            onClick={() => setIsSidebarOpen(false)}
+            aria-hidden="true"
+          />
+          <aside
+            className="texts-sidebar-drawer"
+            role="dialog"
+            aria-modal="true"
+            aria-label={lang === 'hi' ? 'ग्रंथ एवं श्लोक सूची' : 'Texts and verses index'}
+          >
+            <div className="texts-sidebar-header">
+              <div>
+                <div style={{ fontWeight: 700, fontSize: '1rem', color: 'var(--plum)' }}>
+                  {activeCollection.name}
+                </div>
+                <div className="muted-meta" style={{ fontSize: '0.78rem' }}>
+                  {activeCollection.eraNote}
+                </div>
+              </div>
+              <button
+                type="button"
+                aria-label={lang === 'hi' ? 'सूची बंद करें' : 'Close sidebar'}
+                onClick={() => setIsSidebarOpen(false)}
+                style={{
+                  background: 'var(--paper)',
+                  border: '1px solid var(--line)',
+                  borderRadius: 999,
+                  width: 34,
+                  height: 34,
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  color: 'var(--plum)',
+                  cursor: 'pointer',
+                  flexShrink: 0,
+                }}
+              >
+                <X size={17} />
+              </button>
+            </div>
+
+            <div className="texts-sidebar-scroll">
+              <div>
+                <p style={{ margin: '0 0 12px', fontSize: '0.88rem', color: 'var(--muted)', lineHeight: 1.55 }}>
+                  {activeCollection.description}
+                </p>
+
+                <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+                  {groupedSections.map((group) => {
+                    const hasNamedSection = Boolean(group.section);
+                    const isOpen = !hasNamedSection || resolvedOpenSectionKey === group.key;
+
+                    const verseBoxes =
+                      group.items.length > 0 ? (
+                        <div
+                          style={{
+                            display: 'flex',
+                            flexWrap: 'wrap',
+                            gap: 8,
+                          }}
+                        >
+                          {group.items.map(({ verse, index }) => {
+                            const isSelected = index === safeVerseIdx;
+                            return (
+                              <button
+                                key={verse.id}
+                                type="button"
+                                onClick={() => {
+                                  setVerseIdx(index);
+                                  setSelectedWordIndex(0);
+                                  setOpenSectionKey(group.key);
+                                  setIsSidebarOpen(false);
+                                }}
+                                title={verse.reference}
+                                style={{
+                                  minWidth: 74,
+                                  padding: '8px 14px',
+                                  borderRadius: 10,
+                                  border: isSelected
+                                    ? '1.5px solid var(--plum)'
+                                    : '1px solid var(--line)',
+                                  background: isSelected ? 'var(--plum)' : 'var(--surface)',
+                                  color: isSelected ? '#FAF7F2' : 'var(--plum)',
+                                  fontWeight: 600,
+                                  fontSize: '0.9rem',
+                                  textAlign: 'center',
+                                  cursor: 'pointer',
+                                  transition: 'all 0.16s ease',
+                                }}
+                              >
+                                {getShortVerseLabel(verse)}
+                              </button>
+                            );
+                          })}
+                        </div>
+                      ) : (
+                        <p style={{ margin: 0, fontSize: '0.84rem', color: 'var(--muted)', lineHeight: 1.5 }}>
+                          {lang === 'hi'
+                            ? 'इस कांड के श्लोक जोड़े जाने पर यहाँ दिखाई देंगे।'
+                            : 'Verses for this Kanda will appear here once added.'}
+                        </p>
+                      );
+
+                    if (!hasNamedSection) {
+                      return <div key={group.key || 'default-section'}>{verseBoxes}</div>;
+                    }
+
+                    const countLabel =
+                      lang === 'hi'
+                        ? group.items.length === 0
+                          ? 'आगामी'
+                          : `${group.items.length} श्लोक`
+                        : group.items.length === 0
+                        ? '0'
+                        : `${group.items.length}`;
+
+                    return (
+                      <div
+                        key={group.key}
+                        style={{
+                          borderRadius: 12,
+                          border: isOpen ? '1.5px solid var(--plum)' : '1px solid var(--line)',
+                          background: isOpen ? '#FFFFFF' : 'var(--surface)',
+                          overflow: 'hidden',
+                          transition: 'border-color 0.16s ease, background 0.16s ease',
+                        }}
+                      >
+                        <button
+                          type="button"
+                          aria-expanded={isOpen}
+                          onClick={() => {
+                            if (isOpen) {
+                              setOpenSectionKey('');
+                              return;
+                            }
+                            setOpenSectionKey(group.key);
+                            if (
+                              group.items.length > 0 &&
+                              !group.items.some((item) => item.index === safeVerseIdx)
+                            ) {
+                              setVerseIdx(group.items[0].index);
+                              setSelectedWordIndex(0);
+                            }
+                          }}
+                          style={{
+                            width: '100%',
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'space-between',
+                            gap: 10,
+                            padding: '11px 14px',
+                            background: isOpen ? 'rgba(65, 29, 58, 0.05)' : 'transparent',
+                            border: 'none',
+                            cursor: 'pointer',
+                            textAlign: 'left',
+                            color: 'var(--plum)',
+                          }}
+                        >
+                          <span
+                            style={{
+                              display: 'flex',
+                              alignItems: 'center',
+                              gap: 8,
+                              fontWeight: 700,
+                              fontSize: '0.94rem',
+                              letterSpacing: '0.01em',
+                            }}
+                          >
+                            {isOpen ? <ChevronDown size={16} /> : <ChevronRight size={16} />}
+                            {group.section}
+                          </span>
+                          <span
+                            style={{
+                              fontSize: '0.75rem',
+                              fontWeight: 600,
+                              padding: '2px 9px',
+                              borderRadius: 999,
+                              background:
+                                group.items.length > 0 ? 'rgba(65, 29, 58, 0.1)' : 'rgba(110, 96, 86, 0.1)',
+                              color: group.items.length > 0 ? 'var(--plum)' : 'var(--muted)',
+                            }}
+                          >
+                            {countLabel}
+                          </span>
+                        </button>
+
+                        {isOpen && (
+                          <div
+                            style={{
+                              padding: '12px 14px',
+                              borderTop: '1px solid var(--line)',
+                            }}
+                          >
+                            {verseBoxes}
+                          </div>
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <div style={{ borderTop: '1px solid var(--line)', paddingTop: 14 }}>
+                <div
+                  style={{
+                    fontSize: '0.76rem',
+                    fontWeight: 700,
+                    textTransform: 'uppercase',
+                    letterSpacing: '0.05em',
+                    color: 'var(--muted)',
+                    marginBottom: 8,
+                  }}
+                >
+                  {lang === 'hi' ? 'अन्य प्राचीन ग्रंथ' : 'Switch ancient text'}
+                </div>
+                <div className="texts-sidebar-col-list" role="tablist" aria-label="Text collections">
+                  {localizedCollections.map((col) => {
+                    const isActive = col.id === activeCollection.id;
+                    return (
+                      <button
+                        key={col.id}
+                        type="button"
+                        role="tab"
+                        aria-selected={isActive}
+                        className={`texts-sidebar-col-btn ${
+                          isActive ? 'texts-sidebar-col-btn--active' : ''
+                        }`}
+                        onClick={() => {
+                          onSelectCollection(col.id);
+                          setVerseIdx(0);
+                          setSelectedWordIndex(0);
+                          setOpenSectionKey(null);
+                        }}
+                      >
+                        <span style={{ fontWeight: 600, fontSize: '0.9rem' }}>{col.name}</span>
+                        <span
+                          style={{
+                            fontSize: '0.74rem',
+                            color: isActive ? 'rgba(250, 247, 242, 0.8)' : 'var(--muted)',
+                            flexShrink: 0,
+                          }}
+                        >
+                          {col.eraNote}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            </div>
+          </aside>
+        </>
+      )}
+
+      {/* Focused Contents Reader View */}
+      <div className="texts-reader-shell">
+        <div className="texts-reader-bar">
+          <div className="texts-reader-bar-group">
+            <button
+              type="button"
+              className="btn-secondary"
+              onClick={() => setIsSidebarOpen(true)}
+              aria-expanded={isSidebarOpen}
+            >
+              <PanelLeft size={16} />
+              {lang === 'hi' ? 'ग्रंथ एवं श्लोक' : 'Texts & Verses'}
+            </button>
+            <button
+              type="button"
+              className="teal-link"
+              onClick={() => {
+                setIsSidebarOpen(false);
+                setIsReaderOpen(false);
+              }}
+              style={{ padding: '6px 8px' }}
+            >
+              <ArrowLeft size={15} />
+              {lang === 'hi' ? 'सभी ग्रंथ' : 'All Texts'}
+            </button>
           </div>
-        </section>
+
+          <div className="texts-reader-bar-group">
+            <span className="ev-badge ev-badge--neutral">
+              {activeCollection.name} • {safeVerseIdx + 1}/{activeCollection.verses.length}
+            </span>
+            {activeCollection.verses.length > 1 && (
+              <>
+                <button
+                  type="button"
+                  aria-label={lang === 'hi' ? 'पिछला श्लोक' : 'Previous verse'}
+                  className="btn-secondary"
+                  style={{ padding: '6px 10px', minHeight: 34 }}
+                  onClick={() => {
+                    setVerseIdx(
+                      (i) => (i - 1 + activeCollection.verses.length) % activeCollection.verses.length
+                    );
+                    setSelectedWordIndex(0);
+                  }}
+                >
+                  <ChevronLeft size={16} />
+                </button>
+                <button
+                  type="button"
+                  aria-label={lang === 'hi' ? 'अगला श्लोक' : 'Next verse'}
+                  className="btn-secondary"
+                  style={{ padding: '6px 10px', minHeight: 34 }}
+                  onClick={() => {
+                    setVerseIdx((i) => (i + 1) % activeCollection.verses.length);
+                    setSelectedWordIndex(0);
+                  }}
+                >
+                  <ChevronRight size={16} />
+                </button>
+              </>
+            )}
+          </div>
+        </div>
 
         {/* Plum Verse Reader Card */}
         <article className="plum-panel texts-shloka-card">
