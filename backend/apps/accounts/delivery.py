@@ -48,21 +48,34 @@ def _post_json_email(url: str, headers: dict[str, str], payload: dict) -> None:
             raise RuntimeError(f"Email API error ({resp.status})")
 
 
-def send_otp_email(email: str, code: str, recipient_name: str = "") -> str:
+def send_otp_email(
+    email: str,
+    code: str,
+    recipient_name: str = "",
+    purpose: str = "reset",
+) -> str:
     """
     Send the 6-digit OTP via HTTPS API (Brevo / Resend) or Django's EMAIL_BACKEND.
 
-    HTTPS providers work reliably on Render Free tier where outbound SMTP ports are blocked.
+    `purpose` may be `'reset'` (password reset) or `'signup'` (email verification).
     """
     greeting = f"Namaste {recipient_name}," if recipient_name else "Namaste,"
-    subject = "Forgotten India — Your Password Reset OTP"
-    body = (
-        f"{greeting}\n\n"
-        f"Your 6-digit verification code for Forgotten India is: {code}\n\n"
-        "This code expires in 5 minutes. If you did not request a password reset, "
-        "you can safely ignore this message.\n\n"
-        "— Forgotten India Archive"
-    )
+    if purpose == "signup":
+        subject = "Forgotten India — Verify Your Email (OTP)"
+        action_note = (
+            "Your 6-digit email verification code for creating your Forgotten India account "
+            f"is: {code}\n\n"
+            "This code expires in 5 minutes. If you did not try to create an account, "
+            "you can safely ignore this message."
+        )
+    else:
+        subject = "Forgotten India — Your Password Reset OTP"
+        action_note = (
+            f"Your 6-digit verification code for Forgotten India is: {code}\n\n"
+            "This code expires in 5 minutes. If you did not request a password reset, "
+            "you can safely ignore this message."
+        )
+    body = f"{greeting}\n\n{action_note}\n\n— Forgotten India Archive"
 
     brevo_key = getattr(settings, "BREVO_API_KEY", "").strip()
     if brevo_key:

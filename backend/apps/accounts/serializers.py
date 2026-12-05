@@ -2,9 +2,28 @@
 
 from django.contrib.auth import authenticate
 from django.contrib.auth.password_validation import validate_password
+from django.core.signing import BadSignature, SignatureExpired, TimestampSigner
 from rest_framework import serializers
 
-from .models import User
+from .models import EmailSignupOTP, User
+
+SIGNUP_VERIFY_SALT = "forgotten-india-signup-email-verify"
+SIGNUP_TOKEN_MAX_AGE_SECONDS = 600
+
+
+def sign_verified_signup_email(email: str) -> str:
+    """Return a short-lived signed token attesting that `email` completed OTP verification."""
+    return TimestampSigner(salt=SIGNUP_VERIFY_SALT).sign(email.strip().lower())
+
+
+def unsign_verified_signup_email(token: str) -> str | None:
+    """Validate and unwrap a signed signup verification token, or return None if invalid/expired."""
+    try:
+        return TimestampSigner(salt=SIGNUP_VERIFY_SALT).unsign(
+            token, max_age=SIGNUP_TOKEN_MAX_AGE_SECONDS
+        )
+    except (BadSignature, SignatureExpired):
+        return None
 
 
 def normalize_phone_digits(phone: str) -> str:
@@ -32,6 +51,7 @@ class RegisterSerializer(serializers.Serializer):
     phone_number = serializers.CharField(max_length=24, required=False, allow_blank=True)
     password = serializers.CharField(write_only=True, min_length=6)
     confirm_password = serializers.CharField(write_only=True)
+    verification_token = serializers.CharField(write_only=True, required=False, allow_blank=True)
 
     def validate_full_name(self, value: str) -> str:
         cleaned = value.strip()
@@ -69,15 +89,55 @@ class RegisterSerializer(serializers.Serializer):
     def validate(self, attrs: dict) -> dict:
         if attrs["password"] != attrs["confirm_password"]:
             raise serializers.ValidationError({"confirm_password": "Passwords do not match."})
+
+        token = (attrs.get("verification_token") or "").strip()
+        signed_email = unsign_verified_signup_email(token) if token else None
+        if not signed_email or signed_email != attrs["email"]:
+            raise serializers.ValidationError(
+                {"verification_token": "Please verify your email with OTP before creating an account."}
+            )
+        if not EmailSignupOTP.objects.filter(
+            email__iexact=attrs["email"], is_verified=True
+        ).exists():
+            raise serializers.ValidationError(
+                {"verification_token": "Please verify your email with OTP before creating an account."}
+            )
         return attrs
 
     def create(self, validated_data: dict) -> User:
-        return User.objects.create_user(
+        user = User.objects.create_user(
             full_name=validated_data["full_name"],
             email=validated_data["email"],
             password=validated_data["password"],
             phone_number=validated_data.get("phone_number", ""),
         )
+        EmailSignupOTP.objects.filter(email__iexact=validated_data["email"]).delete()
+        return user
+
+
+class RequestSignupOTPSerializer(serializers.Serializer):
+    email = serializers.EmailField(
+        error_messages={"invalid": "Enter a valid email address."}
+    )
+
+    def validate_email(self, value: str) -> str:
+        cleaned = value.strip().lower()
+        if User.objects.filter(email__iexact=cleaned).exists():
+            raise serializers.ValidationError("An account with this email already exists.")
+        return cleaned
+
+
+class VerifySignupOTPSerializer(serializers.Serializer):
+    email = serializers.EmailField(
+        error_messages={"invalid": "Enter a valid email address."}
+    )
+    otp = serializers.RegexField(r"^\d{6}$", error_messages={"invalid": "Enter a 6-digit OTP."})
+
+    def validate_email(self, value: str) -> str:
+        cleaned = value.strip().lower()
+        if User.objects.filter(email__iexact=cleaned).exists():
+            raise serializers.ValidationError("An account with this email already exists.")
+        return cleaned
 
 
 class LoginSerializer(serializers.Serializer):

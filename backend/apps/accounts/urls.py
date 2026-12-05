@@ -6,10 +6,14 @@ from .views import (
     MeView,
     RegisterView,
     RequestOTPView,
+    RequestSignupOTPView,
     VerifyOTPResetView,
+    VerifySignupOTPView,
 )
 
 urlpatterns = [
+    path("signup/otp/request/", RequestSignupOTPView.as_view(), name="auth-signup-otp-request"),
+    path("signup/otp/verify/", VerifySignupOTPView.as_view(), name="auth-signup-otp-verify"),
     path("register/", RegisterView.as_view(), name="auth-register"),
     path("login/", LoginView.as_view(), name="auth-login"),
     path("logout/", LogoutView.as_view(), name="auth-logout"),

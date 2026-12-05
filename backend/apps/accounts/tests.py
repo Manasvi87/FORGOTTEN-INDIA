@@ -12,7 +12,7 @@ from django.utils import timezone
 from rest_framework import status
 from rest_framework.test import APITestCase
 
-from apps.accounts.models import PasswordResetOTP
+from apps.accounts.models import EmailSignupOTP, PasswordResetOTP
 
 User = get_user_model()
 
@@ -20,22 +20,8 @@ User = get_user_model()
 @override_settings(EMAIL_BACKEND="django.core.mail.backends.locmem.EmailBackend")
 class AccountsAndOTPTests(APITestCase):
     def test_register_login_me_and_logout_flow(self) -> None:
-        # Mismatched confirm_password is rejected
-        mismatch = self.client.post(
-            "/api/auth/register/",
-            {
-                "full_name": "Aarav Sharma",
-                "email": "aarav@example.com",
-                "password": "ArchivePassword123!",
-                "confirm_password": "DifferentPassword123!",
-            },
-            format="json",
-        )
-        self.assertEqual(mismatch.status_code, status.HTTP_400_BAD_REQUEST)
-        self.assertEqual(User.objects.count(), 0)
-
-        # Registration succeeds without phone_number when passwords match
-        reg = self.client.post(
+        # Unverified signup without OTP verification_token is rejected
+        unverified = self.client.post(
             "/api/auth/register/",
             {
                 "full_name": "Aarav Sharma",
@@ -45,10 +31,84 @@ class AccountsAndOTPTests(APITestCase):
             },
             format="json",
         )
+        self.assertEqual(unverified.status_code, status.HTTP_400_BAD_REQUEST)
+        self.assertEqual(User.objects.count(), 0)
+
+        # Request signup verification OTP
+        otp_req = self.client.post(
+            "/api/auth/signup/otp/request/",
+            {"email": "aarav@example.com"},
+            format="json",
+        )
+        self.assertEqual(otp_req.status_code, status.HTTP_200_OK)
+        self.assertEqual(otp_req.data["channel"], "email")
+        self.assertEqual(len(mail.outbox), 1)
+        self.assertEqual(mail.outbox[0].to, ["aarav@example.com"])
+
+        match = re.search(r"\b(\d{6})\b", mail.outbox[0].body)
+        self.assertIsNotNone(match)
+        signup_code = match.group(1)
+
+        # Wrong OTP does not verify
+        bad_otp = self.client.post(
+            "/api/auth/signup/otp/verify/",
+            {
+                "email": "aarav@example.com",
+                "otp": "000000" if signup_code != "000000" else "111111",
+            },
+            format="json",
+        )
+        self.assertEqual(bad_otp.status_code, status.HTTP_400_BAD_REQUEST)
+
+        # Correct OTP verifies email and returns signed verification_token
+        verify_res = self.client.post(
+            "/api/auth/signup/otp/verify/",
+            {"email": "aarav@example.com", "otp": signup_code},
+            format="json",
+        )
+        self.assertEqual(verify_res.status_code, status.HTTP_200_OK)
+        verification_token = verify_res.data["verification_token"]
+
+        # Mismatched confirm_password is rejected even with valid verification_token
+        mismatch = self.client.post(
+            "/api/auth/register/",
+            {
+                "full_name": "Aarav Sharma",
+                "email": "aarav@example.com",
+                "password": "ArchivePassword123!",
+                "confirm_password": "DifferentPassword123!",
+                "verification_token": verification_token,
+            },
+            format="json",
+        )
+        self.assertEqual(mismatch.status_code, status.HTTP_400_BAD_REQUEST)
+        self.assertEqual(User.objects.count(), 0)
+
+        # Registration succeeds once email OTP is verified and passwords match
+        reg = self.client.post(
+            "/api/auth/register/",
+            {
+                "full_name": "Aarav Sharma",
+                "email": "aarav@example.com",
+                "password": "ArchivePassword123!",
+                "confirm_password": "ArchivePassword123!",
+                "verification_token": verification_token,
+            },
+            format="json",
+        )
         self.assertEqual(reg.status_code, status.HTTP_201_CREATED)
         self.assertIn("token", reg.data)
         self.assertEqual(reg.data["user"]["email"], "aarav@example.com")
         self.assertEqual(User.objects.count(), 1)
+        self.assertEqual(EmailSignupOTP.objects.count(), 0)
+
+        # Requesting signup OTP for already-registered email is rejected
+        dup_otp = self.client.post(
+            "/api/auth/signup/otp/request/",
+            {"email": "aarav@example.com"},
+            format="json",
+        )
+        self.assertEqual(dup_otp.status_code, status.HTTP_400_BAD_REQUEST)
 
         # Authenticated /me/ works with token
         token = reg.data["token"]

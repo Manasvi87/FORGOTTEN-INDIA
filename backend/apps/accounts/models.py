@@ -83,24 +83,47 @@ class User(AbstractBaseUser, PermissionsMixin):
         return self.full_name or self.email or f"User #{self.pk}"
 
 
-class PasswordResetOTP(models.Model):
+class BaseOTP(models.Model):
+    """Shared hashed 6-digit OTP verification behavior with TTL and attempt caps."""
+
+    OTP_TTL_SECONDS = 300
+    MAX_ATTEMPTS = 5
+
+    code_hash = models.CharField(max_length=128)
+    attempts = models.PositiveSmallIntegerField(default=0)
+    is_used = models.BooleanField(default=False)
+    expires_at = models.DateTimeField()
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        abstract = True
+        ordering = ["-created_at"]
+
+    def is_expired(self) -> bool:
+        return timezone.now() > self.expires_at
+
+    def verify_code(self, raw_code: str) -> bool:
+        if self.is_used or self.is_expired() or self.attempts >= self.MAX_ATTEMPTS:
+            return False
+        self.attempts += 1
+        if check_password(raw_code, self.code_hash):
+            self.is_used = True
+            self.save(update_fields=["attempts", "is_used"])
+            return True
+        self.save(update_fields=["attempts"])
+        return False
+
+
+class PasswordResetOTP(BaseOTP):
     """Short-lived, hashed 6-digit OTP sent to a user's email or phone number."""
 
     class Channel(models.TextChoices):
         EMAIL = "email", "Email"
         SMS = "sms", "SMS"
 
-    OTP_TTL_SECONDS = 300
-    MAX_ATTEMPTS = 5
-
     user = models.ForeignKey(User, on_delete=models.CASCADE, related_name="reset_otps")
     channel = models.CharField(max_length=10, choices=Channel.choices)
     destination = models.CharField(max_length=254)
-    code_hash = models.CharField(max_length=128)
-    attempts = models.PositiveSmallIntegerField(default=0)
-    is_used = models.BooleanField(default=False)
-    expires_at = models.DateTimeField()
-    created_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:
         ordering = ["-created_at"]
@@ -123,16 +146,22 @@ class PasswordResetOTP(models.Model):
             expires_at=timezone.now() + timedelta(seconds=cls.OTP_TTL_SECONDS),
         )
 
-    def is_expired(self) -> bool:
-        return timezone.now() > self.expires_at
 
-    def verify_code(self, raw_code: str) -> bool:
-        if self.is_used or self.is_expired() or self.attempts >= self.MAX_ATTEMPTS:
-            return False
-        self.attempts += 1
-        if check_password(raw_code, self.code_hash):
-            self.is_used = True
-            self.save(update_fields=["attempts", "is_used"])
-            return True
-        self.save(update_fields=["attempts"])
-        return False
+class EmailSignupOTP(BaseOTP):
+    """Short-lived, hashed 6-digit OTP sent to verify an email before account creation."""
+
+    email = models.EmailField(max_length=254, db_index=True)
+    is_verified = models.BooleanField(default=False)
+
+    class Meta:
+        ordering = ["-created_at"]
+
+    @classmethod
+    def create_for_email(cls, *, email: str, raw_code: str) -> "EmailSignupOTP":
+        clean_email = email.strip().lower()
+        cls.objects.filter(email__iexact=clean_email, is_used=False).update(is_used=True)
+        return cls.objects.create(
+            email=clean_email,
+            code_hash=make_password(raw_code),
+            expires_at=timezone.now() + timedelta(seconds=cls.OTP_TTL_SECONDS),
+        )

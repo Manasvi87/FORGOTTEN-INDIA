@@ -13,11 +13,17 @@ interface AuthContextValue {
   token: string | null;
   isLoading: boolean;
   login: (email: string, password: string) => Promise<AuthUser>;
+  requestSignupOtp: (email: string) => Promise<OtpRequestResponse>;
+  verifySignupOtp: (
+    email: string,
+    otp: string
+  ) => Promise<{ detail: string; verification_token: string }>;
   register: (
     fullName: string,
     email: string,
     password: string,
-    confirmPassword: string
+    confirmPassword: string,
+    verificationToken: string
   ) => Promise<AuthUser>;
   logout: () => Promise<void>;
   requestOtp: (contact: string) => Promise<OtpRequestResponse>;
@@ -121,17 +127,24 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     return mapped;
   };
 
+  const requestSignupOtp = (email: string) => authApi.requestSignupOtp(email.trim());
+
+  const verifySignupOtp = (email: string, otp: string) =>
+    authApi.verifySignupOtp({ email: email.trim(), otp: otp.trim() });
+
   const register = async (
     fullName: string,
     email: string,
     password: string,
-    confirmPassword: string
+    confirmPassword: string,
+    verificationToken: string
   ): Promise<AuthUser> => {
     const data = await authApi.register({
       full_name: fullName.trim(),
       email: email.trim(),
       password,
       confirm_password: confirmPassword,
+      verification_token: verificationToken,
     });
     const mapped = mapApiUser(data.user);
     persistSession(data.token, mapped);
@@ -165,6 +178,8 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         token,
         isLoading,
         login,
+        requestSignupOtp,
+        verifySignupOtp,
         register,
         logout,
         requestOtp,

@@ -21,7 +21,16 @@ interface AuthPageProps {
 }
 
 export const AuthPage: React.FC<AuthPageProps> = ({ onBackHome }) => {
-  const { user, login, register, logout, requestOtp, verifyOtpReset } = useAuth();
+  const {
+    user,
+    login,
+    requestSignupOtp,
+    verifySignupOtp,
+    register,
+    logout,
+    requestOtp,
+    verifyOtpReset,
+  } = useAuth();
   const { lang } = useSiteLanguage();
   const t = UI_STRINGS[lang].auth;
 
@@ -30,6 +39,14 @@ export const AuthPage: React.FC<AuthPageProps> = ({ onBackHome }) => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
+
+  // Signup email OTP state
+  const [signupOtpDelivery, setSignupOtpDelivery] = useState<OtpRequestResponse | null>(null);
+  const [signupOtpInput, setSignupOtpInput] = useState('');
+  const [signupOtpSecondsLeft, setSignupOtpSecondsLeft] = useState(0);
+  const [signupVerificationToken, setSignupVerificationToken] = useState('');
+  const [isRequestingSignupOtp, setIsRequestingSignupOtp] = useState(false);
+  const [isVerifyingSignupOtp, setIsVerifyingSignupOtp] = useState(false);
 
   // Forgot password + backend OTP state
   const [resetContact, setResetContact] = useState('');
@@ -52,8 +69,88 @@ export const AuthPage: React.FC<AuthPageProps> = ({ onBackHome }) => {
     return () => window.clearInterval(timer);
   }, [otpSecondsLeft]);
 
+  useEffect(() => {
+    if (signupOtpSecondsLeft <= 0) return;
+    const timer = window.setInterval(() => {
+      setSignupOtpSecondsLeft((s) => (s > 0 ? s - 1 : 0));
+    }, 1000);
+    return () => window.clearInterval(timer);
+  }, [signupOtpSecondsLeft]);
+
+  const resetSignupOtpState = () => {
+    setSignupOtpDelivery(null);
+    setSignupOtpInput('');
+    setSignupOtpSecondsLeft(0);
+    setSignupVerificationToken('');
+  };
+
+  const handleRequestSignupOtp = async () => {
+    if (!email.trim() || !email.includes('@')) {
+      setStatusMessage({ type: 'error', text: t.errEnterEmailFirst });
+      return;
+    }
+    setIsRequestingSignupOtp(true);
+    setStatusMessage(null);
+    try {
+      const response = await requestSignupOtp(email);
+      setSignupOtpDelivery(response);
+      setSignupOtpSecondsLeft(response.expires_in_seconds || 300);
+      setSignupOtpInput('');
+      setSignupVerificationToken('');
+      setStatusMessage({ type: 'success', text: t.msgOtpSent });
+    } catch (err) {
+      setSignupOtpDelivery(null);
+      setSignupOtpSecondsLeft(0);
+      setStatusMessage({
+        type: 'error',
+        text: err instanceof ApiError ? err.message : t.errEnterEmailFirst,
+      });
+    } finally {
+      setIsRequestingSignupOtp(false);
+    }
+  };
+
+  const handleVerifySignupOtp = async () => {
+    if (!signupOtpDelivery) {
+      setStatusMessage({ type: 'error', text: t.errGenerateOtpFirst });
+      return;
+    }
+    if (signupOtpSecondsLeft <= 0) {
+      setStatusMessage({ type: 'error', text: t.errOtpExpired });
+      return;
+    }
+    if (!/^\d{6}$/.test(signupOtpInput.trim())) {
+      setStatusMessage({ type: 'error', text: t.errOtpMismatch });
+      return;
+    }
+    setIsVerifyingSignupOtp(true);
+    setStatusMessage(null);
+    try {
+      const res = await verifySignupOtp(email, signupOtpInput);
+      setSignupVerificationToken(res.verification_token);
+      setSignupOtpSecondsLeft(0);
+      setStatusMessage({ type: 'success', text: t.msgSignupVerified });
+    } catch (err) {
+      setStatusMessage({
+        type: 'error',
+        text: err instanceof ApiError ? err.message : t.errOtpMismatch,
+      });
+    } finally {
+      setIsVerifyingSignupOtp(false);
+    }
+  };
+
   const handleLoginSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (mode === 'signup' && !signupVerificationToken) {
+      if (signupOtpDelivery) {
+        await handleVerifySignupOtp();
+      } else {
+        await handleRequestSignupOtp();
+      }
+      return;
+    }
+
     if (
       !email.trim() ||
       !password.trim() ||
@@ -72,7 +169,8 @@ export const AuthPage: React.FC<AuthPageProps> = ({ onBackHome }) => {
     setStatusMessage(null);
     try {
       if (mode === 'signup') {
-        await register(name, email, password, confirmPassword);
+        await register(name, email, password, confirmPassword, signupVerificationToken);
+        resetSignupOtpState();
       } else {
         await login(email, password);
       }
@@ -311,6 +409,7 @@ export const AuthPage: React.FC<AuthPageProps> = ({ onBackHome }) => {
                   onClick={async () => {
                     await logout();
                     resetOtpState();
+                    resetSignupOtpState();
                     setMode('login');
                     setName('');
                     setPassword('');
@@ -331,6 +430,7 @@ export const AuthPage: React.FC<AuthPageProps> = ({ onBackHome }) => {
                     type="button"
                     className={`filter-chip ${mode === 'login' ? 'filter-chip--active' : ''}`}
                     onClick={() => {
+                      resetSignupOtpState();
                       setMode('login');
                       setStatusMessage(null);
                     }}
@@ -341,6 +441,7 @@ export const AuthPage: React.FC<AuthPageProps> = ({ onBackHome }) => {
                     type="button"
                     className={`filter-chip ${mode === 'signup' ? 'filter-chip--active' : ''}`}
                     onClick={() => {
+                      resetSignupOtpState();
                       setMode('signup');
                       setStatusMessage(null);
                     }}
@@ -383,52 +484,203 @@ export const AuthPage: React.FC<AuthPageProps> = ({ onBackHome }) => {
                     {mode === 'login' ? t.loginHeading : t.signupHeading}
                   </h2>
 
-                  {mode === 'signup' && (
-                    <label className="auth-field">
-                      <span>{t.nameLabel}</span>
-                      <input
-                        type="text"
-                        value={name}
-                        onChange={(e) => setName(e.target.value)}
-                        placeholder={t.namePlaceholder}
-                        required
-                      />
-                    </label>
-                  )}
+                  {mode === 'login' ? (
+                    <>
+                      <label className="auth-field">
+                        <span>{t.emailLabel}</span>
+                        <input
+                          type="email"
+                          value={email}
+                          onChange={(e) => setEmail(e.target.value)}
+                          placeholder="you@example.com"
+                          required
+                        />
+                      </label>
 
-                  <label className="auth-field">
-                    <span>{t.emailLabel}</span>
-                    <input
-                      type="email"
-                      value={email}
-                      onChange={(e) => setEmail(e.target.value)}
-                      placeholder="you@example.com"
-                      required
-                    />
-                  </label>
+                      <label className="auth-field">
+                        <span>{t.passwordLabel}</span>
+                        <input
+                          type="password"
+                          value={password}
+                          onChange={(e) => setPassword(e.target.value)}
+                          placeholder="••••••••"
+                          required
+                        />
+                      </label>
+                    </>
+                  ) : !signupVerificationToken ? (
+                    <>
+                      <p className="muted-meta" style={{ marginTop: 0, marginBottom: 4 }}>
+                        {t.signupStepEmailSub}
+                      </p>
 
-                  <label className="auth-field">
-                    <span>{t.passwordLabel}</span>
-                    <input
-                      type="password"
-                      value={password}
-                      onChange={(e) => setPassword(e.target.value)}
-                      placeholder="••••••••"
-                      required
-                    />
-                  </label>
+                      <label className="auth-field">
+                        <span>{t.emailLabel}</span>
+                        <div style={{ display: 'flex', gap: 8 }}>
+                          <input
+                            type="email"
+                            value={email}
+                            onChange={(e) => {
+                              setEmail(e.target.value);
+                              if (signupOtpDelivery) {
+                                resetSignupOtpState();
+                              }
+                            }}
+                            placeholder="you@example.com"
+                            style={{ flex: 1 }}
+                            required
+                          />
+                          <button
+                            type="button"
+                            className="btn-secondary"
+                            onClick={handleRequestSignupOtp}
+                            disabled={isRequestingSignupOtp}
+                            style={{ whiteSpace: 'nowrap', borderRadius: 10 }}
+                          >
+                            <RefreshCw size={14} />{' '}
+                            {signupOtpDelivery ? t.regenerateOtpBtn : t.generateOtpBtn}
+                          </button>
+                        </div>
+                      </label>
 
-                  {mode === 'signup' && (
-                    <label className="auth-field">
-                      <span>{t.confirmPasswordLabel}</span>
-                      <input
-                        type="password"
-                        value={confirmPassword}
-                        onChange={(e) => setConfirmPassword(e.target.value)}
-                        placeholder="••••••••"
-                        required
-                      />
-                    </label>
+                      {signupOtpDelivery && (
+                        <>
+                          <div
+                            style={{
+                              padding: '12px 14px',
+                              borderRadius: 10,
+                              background: 'var(--saffron-soft)',
+                              border: '1px solid rgba(212, 107, 30, 0.35)',
+                              display: 'flex',
+                              alignItems: 'center',
+                              justifyContent: 'space-between',
+                              gap: 10,
+                            }}
+                          >
+                            <div style={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
+                              <div
+                                style={{
+                                  fontSize: '0.82rem',
+                                  fontWeight: 700,
+                                  color: 'var(--saffron)',
+                                  display: 'flex',
+                                  alignItems: 'center',
+                                  gap: 6,
+                                }}
+                              >
+                                <Mail size={14} />
+                                <span>
+                                  {t.otpDispatchedTitle} • {t.otpSentChannelEmail}{' '}
+                                  <strong>{signupOtpDelivery.masked_destination}</strong>
+                                </span>
+                              </div>
+                              <div className="muted-meta" style={{ fontSize: '0.78rem' }}>
+                                {signupOtpDelivery.delivery_mode === 'console'
+                                  ? t.otpConsoleHint
+                                  : lang === 'hi'
+                                  ? 'कृपया अपने ईमेल इनबॉक्स या स्पैम फ़ोल्डर में 6-अंकीय कोड देखें।'
+                                  : 'Check your email inbox (or spam folder) for the 6-digit verification code.'}
+                              </div>
+                            </div>
+                            <span className="ev-badge ev-badge--neutral" style={{ flexShrink: 0 }}>
+                              <ShieldCheck size={13} /> {signupOtpSecondsLeft}s
+                            </span>
+                          </div>
+
+                          <label className="auth-field">
+                            <span>{t.enterOtpLabel}</span>
+                            <div style={{ display: 'flex', gap: 8 }}>
+                              <input
+                                type="text"
+                                inputMode="numeric"
+                                maxLength={6}
+                                value={signupOtpInput}
+                                onChange={(e) => setSignupOtpInput(e.target.value)}
+                                placeholder="000000"
+                                style={{ flex: 1 }}
+                                required
+                              />
+                              <button
+                                type="button"
+                                className="btn-primary"
+                                onClick={handleVerifySignupOtp}
+                                disabled={isVerifyingSignupOtp}
+                                style={{ whiteSpace: 'nowrap' }}
+                              >
+                                {t.verifyEmailBtn}
+                              </button>
+                            </div>
+                          </label>
+                        </>
+                      )}
+                    </>
+                  ) : (
+                    <>
+                      <div
+                        style={{
+                          padding: '10px 14px',
+                          borderRadius: 10,
+                          background: 'var(--ev-supported-bg)',
+                          border: '1px solid rgba(46, 125, 91, 0.28)',
+                          display: 'flex',
+                          alignItems: 'center',
+                          justifyContent: 'space-between',
+                          gap: 10,
+                          fontSize: '0.88rem',
+                          color: 'var(--ev-supported)',
+                          fontWeight: 600,
+                        }}
+                      >
+                        <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+                          <CheckCircle2 size={15} />
+                          {t.emailVerifiedBadge}: {email.trim()}
+                        </span>
+                        <button
+                          type="button"
+                          className="teal-link"
+                          onClick={() => {
+                            resetSignupOtpState();
+                            setStatusMessage(null);
+                          }}
+                          style={{ fontSize: '0.82rem' }}
+                        >
+                          {t.changeEmailBtn}
+                        </button>
+                      </div>
+
+                      <label className="auth-field">
+                        <span>{t.nameLabel}</span>
+                        <input
+                          type="text"
+                          value={name}
+                          onChange={(e) => setName(e.target.value)}
+                          placeholder={t.namePlaceholder}
+                          required
+                        />
+                      </label>
+
+                      <label className="auth-field">
+                        <span>{t.passwordLabel}</span>
+                        <input
+                          type="password"
+                          value={password}
+                          onChange={(e) => setPassword(e.target.value)}
+                          placeholder="••••••••"
+                          required
+                        />
+                      </label>
+
+                      <label className="auth-field">
+                        <span>{t.confirmPasswordLabel}</span>
+                        <input
+                          type="password"
+                          value={confirmPassword}
+                          onChange={(e) => setConfirmPassword(e.target.value)}
+                          placeholder="••••••••"
+                          required
+                        />
+                      </label>
+                    </>
                   )}
 
                   <div
@@ -460,6 +712,7 @@ export const AuthPage: React.FC<AuthPageProps> = ({ onBackHome }) => {
                           type="button"
                           className="teal-link"
                           onClick={() => {
+                            resetSignupOtpState();
                             setMode('login');
                             setStatusMessage(null);
                           }}
@@ -469,9 +722,11 @@ export const AuthPage: React.FC<AuthPageProps> = ({ onBackHome }) => {
                       </span>
                     )}
 
-                    <button type="submit" className="btn-primary" disabled={isSubmitting}>
-                      {mode === 'login' ? t.loginBtn : t.signupBtn}
-                    </button>
+                    {(mode === 'login' || signupVerificationToken) && (
+                      <button type="submit" className="btn-primary" disabled={isSubmitting}>
+                        {mode === 'login' ? t.loginBtn : t.signupBtn}
+                      </button>
+                    )}
                   </div>
                 </form>
               ) : (

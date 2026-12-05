@@ -111,11 +111,32 @@ export async function apiRequest<T>(
 }
 
 export const authApi = {
+  requestSignupOtp(email: string): Promise<OtpRequestResponse> {
+    return apiRequest<OtpRequestResponse>('/api/auth/signup/otp/request/', {
+      method: 'POST',
+      body: { email },
+    });
+  },
+
+  verifySignupOtp(input: {
+    email: string;
+    otp: string;
+  }): Promise<{ detail: string; verification_token: string }> {
+    return apiRequest<{ detail: string; verification_token: string }>(
+      '/api/auth/signup/otp/verify/',
+      {
+        method: 'POST',
+        body: input,
+      }
+    );
+  },
+
   register(input: {
     full_name: string;
     email: string;
     password: string;
     confirm_password: string;
+    verification_token: string;
   }): Promise<AuthTokenResponse> {
     return apiRequest<AuthTokenResponse>('/api/auth/register/', {
       method: 'POST',

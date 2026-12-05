@@ -75,6 +75,13 @@ export const UI_STRINGS: Record<
       forgotLink: string;
       loginBtn: string;
       signupBtn: string;
+      signupStepEmailSub: string;
+      verifyEmailBtn: string;
+      emailVerifiedBadge: string;
+      changeEmailBtn: string;
+      errEnterEmailFirst: string;
+      errVerifyEmailFirst: string;
+      msgSignupVerified: string;
       alreadyAccountPrompt: string;
       alreadyAccountLoginLink: string;
       forgotHeading: string;
@@ -305,6 +312,14 @@ export const UI_STRINGS: Record<
       forgotLink: 'Forgot password?',
       loginBtn: 'Sign In',
       signupBtn: 'Create Account',
+      signupStepEmailSub:
+        'Verify your email with a 6-digit OTP before setting your name and password.',
+      verifyEmailBtn: 'Verify OTP',
+      emailVerifiedBadge: 'Email Verified',
+      changeEmailBtn: 'Change email',
+      errEnterEmailFirst: 'Enter a valid email address first.',
+      errVerifyEmailFirst: 'Please verify your email with OTP before creating an account.',
+      msgSignupVerified: 'Email verified! Now choose your name and password to create your account.',
       alreadyAccountPrompt: 'Already have an account?',
       alreadyAccountLoginLink: 'Login',
       forgotHeading: 'Reset password with OTP',
@@ -538,6 +553,14 @@ export const UI_STRINGS: Record<
       forgotLink: 'पासवर्ड भूल गए?',
       loginBtn: 'लॉगिन करें',
       signupBtn: 'खाता बनाएँ',
+      signupStepEmailSub:
+        'अपना नाम और पासवर्ड सेट करने से पहले 6 अंकों के OTP से अपना ईमेल सत्यापित करें।',
+      verifyEmailBtn: 'OTP सत्यापित करें',
+      emailVerifiedBadge: 'ईमेल सत्यापित',
+      changeEmailBtn: 'ईमेल बदलें',
+      errEnterEmailFirst: 'पहले एक मान्य ईमेल पता दर्ज करें।',
+      errVerifyEmailFirst: 'खाता बनाने से पहले 6 अंकों के OTP से अपना ईमेल सत्यापित करें।',
+      msgSignupVerified: 'ईमेल सत्यापित हो गया! अब अपना नाम और पासवर्ड दर्ज कर खाता बनाएँ।',
       alreadyAccountPrompt: 'पहले से खाता है?',
       alreadyAccountLoginLink: 'लॉगिन करें',
       forgotHeading: 'OTP द्वारा पासवर्ड रीसेट करें',
