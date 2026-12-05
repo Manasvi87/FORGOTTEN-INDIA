@@ -62,6 +62,21 @@ function matchRamayanaKandaKey(sectionName: string): string | null {
   return null;
 }
 
+const COLLECTION_IMAGE_MAP: Record<string, string> = {
+  'bhagavad-gita': '/images/texts/bhagavad-gita.jpg',
+  'valmiki-ramayana': '/images/texts/valmiki-ramayana.jpg',
+  upanishads: '/images/texts/upanishads.jpg',
+  puranas: '/images/texts/puranas.jpg',
+  rigveda: '/images/rigveda-manuscript.jpg',
+  yajurveda: '/images/texts/yajurveda.jpg',
+  samaveda: '/images/texts/samaveda.jpg',
+  atharvaveda: '/images/texts/atharvaveda.jpg',
+};
+
+function getCollectionImage(collectionId: string): string {
+  return COLLECTION_IMAGE_MAP[collectionId] ?? '/images/palm-leaf-manuscript.jpg';
+}
+
 interface TextsPageProps {
   selectedCollectionId: string;
   onSelectCollection: (id: string) => void;
@@ -219,6 +234,9 @@ export const TextsPage: React.FC<TextsPageProps> = ({
                 onClick={() => openCollectionReader(col.id)}
               >
                 <div>
+                  <div className="texts-lobby-thumb">
+                    <img src={getCollectionImage(col.id)} alt={col.name} loading="lazy" />
+                  </div>
                   <div
                     style={{
                       display: 'flex',
@@ -312,6 +330,12 @@ export const TextsPage: React.FC<TextsPageProps> = ({
 
             <div className="texts-sidebar-scroll">
               <div>
+                <div className="texts-sidebar-preview">
+                  <img
+                    src={getCollectionImage(activeCollection.id)}
+                    alt={activeCollection.name}
+                  />
+                </div>
                 <p style={{ margin: '0 0 12px', fontSize: '0.88rem', color: 'var(--muted)', lineHeight: 1.55 }}>
                   {activeCollection.description}
                 </p>
@@ -503,7 +527,14 @@ export const TextsPage: React.FC<TextsPageProps> = ({
                           setOpenSectionKey(null);
                         }}
                       >
-                        <span style={{ fontWeight: 600, fontSize: '0.9rem' }}>{col.name}</span>
+                        <span style={{ display: 'flex', alignItems: 'center', gap: 9, minWidth: 0 }}>
+                          <img
+                            src={getCollectionImage(col.id)}
+                            alt=""
+                            className="texts-sidebar-col-thumb"
+                          />
+                          <span style={{ fontWeight: 600, fontSize: '0.9rem' }}>{col.name}</span>
+                        </span>
                         <span
                           style={{
                             fontSize: '0.74rem',
@@ -592,8 +623,8 @@ export const TextsPage: React.FC<TextsPageProps> = ({
           <FolioCorners />
           <div className="plum-archive-layer">
             <img
-              src="/images/rigveda-manuscript.jpg"
-              alt="Devanagari Rigveda manuscript page"
+              src={getCollectionImage(activeCollection.id)}
+              alt={activeCollection.name}
               className="plum-archive-img"
             />
           </div>
