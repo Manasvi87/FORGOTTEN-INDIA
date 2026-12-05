@@ -11,6 +11,7 @@ def main() -> None:
     """Run administrative tasks."""
     base_dir = Path(__file__).resolve().parent
     load_dotenv(base_dir / ".env")
+    load_dotenv(base_dir.parent / ".env.local")
     os.environ.setdefault("DJANGO_SETTINGS_MODULE", "config.settings.dev")
     from django.core.management import execute_from_command_line
 
