@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Footer } from './components/Footer';
+import { LoadingSplash } from './components/LoadingSplash';
 import { Navbar, PageId } from './components/Navbar';
 import { TEXT_COLLECTIONS } from './data/texts';
 import { TRADITIONS } from './data/traditions';
@@ -15,6 +16,7 @@ import { TodaysDebatePage } from './pages/TodaysDebatePage';
 import { TraditionsPage } from './pages/TraditionsPage';
 
 export const App: React.FC = () => {
+  const [showSplash, setShowSplash] = useState(true);
   const [activePage, setActivePage] = useState<PageId>('home');
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedTraditionId, setSelectedTraditionId] = useState(TRADITIONS[0].id);
@@ -41,6 +43,7 @@ export const App: React.FC = () => {
     <LanguageProvider>
       <AuthProvider>
         <LivingStoriesProvider>
+          {showSplash && <LoadingSplash onFinished={() => setShowSplash(false)} />}
           <div className="app-shell">
           <Navbar
             activePage={activePage}

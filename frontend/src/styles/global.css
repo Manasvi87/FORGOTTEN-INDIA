@@ -1420,3 +1420,240 @@ a {
     padding: 22px 18px;
   }
 }
+
+/* ==================== FRONT-VIEW BOOK TO LOTUS LOADING SPLASH ==================== */
+.splash-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background-color: var(--paper);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 1;
+  transition: opacity 0.45s ease;
+}
+
+.splash-overlay--fading {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.splash-logo-stage {
+  width: clamp(190px, 28vw, 270px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.splash-book-lotus-svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 8px 24px rgba(74, 29, 63, 0.14));
+}
+
+.bl-closed-spine {
+  animation: bl-spine-open 1.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.bl-center-petal {
+  animation: bl-center-bloom 1.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.bl-inner-left {
+  animation: bl-fold-inner-left 1.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.bl-inner-right {
+  animation: bl-fold-inner-right 1.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.bl-mid-left {
+  animation: bl-fold-mid-left 1.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.bl-mid-right {
+  animation: bl-fold-mid-right 1.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.bl-outer-left {
+  animation: bl-fold-outer-left 1.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.bl-outer-right {
+  animation: bl-fold-outer-right 1.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.bl-cradle-base {
+  animation: bl-cradle-widen 1.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes bl-spine-open {
+  0%,
+  20% {
+    opacity: 1;
+    transform: scaleX(1) scaleY(1);
+  }
+  42% {
+    opacity: 0.72;
+    transform: scaleX(1.32) scaleY(0.96);
+  }
+  62%,
+  100% {
+    opacity: 0;
+    transform: scaleX(1.65) scaleY(0.9);
+  }
+}
+
+@keyframes bl-center-bloom {
+  0%,
+  22% {
+    opacity: 0.25;
+    transform: scaleX(0.32) scaleY(0.94);
+  }
+  58% {
+    opacity: 0.95;
+    transform: scaleX(0.94) scaleY(1.01);
+  }
+  84%,
+  100% {
+    opacity: 1;
+    transform: scaleX(1) scaleY(1);
+  }
+}
+
+@keyframes bl-fold-outer-left {
+  0%,
+  22% {
+    opacity: 0.85;
+    transform: rotate(64deg) scaleX(0.55);
+  }
+  62% {
+    opacity: 1;
+    transform: rotate(-3deg) scaleX(1);
+  }
+  84%,
+  100% {
+    opacity: 1;
+    transform: rotate(0deg) scaleX(1);
+  }
+}
+
+@keyframes bl-fold-outer-right {
+  0%,
+  22% {
+    opacity: 0.85;
+    transform: rotate(-64deg) scaleX(0.55);
+  }
+  62% {
+    opacity: 1;
+    transform: rotate(3deg) scaleX(1);
+  }
+  84%,
+  100% {
+    opacity: 1;
+    transform: rotate(0deg) scaleX(1);
+  }
+}
+
+@keyframes bl-fold-mid-left {
+  0%,
+  26% {
+    opacity: 0.75;
+    transform: rotate(44deg) scaleX(0.55);
+  }
+  70% {
+    opacity: 1;
+    transform: rotate(-2deg) scaleX(1);
+  }
+  88%,
+  100% {
+    opacity: 1;
+    transform: rotate(0deg) scaleX(1);
+  }
+}
+
+@keyframes bl-fold-mid-right {
+  0%,
+  26% {
+    opacity: 0.75;
+    transform: rotate(-44deg) scaleX(0.55);
+  }
+  70% {
+    opacity: 1;
+    transform: rotate(2deg) scaleX(1);
+  }
+  88%,
+  100% {
+    opacity: 1;
+    transform: rotate(0deg) scaleX(1);
+  }
+}
+
+@keyframes bl-fold-inner-left {
+  0%,
+  32% {
+    opacity: 0.65;
+    transform: rotate(24deg) scaleX(0.6);
+  }
+  78% {
+    opacity: 1;
+    transform: rotate(-1.5deg) scaleX(1);
+  }
+  92%,
+  100% {
+    opacity: 1;
+    transform: rotate(0deg) scaleX(1);
+  }
+}
+
+@keyframes bl-fold-inner-right {
+  0%,
+  32% {
+    opacity: 0.65;
+    transform: rotate(-24deg) scaleX(0.6);
+  }
+  78% {
+    opacity: 1;
+    transform: rotate(1.5deg) scaleX(1);
+  }
+  92%,
+  100% {
+    opacity: 1;
+    transform: rotate(0deg) scaleX(1);
+  }
+}
+
+@keyframes bl-cradle-widen {
+  0%,
+  20% {
+    transform: scaleX(0.2);
+  }
+  68% {
+    transform: scaleX(1.03);
+  }
+  88%,
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bl-closed-spine {
+    opacity: 0;
+    animation: none;
+  }
+  .bl-center-petal,
+  .bl-inner-left,
+  .bl-inner-right,
+  .bl-mid-left,
+  .bl-mid-right,
+  .bl-outer-left,
+  .bl-outer-right,
+  .bl-cradle-base {
+    animation: none;
+    transform: none;
+    opacity: 1;
+  }
+}
