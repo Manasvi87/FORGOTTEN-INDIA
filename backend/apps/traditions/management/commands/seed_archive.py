@@ -6,6 +6,7 @@ from django.conf import settings
 from django.core.management.base import BaseCommand, CommandError
 from django.db import transaction
 
+from apps.accounts.notifications import suppress_content_notifications
 from apps.traditions.models import ShlokaOfDay, TextCollection, VerseEntry
 from apps.traditions.ts_importer import load_frontend_shlokas, load_frontend_texts
 
@@ -23,6 +24,10 @@ class Command(BaseCommand):
 
     @transaction.atomic
     def handle(self, *args, **options) -> None:
+        with suppress_content_notifications():
+            self._run_seed(options)
+
+    def _run_seed(self, options) -> None:
         frontend_dir = Path(options["frontend_dir"])
         if not (frontend_dir / "src" / "data" / "texts.ts").exists():
             raise CommandError(f"Could not find texts.ts under: {frontend_dir}")

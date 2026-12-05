@@ -13,6 +13,38 @@ export interface ApiUser {
   full_name: string;
   phone_number: string;
   date_joined: string;
+  is_staff?: boolean;
+  is_superuser?: boolean;
+  is_banned?: boolean;
+  is_suspended?: boolean;
+  suspended_until?: string | null;
+}
+
+export interface AdminUserItem {
+  id: number;
+  full_name: string;
+  email: string | null;
+  phone_number: string;
+  date_joined: string;
+  last_login: string | null;
+  is_active: boolean;
+  is_staff: boolean;
+  is_superuser: boolean;
+  is_banned: boolean;
+  ban_reason: string;
+  banned_at: string | null;
+  is_suspended: boolean;
+  suspended_until: string | null;
+  suspension_reason: string;
+  forgot_password_attempts: number;
+}
+
+export interface AdminUsersResponse {
+  total_users: number;
+  active_users: number;
+  banned_users: number;
+  suspended_users: number;
+  users: AdminUserItem[];
 }
 
 export interface AuthTokenResponse {
@@ -165,6 +197,97 @@ export const authApi = {
     });
   },
 
+  deleteAccount(token: string, password: string): Promise<{ detail: string }> {
+    return apiRequest<{ detail: string }>('/api/auth/me/delete/', {
+      method: 'POST',
+      token,
+      body: { password },
+    });
+  },
+
+  adminListUsers(token: string, query = ''): Promise<AdminUsersResponse> {
+    const qs = query.trim() ? `?q=${encodeURIComponent(query.trim())}` : '';
+    return apiRequest<AdminUsersResponse>(`/api/auth/admin/users/${qs}`, {
+      method: 'GET',
+      token,
+    });
+  },
+
+  adminBanUser(
+    token: string,
+    userId: number,
+    reason = ''
+  ): Promise<{ detail: string; user: AdminUserItem }> {
+    return apiRequest<{ detail: string; user: AdminUserItem }>(
+      `/api/auth/admin/users/${userId}/ban/`,
+      {
+        method: 'POST',
+        token,
+        body: { reason },
+      }
+    );
+  },
+
+  adminUnbanUser(
+    token: string,
+    userId: number
+  ): Promise<{ detail: string; user: AdminUserItem }> {
+    return apiRequest<{ detail: string; user: AdminUserItem }>(
+      `/api/auth/admin/users/${userId}/unban/`,
+      {
+        method: 'POST',
+        token,
+      }
+    );
+  },
+
+  adminSuspendUser(
+    token: string,
+    userId: number,
+    hours = 24,
+    reason = ''
+  ): Promise<{ detail: string; user: AdminUserItem }> {
+    return apiRequest<{ detail: string; user: AdminUserItem }>(
+      `/api/auth/admin/users/${userId}/suspend/`,
+      {
+        method: 'POST',
+        token,
+        body: { hours, reason },
+      }
+    );
+  },
+
+  adminUnsuspendUser(
+    token: string,
+    userId: number
+  ): Promise<{ detail: string; user: AdminUserItem }> {
+    return apiRequest<{ detail: string; user: AdminUserItem }>(
+      `/api/auth/admin/users/${userId}/unsuspend/`,
+      {
+        method: 'POST',
+        token,
+      }
+    );
+  },
+
+  getNotifications(token: string): Promise<NotificationsResponse> {
+    return apiRequest<NotificationsResponse>('/api/auth/notifications/', {
+      method: 'GET',
+      token,
+    });
+  },
+
+  markNotificationRead(
+    token: string,
+    notificationId?: number
+  ): Promise<{ unread_count: number }> {
+    return apiRequest<{ unread_count: number }>('/api/auth/notifications/mark-read/', {
+      method: 'POST',
+      token,
+      body: notificationId !== undefined ? { notification_id: notificationId } : {},
+    });
+  },
+
   requestOtp(contact: string): Promise<OtpRequestResponse> {
     return apiRequest<OtpRequestResponse>('/api/auth/otp/request/', {
       method: 'POST',
@@ -184,6 +307,23 @@ export const authApi = {
   },
 };
 
+export interface UserNotificationDto {
+  id: number;
+  category: 'tradition' | 'text' | 'shloka' | 'story' | 'debate' | 'review';
+  title: string;
+  title_hi: string;
+  message: string;
+  message_hi: string;
+  target_page: 'home' | 'traditions' | 'texts' | 'ask-guide' | 'todays-debate' | 'auth';
+  is_read: boolean;
+  created_at: string;
+}
+
+export interface NotificationsResponse {
+  unread_count: number;
+  notifications: UserNotificationDto[];
+}
+
 export interface CommunityStoryDto {
   id: string;
   traditionId: string;
@@ -193,6 +333,15 @@ export interface CommunityStoryDto {
   submittedBy?: string | null;
   createdAt: string;
   status: 'pending' | 'approved' | 'rejected';
+  moderatorNotes?: string;
+  reviewedAt?: string | null;
+}
+
+export interface AdminStoriesResponse {
+  pending_count: number;
+  approved_count: number;
+  rejected_count: number;
+  stories: CommunityStoryDto[];
 }
 
 export interface DebateThreadDto extends DebateThread {
@@ -274,6 +423,50 @@ export const communityApi = {
       body: input,
       token,
     });
+  },
+
+  adminListStories(
+    token: string,
+    lang: 'en' | 'hi',
+    statusFilter: 'all' | 'pending' | 'approved' | 'rejected' = 'all'
+  ): Promise<AdminStoriesResponse> {
+    return apiRequest<AdminStoriesResponse>(
+      `/api/admin/stories/?lang=${lang}&status=${statusFilter}`,
+      {
+        method: 'GET',
+        token,
+      }
+    );
+  },
+
+  adminApproveStory(
+    token: string,
+    storyId: string,
+    notes = ''
+  ): Promise<{ detail: string; story: CommunityStoryDto }> {
+    return apiRequest<{ detail: string; story: CommunityStoryDto }>(
+      `/api/admin/stories/${encodeURIComponent(storyId)}/approve/`,
+      {
+        method: 'POST',
+        token,
+        body: { notes },
+      }
+    );
+  },
+
+  adminRejectStory(
+    token: string,
+    storyId: string,
+    notes = ''
+  ): Promise<{ detail: string; story: CommunityStoryDto }> {
+    return apiRequest<{ detail: string; story: CommunityStoryDto }>(
+      `/api/admin/stories/${encodeURIComponent(storyId)}/reject/`,
+      {
+        method: 'POST',
+        token,
+        body: { notes },
+      }
+    );
   },
 
   getDebates(

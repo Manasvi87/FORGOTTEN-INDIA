@@ -1,17 +1,35 @@
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import {
   ArrowLeft,
+  Ban,
+  BookCheck,
+  Check,
   CheckCircle2,
+  Clock,
   KeyRound,
   LogOut,
   Mail,
   RefreshCw,
+  ShieldAlert,
   ShieldCheck,
+  Trash2,
   UserCheck,
+  Users,
+  XCircle,
 } from 'lucide-react';
-import { ApiError, OtpRequestResponse } from '../api/client';
+import {
+  AdminStoriesResponse,
+  AdminUserItem,
+  AdminUsersResponse,
+  ApiError,
+  CommunityStoryDto,
+  OtpRequestResponse,
+  authApi,
+  communityApi,
+} from '../api/client';
 import { useAuth } from '../i18n/AuthContext';
 import { useSiteLanguage } from '../i18n/LanguageContext';
+import { useLivingStories } from '../i18n/LivingStoriesContext';
 import { UI_STRINGS } from '../i18n/uiStrings';
 
 type AuthMode = 'login' | 'signup' | 'forgot';
@@ -23,22 +41,46 @@ interface AuthPageProps {
 export const AuthPage: React.FC<AuthPageProps> = ({ onBackHome }) => {
   const {
     user,
+    token,
     login,
     requestSignupOtp,
     verifySignupOtp,
     register,
     logout,
+    deleteAccount,
     requestOtp,
     verifyOtpReset,
   } = useAuth();
   const { lang } = useSiteLanguage();
+  const { refreshStories } = useLivingStories();
   const t = UI_STRINGS[lang].auth;
+
+  const isAdminUser = Boolean(user?.isStaff || user?.isSuperuser);
 
   const [mode, setMode] = useState<AuthMode>('login');
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
+
+  // Self-service account deletion state
+  const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
+  const [deletePassword, setDeletePassword] = useState('');
+  const [isDeletingAccount, setIsDeletingAccount] = useState(false);
+
+  // Owner/admin user management state
+  const [adminOverview, setAdminOverview] = useState<AdminUsersResponse | null>(null);
+  const [adminSearch, setAdminSearch] = useState('');
+  const [adminReason, setAdminReason] = useState('');
+  const [isLoadingUsers, setIsLoadingUsers] = useState(false);
+  const [moderatingUserId, setModeratingUserId] = useState<number | null>(null);
+
+  // Owner/admin Elder Story review queue state
+  const [adminStories, setAdminStories] = useState<AdminStoriesResponse | null>(null);
+  const [storyFilter, setStoryFilter] = useState<'pending' | 'all'>('pending');
+  const [storyReviewNotes, setStoryReviewNotes] = useState('');
+  const [isLoadingStories, setIsLoadingStories] = useState(false);
+  const [moderatingStoryId, setModeratingStoryId] = useState<string | null>(null);
 
   // Signup email OTP state
   const [signupOtpDelivery, setSignupOtpDelivery] = useState<OtpRequestResponse | null>(null);
@@ -76,6 +118,148 @@ export const AuthPage: React.FC<AuthPageProps> = ({ onBackHome }) => {
     }, 1000);
     return () => window.clearInterval(timer);
   }, [signupOtpSecondsLeft]);
+
+  const loadAdminUsers = useCallback(
+    async (searchTerm = adminSearch) => {
+      if (!token || !isAdminUser) return;
+      setIsLoadingUsers(true);
+      try {
+        const res = await authApi.adminListUsers(token, searchTerm);
+        setAdminOverview(res);
+      } catch (err) {
+        setStatusMessage({
+          type: 'error',
+          text: err instanceof ApiError ? err.message : 'Unable to load registered users.',
+        });
+      } finally {
+        setIsLoadingUsers(false);
+      }
+    },
+    [token, isAdminUser, adminSearch]
+  );
+
+  const loadAdminStories = useCallback(
+    async (filterMode: 'pending' | 'all' = storyFilter) => {
+      if (!token || !isAdminUser) return;
+      setIsLoadingStories(true);
+      try {
+        const res = await communityApi.adminListStories(token, lang, filterMode);
+        setAdminStories(res);
+      } catch (err) {
+        setStatusMessage({
+          type: 'error',
+          text: err instanceof ApiError ? err.message : 'Unable to load story review queue.',
+        });
+      } finally {
+        setIsLoadingStories(false);
+      }
+    },
+    [token, isAdminUser, lang, storyFilter]
+  );
+
+  useEffect(() => {
+    if (token && isAdminUser) {
+      void loadAdminUsers('');
+      void loadAdminStories(storyFilter);
+    } else {
+      setAdminOverview(null);
+      setAdminStories(null);
+    }
+  }, [token, isAdminUser, loadAdminUsers, loadAdminStories, storyFilter]);
+
+  const applyStoryDecision = async (
+    story: CommunityStoryDto,
+    decision: 'approve' | 'reject'
+  ) => {
+    if (!token) return;
+    setModeratingStoryId(story.id);
+    setStatusMessage(null);
+    try {
+      const result =
+        decision === 'approve'
+          ? await communityApi.adminApproveStory(token, story.id, storyReviewNotes)
+          : await communityApi.adminRejectStory(token, story.id, storyReviewNotes);
+      setStatusMessage({ type: 'success', text: result.detail });
+      await loadAdminStories();
+      await refreshStories();
+      window.dispatchEvent(new Event('fi-notifications-refresh'));
+    } catch (err) {
+      setStatusMessage({
+        type: 'error',
+        text: err instanceof ApiError ? err.message : 'Unable to update story status.',
+      });
+    } finally {
+      setModeratingStoryId(null);
+    }
+  };
+
+  const handleDeleteOwnAccount = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!deletePassword.trim()) {
+      setStatusMessage({
+        type: 'error',
+        text:
+          lang === 'hi'
+            ? 'खाता हटाने की पुष्टि के लिए अपना पासवर्ड दर्ज करें।'
+            : 'Please enter your current password to confirm account deletion.',
+      });
+      return;
+    }
+    setIsDeletingAccount(true);
+    setStatusMessage(null);
+    try {
+      await deleteAccount(deletePassword);
+      setShowDeleteConfirm(false);
+      setDeletePassword('');
+      setPassword('');
+      setConfirmPassword('');
+      setMode('login');
+      setStatusMessage({
+        type: 'success',
+        text:
+          lang === 'hi'
+            ? 'आपका खाता स्थायी रूप से हटा दिया गया है।'
+            : 'Your account has been permanently deleted.',
+      });
+    } catch (err) {
+      setStatusMessage({
+        type: 'error',
+        text: err instanceof ApiError ? err.message : 'Unable to delete account.',
+      });
+    } finally {
+      setIsDeletingAccount(false);
+    }
+  };
+
+  const applyModerationAction = async (
+    target: AdminUserItem,
+    action: 'ban' | 'unban' | 'suspend' | 'unsuspend'
+  ) => {
+    if (!token) return;
+    setModeratingUserId(target.id);
+    setStatusMessage(null);
+    try {
+      let result: { detail: string; user: AdminUserItem };
+      if (action === 'ban') {
+        result = await authApi.adminBanUser(token, target.id, adminReason);
+      } else if (action === 'unban') {
+        result = await authApi.adminUnbanUser(token, target.id);
+      } else if (action === 'suspend') {
+        result = await authApi.adminSuspendUser(token, target.id, 24, adminReason);
+      } else {
+        result = await authApi.adminUnsuspendUser(token, target.id);
+      }
+      setStatusMessage({ type: 'success', text: result.detail });
+      await loadAdminUsers();
+    } catch (err) {
+      setStatusMessage({
+        type: 'error',
+        text: err instanceof ApiError ? err.message : 'Moderation action failed.',
+      });
+    } finally {
+      setModeratingUserId(null);
+    }
+  };
 
   const resetSignupOtpState = () => {
     setSignupOtpDelivery(null);
@@ -410,6 +594,8 @@ export const AuthPage: React.FC<AuthPageProps> = ({ onBackHome }) => {
                     await logout();
                     resetOtpState();
                     resetSignupOtpState();
+                    setShowDeleteConfirm(false);
+                    setDeletePassword('');
                     setMode('login');
                     setName('');
                     setPassword('');
@@ -419,6 +605,591 @@ export const AuthPage: React.FC<AuthPageProps> = ({ onBackHome }) => {
                 >
                   <LogOut size={15} /> {t.logoutBtn}
                 </button>
+              </div>
+
+              {statusMessage && (
+                <div
+                  role="status"
+                  style={{
+                    padding: '10px 14px',
+                    borderRadius: 10,
+                    marginTop: 16,
+                    fontSize: '0.88rem',
+                    fontWeight: 500,
+                    background:
+                      statusMessage.type === 'success'
+                        ? 'var(--ev-supported-bg)'
+                        : 'var(--ev-unsupported-bg)',
+                    color:
+                      statusMessage.type === 'success'
+                        ? 'var(--ev-supported)'
+                        : 'var(--ev-unsupported)',
+                    border:
+                      statusMessage.type === 'success'
+                        ? '1px solid rgba(46, 125, 91, 0.28)'
+                        : '1px solid rgba(178, 58, 72, 0.28)',
+                  }}
+                >
+                  {statusMessage.text}
+                </div>
+              )}
+
+              {/* Owner / Admin Total User Count & Ban/Suspend Panel */}
+              {isAdminUser && (
+                <div
+                  style={{
+                    marginTop: 22,
+                    paddingTop: 20,
+                    borderTop: '1px solid var(--line)',
+                  }}
+                >
+                  <div
+                    style={{
+                      display: 'flex',
+                      flexWrap: 'wrap',
+                      alignItems: 'center',
+                      justifyContent: 'space-between',
+                      gap: 10,
+                      marginBottom: 12,
+                    }}
+                  >
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                      <Users size={18} color="var(--plum)" />
+                      <h3 style={{ margin: 0, fontSize: '1.08rem', color: 'var(--plum)' }}>
+                        {lang === 'hi' ? 'प्रबंधक उपयोगकर्ता पैनल' : 'Owner User Management'}
+                      </h3>
+                    </div>
+                    <button
+                      type="button"
+                      className="btn-secondary"
+                      style={{ padding: '6px 12px', minHeight: 34, fontSize: '0.82rem' }}
+                      onClick={() => void loadAdminUsers()}
+                      disabled={isLoadingUsers}
+                    >
+                      <RefreshCw size={14} /> {lang === 'hi' ? 'रीफ्रेश' : 'Refresh'}
+                    </button>
+                  </div>
+
+                  {adminOverview && (
+                    <>
+                      <div className="admin-stats-grid">
+                        <div className="admin-stat-box">
+                          <div className="muted-meta" style={{ fontSize: '0.74rem' }}>
+                            {lang === 'hi' ? 'कुल उपयोगकर्ता' : 'Total Users'}
+                          </div>
+                          <div style={{ fontSize: '1.35rem', fontWeight: 700, color: 'var(--plum)' }}>
+                            {adminOverview.total_users}
+                          </div>
+                        </div>
+                        <div className="admin-stat-box">
+                          <div className="muted-meta" style={{ fontSize: '0.74rem' }}>
+                            {lang === 'hi' ? 'सक्रिय' : 'Active'}
+                          </div>
+                          <div
+                            style={{
+                              fontSize: '1.35rem',
+                              fontWeight: 700,
+                              color: 'var(--ev-supported)',
+                            }}
+                          >
+                            {adminOverview.active_users}
+                          </div>
+                        </div>
+                        <div className="admin-stat-box">
+                          <div className="muted-meta" style={{ fontSize: '0.74rem' }}>
+                            {lang === 'hi' ? 'निलंबित' : 'Suspended'}
+                          </div>
+                          <div
+                            style={{
+                              fontSize: '1.35rem',
+                              fontWeight: 700,
+                              color: 'var(--ev-uncertain)',
+                            }}
+                          >
+                            {adminOverview.suspended_users}
+                          </div>
+                        </div>
+                        <div className="admin-stat-box">
+                          <div className="muted-meta" style={{ fontSize: '0.74rem' }}>
+                            {lang === 'hi' ? 'प्रतिबंधित' : 'Banned'}
+                          </div>
+                          <div
+                            style={{
+                              fontSize: '1.35rem',
+                              fontWeight: 700,
+                              color: 'var(--ev-unsupported)',
+                            }}
+                          >
+                            {adminOverview.banned_users}
+                          </div>
+                        </div>
+                      </div>
+
+                      <div
+                        style={{
+                          display: 'flex',
+                          flexDirection: 'column',
+                          gap: 8,
+                          marginBottom: 12,
+                        }}
+                      >
+                        <div className="auth-otp-row">
+                          <input
+                            type="text"
+                            className="debate-input"
+                            value={adminSearch}
+                            onChange={(e) => setAdminSearch(e.target.value)}
+                            placeholder={
+                              lang === 'hi'
+                                ? 'नाम या ईमेल से खोजें...'
+                                : 'Filter users by name or email...'
+                            }
+                          />
+                          <button
+                            type="button"
+                            className="btn-secondary"
+                            style={{ borderRadius: 10 }}
+                            onClick={() => void loadAdminUsers(adminSearch)}
+                            disabled={isLoadingUsers}
+                          >
+                            {lang === 'hi' ? 'खोजें' : 'Search'}
+                          </button>
+                        </div>
+                        <input
+                          type="text"
+                          className="debate-input"
+                          value={adminReason}
+                          onChange={(e) => setAdminReason(e.target.value)}
+                          placeholder={
+                            lang === 'hi'
+                              ? 'वैकल्पिक कारण (प्रतिबंध या निलंबन के लिए)'
+                              : 'Optional reason for ban or 24h suspension'
+                          }
+                        />
+                      </div>
+
+                      <div
+                        style={{
+                          display: 'flex',
+                          flexDirection: 'column',
+                          gap: 10,
+                          maxHeight: 340,
+                          overflowY: 'auto',
+                        }}
+                      >
+                        {adminOverview.users.map((item) => {
+                          const isSelf = item.id === user.id;
+                          const isBusy = moderatingUserId === item.id;
+                          return (
+                            <div key={item.id} className="admin-user-card">
+                              <div className="admin-user-head">
+                                <div style={{ minWidth: 0 }}>
+                                  <div
+                                    style={{
+                                      fontWeight: 700,
+                                      fontSize: '0.94rem',
+                                      color: 'var(--ink)',
+                                    }}
+                                  >
+                                    {item.full_name}
+                                    {isSelf ? (lang === 'hi' ? ' (आप)' : ' (You)') : ''}
+                                  </div>
+                                  <div
+                                    className="muted-meta"
+                                    style={{ fontSize: '0.8rem', overflowWrap: 'anywhere' }}
+                                  >
+                                    {item.email || '—'}
+                                  </div>
+                                </div>
+
+                                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
+                                  {(item.is_staff || item.is_superuser) && (
+                                    <span className="ev-badge ev-badge--neutral">Admin</span>
+                                  )}
+                                  {item.is_banned ? (
+                                    <span className="ev-badge ev-badge--unsupported">
+                                      <Ban size={12} /> {lang === 'hi' ? 'प्रतिबंधित' : 'Banned'}
+                                    </span>
+                                  ) : item.is_suspended ? (
+                                    <span className="ev-badge ev-badge--uncertain">
+                                      <Clock size={12} />{' '}
+                                      {lang === 'hi' ? 'निलंबित' : 'Suspended'}
+                                    </span>
+                                  ) : (
+                                    <span className="ev-badge ev-badge--supported">
+                                      {lang === 'hi' ? 'सक्रिय' : 'Active'}
+                                    </span>
+                                  )}
+                                  {item.forgot_password_attempts > 0 && (
+                                    <span className="ev-badge ev-badge--neutral">
+                                      OTP reset: {item.forgot_password_attempts}/6
+                                    </span>
+                                  )}
+                                </div>
+                              </div>
+
+                              {(item.ban_reason || item.suspension_reason) && (
+                                <div className="muted-meta" style={{ fontSize: '0.78rem' }}>
+                                  {item.is_banned ? item.ban_reason : item.suspension_reason}
+                                </div>
+                              )}
+
+                              {!isSelf && (
+                                <div className="admin-user-actions">
+                                  {item.is_suspended ? (
+                                    <button
+                                      type="button"
+                                      className="btn-secondary"
+                                      style={{ padding: '5px 12px', minHeight: 32, fontSize: '0.79rem' }}
+                                      disabled={isBusy}
+                                      onClick={() => void applyModerationAction(item, 'unsuspend')}
+                                    >
+                                      <ShieldCheck size={13} />{' '}
+                                      {lang === 'hi' ? 'निलंबन हटाएँ' : 'Lift Suspension'}
+                                    </button>
+                                  ) : (
+                                    <button
+                                      type="button"
+                                      className="btn-secondary"
+                                      style={{ padding: '5px 12px', minHeight: 32, fontSize: '0.79rem' }}
+                                      disabled={isBusy || item.is_banned}
+                                      onClick={() => void applyModerationAction(item, 'suspend')}
+                                    >
+                                      <Clock size={13} />{' '}
+                                      {lang === 'hi' ? '24 घंटे निलंबित करें' : 'Suspend 24h'}
+                                    </button>
+                                  )}
+
+                                  {item.is_banned ? (
+                                    <button
+                                      type="button"
+                                      className="btn-secondary"
+                                      style={{ padding: '5px 12px', minHeight: 32, fontSize: '0.79rem' }}
+                                      disabled={isBusy}
+                                      onClick={() => void applyModerationAction(item, 'unban')}
+                                    >
+                                      <ShieldAlert size={13} />{' '}
+                                      {lang === 'hi' ? 'प्रतिबंध हटाएँ' : 'Unban'}
+                                    </button>
+                                  ) : (
+                                    <button
+                                      type="button"
+                                      className="btn-danger-outline"
+                                      style={{ padding: '5px 12px', minHeight: 32, fontSize: '0.79rem' }}
+                                      disabled={isBusy}
+                                      onClick={() => void applyModerationAction(item, 'ban')}
+                                    >
+                                      <Ban size={13} /> {lang === 'hi' ? 'प्रतिबंधित करें' : 'Ban User'}
+                                    </button>
+                                  )}
+                                </div>
+                              )}
+                            </div>
+                          );
+                        })}
+                      </div>
+                    </>
+                  )}
+                </div>
+              )}
+
+              {/* Owner / Admin Living Archive Story Review Queue */}
+              {isAdminUser && (
+                <div
+                  style={{
+                    marginTop: 22,
+                    paddingTop: 20,
+                    borderTop: '1px solid var(--line)',
+                  }}
+                >
+                  <div
+                    style={{
+                      display: 'flex',
+                      flexWrap: 'wrap',
+                      alignItems: 'center',
+                      justifyContent: 'space-between',
+                      gap: 10,
+                      marginBottom: 12,
+                    }}
+                  >
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                      <BookCheck size={18} color="var(--teal)" />
+                      <h3 style={{ margin: 0, fontSize: '1.08rem', color: 'var(--plum)' }}>
+                        {lang === 'hi' ? 'जीवंत कहानी समीक्षा कतार' : 'Living Archive Story Review'}
+                      </h3>
+                    </div>
+                    <button
+                      type="button"
+                      className="btn-secondary"
+                      style={{ padding: '6px 12px', minHeight: 34, fontSize: '0.82rem' }}
+                      onClick={() => void loadAdminStories()}
+                      disabled={isLoadingStories}
+                    >
+                      <RefreshCw size={14} /> {lang === 'hi' ? 'रीफ्रेश' : 'Refresh'}
+                    </button>
+                  </div>
+
+                  {adminStories && (
+                    <>
+                      <div
+                        style={{
+                          display: 'flex',
+                          flexWrap: 'wrap',
+                          alignItems: 'center',
+                          justifyContent: 'space-between',
+                          gap: 8,
+                          marginBottom: 10,
+                        }}
+                      >
+                        <div className="filter-chip-row">
+                          <button
+                            type="button"
+                            className={`filter-chip ${
+                              storyFilter === 'pending' ? 'filter-chip--active' : ''
+                            }`}
+                            onClick={() => setStoryFilter('pending')}
+                          >
+                            {lang === 'hi'
+                              ? `लंबित (${adminStories.pending_count})`
+                              : `Pending (${adminStories.pending_count})`}
+                          </button>
+                          <button
+                            type="button"
+                            className={`filter-chip ${
+                              storyFilter === 'all' ? 'filter-chip--active' : ''
+                            }`}
+                            onClick={() => setStoryFilter('all')}
+                          >
+                            {lang === 'hi'
+                              ? `सभी (${
+                                  adminStories.pending_count +
+                                  adminStories.approved_count +
+                                  adminStories.rejected_count
+                                })`
+                              : `All (${
+                                  adminStories.pending_count +
+                                  adminStories.approved_count +
+                                  adminStories.rejected_count
+                                })`}
+                          </button>
+                        </div>
+
+                        <span className="muted-meta" style={{ fontSize: '0.78rem' }}>
+                          {lang === 'hi'
+                            ? `स्वीकृत: ${adminStories.approved_count} • अस्वीकृत: ${adminStories.rejected_count}`
+                            : `Approved: ${adminStories.approved_count} • Rejected: ${adminStories.rejected_count}`}
+                        </span>
+                      </div>
+
+                      <input
+                        type="text"
+                        className="debate-input"
+                        style={{ marginBottom: 10 }}
+                        value={storyReviewNotes}
+                        onChange={(e) => setStoryReviewNotes(e.target.value)}
+                        placeholder={
+                          lang === 'hi'
+                            ? 'समीक्षा टिप्पणी (वैकल्पिक)'
+                            : 'Optional review note for approval/rejection'
+                        }
+                      />
+
+                      {adminStories.stories.length === 0 ? (
+                        <div
+                          className="muted-meta"
+                          style={{
+                            padding: '12px 14px',
+                            borderRadius: 10,
+                            background: 'var(--paper)',
+                            border: '1px solid var(--line)',
+                            fontSize: '0.86rem',
+                          }}
+                        >
+                          {storyFilter === 'pending'
+                            ? lang === 'hi'
+                              ? 'समीक्षा के लिए कोई लंबित कहानी नहीं है।'
+                              : 'No elder stories waiting for review right now.'
+                            : lang === 'hi'
+                            ? 'अभी तक कोई कहानी सबमिट नहीं हुई है।'
+                            : 'No community stories submitted yet.'}
+                        </div>
+                      ) : (
+                        <div
+                          style={{
+                            display: 'flex',
+                            flexDirection: 'column',
+                            gap: 10,
+                            maxHeight: 360,
+                            overflowY: 'auto',
+                          }}
+                        >
+                          {adminStories.stories.map((story) => {
+                            const isBusy = moderatingStoryId === story.id;
+                            return (
+                              <div key={story.id} className="admin-user-card">
+                                <div className="admin-user-head">
+                                  <div style={{ minWidth: 0 }}>
+                                    <div style={{ fontWeight: 700, fontSize: '0.94rem' }}>
+                                      {story.elderName} •{' '}
+                                      <span className="muted-meta" style={{ fontWeight: 500 }}>
+                                        {story.region}
+                                      </span>
+                                    </div>
+                                    <div className="muted-meta" style={{ fontSize: '0.78rem' }}>
+                                      {lang === 'hi' ? 'प्रेषक:' : 'Submitted by:'}{' '}
+                                      {story.submittedBy || 'Reader'} • {story.traditionId} •{' '}
+                                      {story.createdAt}
+                                    </div>
+                                  </div>
+
+                                  <span
+                                    className={`ev-badge ${
+                                      story.status === 'approved'
+                                        ? 'ev-badge--supported'
+                                        : story.status === 'rejected'
+                                        ? 'ev-badge--unsupported'
+                                        : 'ev-badge--uncertain'
+                                    }`}
+                                  >
+                                    {story.status}
+                                  </span>
+                                </div>
+
+                                <p
+                                  style={{
+                                    margin: 0,
+                                    fontSize: '0.88rem',
+                                    lineHeight: 1.5,
+                                    color: 'var(--ink)',
+                                  }}
+                                >
+                                  “{story.quote}”
+                                </p>
+
+                                <div className="admin-user-actions">
+                                  {story.status !== 'approved' && (
+                                    <button
+                                      type="button"
+                                      className="btn-primary"
+                                      style={{ padding: '6px 13px', minHeight: 32, fontSize: '0.8rem' }}
+                                      disabled={isBusy}
+                                      onClick={() => void applyStoryDecision(story, 'approve')}
+                                    >
+                                      <Check size={14} />
+                                      {lang === 'hi'
+                                        ? 'स्वीकृत करें (जीवंत अभिलेख में जोड़ें)'
+                                        : 'Approve → Living Archive'}
+                                    </button>
+                                  )}
+                                  {story.status !== 'rejected' && (
+                                    <button
+                                      type="button"
+                                      className="btn-danger-outline"
+                                      style={{ padding: '6px 13px', minHeight: 32, fontSize: '0.8rem' }}
+                                      disabled={isBusy}
+                                      onClick={() => void applyStoryDecision(story, 'reject')}
+                                    >
+                                      <XCircle size={14} />
+                                      {lang === 'hi' ? 'अस्वीकार करें' : 'Reject'}
+                                    </button>
+                                  )}
+                                </div>
+                              </div>
+                            );
+                          })}
+                        </div>
+                      )}
+                    </>
+                  )}
+                </div>
+              )}
+
+              {/* Self-Service Delete Account */}
+              <div
+                style={{
+                  marginTop: 22,
+                  paddingTop: 18,
+                  borderTop: '1px solid var(--line)',
+                }}
+              >
+                {!showDeleteConfirm ? (
+                  <button
+                    type="button"
+                    className="btn-danger-outline"
+                    onClick={() => {
+                      setShowDeleteConfirm(true);
+                      setStatusMessage(null);
+                    }}
+                  >
+                    <Trash2 size={15} />
+                    {lang === 'hi' ? 'मेरा खाता हटाएँ' : 'Delete my account'}
+                  </button>
+                ) : (
+                  <form
+                    onSubmit={handleDeleteOwnAccount}
+                    style={{
+                      padding: '14px 16px',
+                      borderRadius: 12,
+                      background: 'var(--ev-unsupported-bg)',
+                      border: '1px solid rgba(178, 58, 72, 0.32)',
+                      display: 'flex',
+                      flexDirection: 'column',
+                      gap: 10,
+                    }}
+                  >
+                    <div
+                      style={{
+                        fontWeight: 700,
+                        fontSize: '0.92rem',
+                        color: 'var(--ev-unsupported)',
+                      }}
+                    >
+                      {lang === 'hi'
+                        ? 'क्या आप वाकई अपना खाता स्थायी रूप से हटाना चाहते हैं?'
+                        : 'Permanently delete your account?'}
+                    </div>
+                    <p className="muted-meta" style={{ margin: 0, fontSize: '0.82rem' }}>
+                      {lang === 'hi'
+                        ? 'यह क्रिया पूर्ववत नहीं की जा सकती। पुष्टि के लिए अपना वर्तमान पासवर्ड दर्ज करें।'
+                        : 'This removes your profile and active sessions permanently. Enter your current password to confirm.'}
+                    </p>
+                    <label className="auth-field">
+                      <input
+                        type="password"
+                        value={deletePassword}
+                        onChange={(e) => setDeletePassword(e.target.value)}
+                        placeholder={lang === 'hi' ? 'वर्तमान पासवर्ड' : 'Current password'}
+                        required
+                      />
+                    </label>
+                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+                      <button
+                        type="submit"
+                        className="btn-danger-solid"
+                        disabled={isDeletingAccount}
+                      >
+                        <Trash2 size={14} />
+                        {isDeletingAccount
+                          ? lang === 'hi'
+                            ? 'हटाया जा रहा है...'
+                            : 'Deleting...'
+                          : lang === 'hi'
+                          ? 'स्थायी रूप से हटाएँ'
+                          : 'Confirm Delete Account'}
+                      </button>
+                      <button
+                        type="button"
+                        className="btn-secondary"
+                        onClick={() => {
+                          setShowDeleteConfirm(false);
+                          setDeletePassword('');
+                        }}
+                      >
+                        {lang === 'hi' ? 'रद्द करें' : 'Cancel'}
+                      </button>
+                    </div>
+                  </form>
+                )}
               </div>
             </div>
           ) : (
@@ -487,12 +1258,18 @@ export const AuthPage: React.FC<AuthPageProps> = ({ onBackHome }) => {
                   {mode === 'login' ? (
                     <>
                       <label className="auth-field">
-                        <span>{t.emailLabel}</span>
+                        <span>
+                          {lang === 'hi' ? 'ईमेल पता या पूरा नाम' : 'Email address or full name'}
+                        </span>
                         <input
-                          type="email"
+                          type="text"
                           value={email}
                           onChange={(e) => setEmail(e.target.value)}
-                          placeholder="you@example.com"
+                          placeholder={
+                            lang === 'hi'
+                              ? 'you@example.com या एडमिन नाम'
+                              : 'you@example.com or admin full name'
+                          }
                           required
                         />
                       </label>

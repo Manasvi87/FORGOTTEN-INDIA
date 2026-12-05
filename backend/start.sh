@@ -3,11 +3,7 @@ set -o errexit
 
 cd "$(dirname "$0")"
 
-python manage.py migrate --noinput
-python manage.py seed_traditions
-python manage.py seed_archive
-python manage.py seed_debates
-python manage.py import_content
+python bootstrap.py
 
 exec gunicorn config.wsgi:application \
   --bind "0.0.0.0:${PORT:-8000}" \

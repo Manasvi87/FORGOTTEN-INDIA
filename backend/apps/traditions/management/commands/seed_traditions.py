@@ -6,6 +6,7 @@ from django.conf import settings
 from django.core.management.base import BaseCommand, CommandError
 from django.db import transaction
 
+from apps.accounts.notifications import suppress_content_notifications
 from apps.traditions.audit import audit_citation
 from apps.traditions.models import Claim, Tradition
 from apps.traditions.services import TraditionPublishError, publish_tradition
@@ -28,6 +29,10 @@ class Command(BaseCommand):
 
     @transaction.atomic
     def handle(self, *args, **options) -> None:
+        with suppress_content_notifications():
+            self._run_seed(options)
+
+    def _run_seed(self, options) -> None:
         frontend_dir = Path(options["frontend_dir"])
         traditions_file = frontend_dir / "src" / "data" / "traditions.ts"
         if not traditions_file.exists():

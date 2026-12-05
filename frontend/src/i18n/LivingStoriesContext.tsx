@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useEffect, useState } from 'react';
+import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
 import { ApiError, communityApi } from '../api/client';
 import { useAuth } from './AuthContext';
 import { useSiteLanguage } from './LanguageContext';
@@ -15,6 +15,7 @@ export interface UserLivingStory {
 
 interface LivingStoriesContextValue {
   stories: UserLivingStory[];
+  refreshStories: () => Promise<void>;
   addStory: (input: {
     traditionId: string;
     quote: string;
@@ -30,32 +31,28 @@ export const LivingStoriesProvider: React.FC<{ children: React.ReactNode }> = ({
   const { token } = useAuth();
   const [stories, setStories] = useState<UserLivingStory[]>([]);
 
-  useEffect(() => {
-    let cancelled = false;
-    communityApi
-      .getStories(lang)
-      .then((res) => {
-        if (!cancelled) {
-          setStories(
-            res.results.map((item) => ({
-              id: item.id,
-              traditionId: item.traditionId,
-              quote: item.quote,
-              elderName: item.elderName,
-              region: item.region,
-              submittedBy: item.submittedBy || undefined,
-              createdAt: item.createdAt,
-            }))
-          );
-        }
-      })
-      .catch(() => {
-        // Leave existing stories unchanged if backend is offline
-      });
-    return () => {
-      cancelled = true;
-    };
+  const refreshStories = useCallback(async () => {
+    try {
+      const res = await communityApi.getStories(lang);
+      setStories(
+        res.results.map((item) => ({
+          id: item.id,
+          traditionId: item.traditionId,
+          quote: item.quote,
+          elderName: item.elderName,
+          region: item.region,
+          submittedBy: item.submittedBy || undefined,
+          createdAt: item.createdAt,
+        }))
+      );
+    } catch {
+      // Leave existing stories unchanged if backend is offline
+    }
   }, [lang]);
+
+  useEffect(() => {
+    void refreshStories();
+  }, [refreshStories]);
 
   const addStory = async (input: {
     traditionId: string;
@@ -86,7 +83,7 @@ export const LivingStoriesProvider: React.FC<{ children: React.ReactNode }> = ({
   };
 
   return (
-    <LivingStoriesContext.Provider value={{ stories, addStory }}>
+    <LivingStoriesContext.Provider value={{ stories, refreshStories, addStory }}>
       {children}
     </LivingStoriesContext.Provider>
   );

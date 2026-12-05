@@ -4,7 +4,7 @@ services:
     runtime: python
     plan: free
     rootDir: .
-    buildCommand: pip install -r backend/requirements.txt && DJANGO_SECRET_KEY=build-only-placeholder DJANGO_ALLOWED_HOSTS=localhost python backend/manage.py collectstatic --noinput
+    buildCommand: bash backend/build.sh
     startCommand: bash backend/start.sh
     healthCheckPath: /api/health/
     envVars:

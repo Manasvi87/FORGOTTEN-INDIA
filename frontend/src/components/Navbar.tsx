@@ -1,5 +1,6 @@
-import React, { useState } from 'react';
-import { LogIn, LogOut, Menu, Search, User, X } from 'lucide-react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { Bell, CheckCheck, LogIn, LogOut, Menu, Search, User, X } from 'lucide-react';
+import { UserNotificationDto, authApi } from '../api/client';
 import { useAuth } from '../i18n/AuthContext';
 import { useSiteLanguage } from '../i18n/LanguageContext';
 import { UI_STRINGS } from '../i18n/uiStrings';
@@ -30,9 +31,51 @@ export const Navbar: React.FC<NavbarProps> = ({
   onSearchSubmit,
 }) => {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [notifOpen, setNotifOpen] = useState(false);
+  const [notifications, setNotifications] = useState<UserNotificationDto[]>([]);
+  const [unreadCount, setUnreadCount] = useState(0);
+  const notifWrapRef = useRef<HTMLDivElement | null>(null);
   const { lang, setLang } = useSiteLanguage();
-  const { user, logout } = useAuth();
+  const { user, token, logout } = useAuth();
   const t = UI_STRINGS[lang];
+
+  const fetchNotifications = useCallback(async () => {
+    if (!token) {
+      setNotifications([]);
+      setUnreadCount(0);
+      return;
+    }
+    try {
+      const res = await authApi.getNotifications(token);
+      setNotifications(res.notifications);
+      setUnreadCount(res.unread_count);
+    } catch {
+      // Ignore transient network errors
+    }
+  }, [token]);
+
+  useEffect(() => {
+    void fetchNotifications();
+  }, [fetchNotifications, activePage]);
+
+  useEffect(() => {
+    const onRefresh = () => {
+      void fetchNotifications();
+    };
+    window.addEventListener('fi-notifications-refresh', onRefresh);
+    return () => window.removeEventListener('fi-notifications-refresh', onRefresh);
+  }, [fetchNotifications]);
+
+  useEffect(() => {
+    if (!notifOpen) return;
+    const handleClickOutside = (event: MouseEvent) => {
+      if (notifWrapRef.current && !notifWrapRef.current.contains(event.target as Node)) {
+        setNotifOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, [notifOpen]);
 
   const navItems: { id: Exclude<PageId, 'home' | 'search' | 'auth'>; label: string }[] = [
     { id: 'traditions', label: t.nav.traditions },
@@ -116,6 +159,143 @@ export const Navbar: React.FC<NavbarProps> = ({
               हिन्दी
             </button>
           </div>
+
+          {user && token && (
+            <div className="notif-wrap" ref={notifWrapRef}>
+              <button
+                type="button"
+                className="notif-bell-btn"
+                aria-label={lang === 'hi' ? 'सूचनाएँ' : 'Notifications'}
+                aria-expanded={notifOpen}
+                onClick={() => {
+                  const next = !notifOpen;
+                  setNotifOpen(next);
+                  if (next) {
+                    void fetchNotifications();
+                  }
+                }}
+              >
+                <Bell size={15} />
+                {unreadCount > 0 && (
+                  <span className="notif-badge">{unreadCount > 99 ? '99+' : unreadCount}</span>
+                )}
+              </button>
+
+              {notifOpen && (
+                <div
+                  className="notif-popover"
+                  role="dialog"
+                  aria-label={lang === 'hi' ? 'सूचनाएँ' : 'Notifications'}
+                >
+                  <div className="notif-popover-header">
+                    <strong style={{ fontSize: '0.88rem', color: 'var(--plum)' }}>
+                      {lang === 'hi' ? 'सूचनाएँ' : 'Notifications'}
+                      {unreadCount > 0 ? ` (${unreadCount})` : ''}
+                    </strong>
+                    {unreadCount > 0 && (
+                      <button
+                        type="button"
+                        className="teal-link"
+                        style={{ fontSize: '0.78rem' }}
+                        onClick={async () => {
+                          try {
+                            const res = await authApi.markNotificationRead(token);
+                            setUnreadCount(res.unread_count);
+                            setNotifications((prev) =>
+                              prev.map((item) => ({ ...item, is_read: true }))
+                            );
+                          } catch {
+                            // ignore
+                          }
+                        }}
+                      >
+                        <CheckCheck size={13} />
+                        {lang === 'hi' ? 'सभी पढ़ा मानें' : 'Mark all read'}
+                      </button>
+                    )}
+                  </div>
+
+                  <div className="notif-popover-list">
+                    {notifications.length === 0 ? (
+                      <div
+                        className="muted-meta"
+                        style={{ padding: '18px 14px', fontSize: '0.84rem', textAlign: 'center' }}
+                      >
+                        {lang === 'hi'
+                          ? 'अभी कोई सूचना नहीं है। नई सामग्री जुड़ने पर यहाँ दिखाई देगी।'
+                          : 'No notifications yet. Updates appear here when new content is added.'}
+                      </div>
+                    ) : (
+                      notifications.map((item) => {
+                        const titleText = lang === 'hi' && item.title_hi ? item.title_hi : item.title;
+                        const msgText =
+                          lang === 'hi' && item.message_hi ? item.message_hi : item.message;
+                        return (
+                          <button
+                            key={item.id}
+                            type="button"
+                            className={`notif-item-btn ${
+                              !item.is_read ? 'notif-item-btn--unread' : ''
+                            }`}
+                            onClick={async () => {
+                              setNotifOpen(false);
+                              if (!item.is_read) {
+                                try {
+                                  const res = await authApi.markNotificationRead(token, item.id);
+                                  setUnreadCount(res.unread_count);
+                                  setNotifications((prev) =>
+                                    prev.map((n) =>
+                                      n.id === item.id ? { ...n, is_read: true } : n
+                                    )
+                                  );
+                                } catch {
+                                  // ignore
+                                }
+                              }
+                              handleNavClick(item.target_page || 'home');
+                            }}
+                          >
+                            <div
+                              style={{
+                                display: 'flex',
+                                alignItems: 'center',
+                                justifyContent: 'space-between',
+                                gap: 8,
+                              }}
+                            >
+                              <span
+                                style={{
+                                  fontWeight: 700,
+                                  fontSize: '0.84rem',
+                                  color: 'var(--plum)',
+                                }}
+                              >
+                                {titleText}
+                              </span>
+                              {!item.is_read && (
+                                <span
+                                  style={{
+                                    width: 7,
+                                    height: 7,
+                                    borderRadius: '50%',
+                                    background: 'var(--saffron)',
+                                    flexShrink: 0,
+                                  }}
+                                />
+                              )}
+                            </div>
+                            <span style={{ fontSize: '0.8rem', color: 'var(--muted)', lineHeight: 1.4 }}>
+                              {msgText}
+                            </span>
+                          </button>
+                        );
+                      })
+                    )}
+                  </div>
+                </div>
+              )}
+            </div>
+          )}
 
           {user ? (
             <div className="header-auth-group">

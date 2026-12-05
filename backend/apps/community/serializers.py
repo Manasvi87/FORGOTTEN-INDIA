@@ -27,6 +27,8 @@ def serialize_elder_story(story: ElderStory, lang: SiteLang = "en") -> dict:
         "submittedBy": story.submitted_name or None,
         "createdAt": _format_created(story.created_at, lang),
         "status": story.status,
+        "moderatorNotes": story.moderator_notes or "",
+        "reviewedAt": story.reviewed_at.isoformat() if story.reviewed_at else None,
     }
 
 

@@ -6,6 +6,8 @@ export interface AuthUser {
   name: string;
   email: string;
   phone?: string;
+  isStaff?: boolean;
+  isSuperuser?: boolean;
 }
 
 interface AuthContextValue {
@@ -26,6 +28,7 @@ interface AuthContextValue {
     verificationToken: string
   ) => Promise<AuthUser>;
   logout: () => Promise<void>;
+  deleteAccount: (password: string) => Promise<void>;
   requestOtp: (contact: string) => Promise<OtpRequestResponse>;
   verifyOtpReset: (
     contact: string,
@@ -46,6 +49,8 @@ function mapApiUser(apiUser: ApiUser): AuthUser {
     name: apiUser.full_name || email.split('@')[0] || 'Reader',
     email,
     phone: apiUser.phone_number || undefined,
+    isStaff: Boolean(apiUser.is_staff),
+    isSuperuser: Boolean(apiUser.is_superuser),
   };
 }
 
@@ -162,6 +167,14 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     }
   };
 
+  const deleteAccount = async (password: string): Promise<void> => {
+    if (!token) {
+      throw new ApiError('Please sign in first.', 401);
+    }
+    await authApi.deleteAccount(token, password);
+    persistSession(null, null);
+  };
+
   const requestOtp = (contact: string) => authApi.requestOtp(contact.trim());
 
   const verifyOtpReset = (contact: string, otp: string, newPassword: string) =>
@@ -182,6 +195,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         verifySignupOtp,
         register,
         logout,
+        deleteAccount,
         requestOtp,
         verifyOtpReset,
       }}

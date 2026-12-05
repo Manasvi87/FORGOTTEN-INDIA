@@ -10,6 +10,7 @@ from django.core import mail
 from django.test import override_settings
 from django.utils import timezone
 from rest_framework import status
+from rest_framework.authtoken.models import Token
 from rest_framework.test import APITestCase
 
 from apps.accounts.models import EmailSignupOTP, PasswordResetOTP
@@ -303,3 +304,210 @@ class AccountsAndOTPTests(APITestCase):
             )
             self.assertEqual(res_err.status_code, status.HTTP_503_SERVICE_UNAVAILABLE)
             self.assertIn("BREVO_API_KEY", res_err.data["detail"])
+
+    def test_user_can_delete_own_account_after_password_confirmation(self) -> None:
+        user = User.objects.create_user(
+            email="delete_me@example.com",
+            password="DeletePass123!",
+            full_name="Meera Patel",
+        )
+        token = Token.objects.create(user=user)
+        self.client.credentials(HTTP_AUTHORIZATION=f"Token {token.key}")
+
+        wrong_pw = self.client.post(
+            "/api/auth/me/delete/",
+            {"password": "WrongPassword999!"},
+            format="json",
+        )
+        self.assertEqual(wrong_pw.status_code, status.HTTP_400_BAD_REQUEST)
+        self.assertTrue(User.objects.filter(pk=user.pk).exists())
+
+        deleted = self.client.post(
+            "/api/auth/me/delete/",
+            {"password": "DeletePass123!"},
+            format="json",
+        )
+        self.assertEqual(deleted.status_code, status.HTTP_200_OK)
+        self.assertFalse(User.objects.filter(pk=user.pk).exists())
+
+        # Token is invalidated and login no longer works
+        self.assertEqual(self.client.get("/api/auth/me/").status_code, status.HTTP_401_UNAUTHORIZED)
+        self.client.credentials()
+        login_res = self.client.post(
+            "/api/auth/login/",
+            {"email": "delete_me@example.com", "password": "DeletePass123!"},
+            format="json",
+        )
+        self.assertEqual(login_res.status_code, status.HTTP_400_BAD_REQUEST)
+
+    def test_admin_total_users_ban_and_suspend_controls(self) -> None:
+        admin_user = User.objects.create_superuser(
+            full_name="Site Owner",
+            email="owner@example.com",
+            password="OwnerPassword123!",
+        )
+        member = User.objects.create_user(
+            full_name="Rohan Verma",
+            email="rohan@example.com",
+            password="MemberPassword123!",
+        )
+        admin_token = Token.objects.create(user=admin_user)
+        member_token = Token.objects.create(user=member)
+
+        # Non-admin member cannot view or moderate users
+        self.client.credentials(HTTP_AUTHORIZATION=f"Token {member_token.key}")
+        self.assertEqual(
+            self.client.get("/api/auth/admin/users/").status_code,
+            status.HTTP_403_FORBIDDEN,
+        )
+        self.assertEqual(
+            self.client.post(f"/api/auth/admin/users/{admin_user.pk}/ban/", {}, format="json").status_code,
+            status.HTTP_403_FORBIDDEN,
+        )
+
+        # Admin views total registered users and metrics
+        self.client.credentials(HTTP_AUTHORIZATION=f"Token {admin_token.key}")
+        overview = self.client.get("/api/auth/admin/users/")
+        self.assertEqual(overview.status_code, status.HTTP_200_OK)
+        self.assertEqual(overview.data["total_users"], 2)
+        self.assertEqual(overview.data["active_users"], 2)
+        self.assertEqual(overview.data["banned_users"], 0)
+        self.assertEqual(overview.data["suspended_users"], 0)
+
+        # Admin cannot ban self
+        self_ban = self.client.post(f"/api/auth/admin/users/{admin_user.pk}/ban/", {}, format="json")
+        self.assertEqual(self_ban.status_code, status.HTTP_400_BAD_REQUEST)
+
+        # Admin suspends member for 24h
+        suspend_res = self.client.post(
+            f"/api/auth/admin/users/{member.pk}/suspend/",
+            {"hours": 24, "reason": "Spamming debates"},
+            format="json",
+        )
+        self.assertEqual(suspend_res.status_code, status.HTTP_200_OK)
+        self.assertTrue(suspend_res.data["user"]["is_suspended"])
+        self.assertFalse(Token.objects.filter(user=member).exists())
+
+        # Suspended member cannot authenticate or reset password
+        self.client.credentials()
+        suspended_login = self.client.post(
+            "/api/auth/login/",
+            {"email": "rohan@example.com", "password": "MemberPassword123!"},
+            format="json",
+        )
+        self.assertEqual(suspended_login.status_code, status.HTTP_400_BAD_REQUEST)
+        self.assertIn("suspended", str(suspended_login.data).lower())
+
+        # Admin lifts suspension -> member can sign in again
+        self.client.credentials(HTTP_AUTHORIZATION=f"Token {admin_token.key}")
+        unsuspend_res = self.client.post(
+            f"/api/auth/admin/users/{member.pk}/unsuspend/",
+            {},
+            format="json",
+        )
+        self.assertEqual(unsuspend_res.status_code, status.HTTP_200_OK)
+        self.client.credentials()
+        ok_login = self.client.post(
+            "/api/auth/login/",
+            {"email": "rohan@example.com", "password": "MemberPassword123!"},
+            format="json",
+        )
+        self.assertEqual(ok_login.status_code, status.HTTP_200_OK)
+
+        # Admin permanently bans member
+        self.client.credentials(HTTP_AUTHORIZATION=f"Token {admin_token.key}")
+        ban_res = self.client.post(
+            f"/api/auth/admin/users/{member.pk}/ban/",
+            {"reason": "Abusive behavior"},
+            format="json",
+        )
+        self.assertEqual(ban_res.status_code, status.HTTP_200_OK)
+        self.assertTrue(ban_res.data["user"]["is_banned"])
+        stats_after_ban = self.client.get("/api/auth/admin/users/").data
+        self.assertEqual(stats_after_ban["banned_users"], 1)
+
+        self.client.credentials()
+        banned_login = self.client.post(
+            "/api/auth/login/",
+            {"email": "rohan@example.com", "password": "MemberPassword123!"},
+            format="json",
+        )
+        self.assertEqual(banned_login.status_code, status.HTTP_400_BAD_REQUEST)
+        self.assertIn("banned", str(banned_login.data).lower())
+
+        # Test superuser created WITHOUT email can still log in cleanly via full_name and manage users
+        no_email_owner = User.objects.create_superuser(
+            full_name="Archive Owner",
+            password="OwnerNoEmail123!",
+        )
+        self.assertIsNone(no_email_owner.email)
+        no_email_login = self.client.post(
+            "/api/auth/login/",
+            {"email": "Archive Owner", "password": "OwnerNoEmail123!"},
+            format="json",
+        )
+        self.assertEqual(no_email_login.status_code, status.HTTP_200_OK)
+        self.assertTrue(no_email_login.data["user"]["is_superuser"])
+        self.client.credentials(HTTP_AUTHORIZATION=f"Token {no_email_login.data['token']}")
+        owner_panel = self.client.get("/api/auth/admin/users/")
+        self.assertEqual(owner_panel.status_code, status.HTTP_200_OK)
+        self.assertEqual(owner_panel.data["total_users"], 3)
+
+    def test_forgot_password_more_than_six_attempts_auto_suspends_for_24_hours(self) -> None:
+        user = User.objects.create_user(
+            email="forgetful@example.com",
+            password="InitialPassword123!",
+            full_name="Devansh Rao",
+        )
+        Token.objects.create(user=user)
+
+        # Attempts 1..6 succeed cleanly
+        for attempt in range(1, 7):
+            res = self.client.post(
+                "/api/auth/otp/request/",
+                {"contact": "forgetful@example.com"},
+                format="json",
+            )
+            self.assertEqual(res.status_code, status.HTTP_200_OK, msg=f"Attempt {attempt} failed")
+
+        user.refresh_from_db()
+        self.assertEqual(user.forgot_password_attempts, 6)
+        self.assertFalse(user.is_currently_suspended())
+
+        # Attempt 7 (> 6) automatically suspends for 24 hours and invalidates session
+        seventh = self.client.post(
+            "/api/auth/otp/request/",
+            {"contact": "forgetful@example.com"},
+            format="json",
+        )
+        self.assertEqual(seventh.status_code, status.HTTP_403_FORBIDDEN)
+        self.assertIn("suspended", str(seventh.data["detail"]).lower())
+
+        user.refresh_from_db()
+        self.assertTrue(user.is_currently_suspended())
+        self.assertFalse(Token.objects.filter(user=user).exists())
+        remaining = user.suspended_until - timezone.now()
+        self.assertGreater(remaining, timedelta(hours=23, minutes=58))
+        self.assertLessEqual(remaining, timedelta(hours=24, minutes=1))
+
+        # Login is blocked while 24h auto-suspension is active
+        blocked_login = self.client.post(
+            "/api/auth/login/",
+            {"email": "forgetful@example.com", "password": "InitialPassword123!"},
+            format="json",
+        )
+        self.assertEqual(blocked_login.status_code, status.HTTP_400_BAD_REQUEST)
+
+        # After 24h passes, user is automatically unlocked and window resets
+        User.objects.filter(pk=user.pk).update(
+            suspended_until=timezone.now() - timedelta(minutes=1),
+            forgot_password_window_start=timezone.now() - timedelta(hours=25),
+        )
+        unlocked_res = self.client.post(
+            "/api/auth/otp/request/",
+            {"contact": "forgetful@example.com"},
+            format="json",
+        )
+        self.assertEqual(unlocked_res.status_code, status.HTTP_200_OK)
+        user.refresh_from_db()
+        self.assertEqual(user.forgot_password_attempts, 1)

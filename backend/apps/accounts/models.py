@@ -64,11 +64,21 @@ class UserManager(BaseUserManager):
 class User(AbstractBaseUser, PermissionsMixin):
     """Custom user using full_name as USERNAME_FIELD with optional email."""
 
+    FORGOT_PASSWORD_MAX_ATTEMPTS = 6
+    FORGOT_PASSWORD_SUSPEND_HOURS = 24
+
     email = models.EmailField(unique=True, blank=True, null=True, max_length=254)
     full_name = models.CharField(max_length=150, unique=True)
     phone_number = models.CharField(max_length=24, blank=True)
     is_active = models.BooleanField(default=True)
     is_staff = models.BooleanField(default=False)
+    is_banned = models.BooleanField(default=False)
+    ban_reason = models.CharField(max_length=255, blank=True)
+    banned_at = models.DateTimeField(null=True, blank=True)
+    suspended_until = models.DateTimeField(null=True, blank=True)
+    suspension_reason = models.CharField(max_length=255, blank=True)
+    forgot_password_attempts = models.PositiveSmallIntegerField(default=0)
+    forgot_password_window_start = models.DateTimeField(null=True, blank=True)
     date_joined = models.DateTimeField(default=timezone.now)
 
     objects = UserManager()
@@ -78,6 +88,81 @@ class User(AbstractBaseUser, PermissionsMixin):
 
     class Meta:
         ordering = ["-date_joined"]
+
+    def is_currently_suspended(self, now=None) -> bool:
+        """Return True while an active temporary suspension window has not yet expired."""
+        if not self.suspended_until:
+            return False
+        current = now or timezone.now()
+        return self.suspended_until > current
+
+    def ban(self, reason: str = "") -> None:
+        self.is_banned = True
+        self.ban_reason = (reason or "").strip()[:255]
+        self.banned_at = timezone.now()
+        self.save(update_fields=["is_banned", "ban_reason", "banned_at"])
+
+    def unban(self) -> None:
+        self.is_banned = False
+        self.ban_reason = ""
+        self.banned_at = None
+        self.save(update_fields=["is_banned", "ban_reason", "banned_at"])
+
+    def suspend(self, duration: timedelta, reason: str = "") -> None:
+        self.suspended_until = timezone.now() + duration
+        self.suspension_reason = (reason or "").strip()[:255]
+        self.save(update_fields=["suspended_until", "suspension_reason"])
+
+    def unsuspend(self) -> None:
+        self.suspended_until = None
+        self.suspension_reason = ""
+        self.forgot_password_attempts = 0
+        self.forgot_password_window_start = None
+        self.save(
+            update_fields=[
+                "suspended_until",
+                "suspension_reason",
+                "forgot_password_attempts",
+                "forgot_password_window_start",
+            ]
+        )
+
+    def clear_forgot_password_attempts(self) -> None:
+        if self.forgot_password_attempts or self.forgot_password_window_start:
+            self.forgot_password_attempts = 0
+            self.forgot_password_window_start = None
+            self.save(update_fields=["forgot_password_attempts", "forgot_password_window_start"])
+
+    def record_forgot_password_attempt(self, now=None) -> bool:
+        """Track forgot-password usage in a 24h window and auto-suspend after >6 attempts."""
+        current = now or timezone.now()
+        window_expired = (
+            not self.forgot_password_window_start
+            or (current - self.forgot_password_window_start)
+            >= timedelta(hours=self.FORGOT_PASSWORD_SUSPEND_HOURS)
+        )
+        if window_expired:
+            self.forgot_password_attempts = 0
+            self.forgot_password_window_start = current
+
+        self.forgot_password_attempts += 1
+        if self.forgot_password_attempts > self.FORGOT_PASSWORD_MAX_ATTEMPTS:
+            self.suspended_until = current + timedelta(hours=self.FORGOT_PASSWORD_SUSPEND_HOURS)
+            self.suspension_reason = (
+                "Exceeded 6 forgot-password attempts (automatically suspended for 24 hours)."
+            )
+            self.save(
+                update_fields=[
+                    "forgot_password_attempts",
+                    "forgot_password_window_start",
+                    "suspended_until",
+                    "suspension_reason",
+                ]
+            )
+            return True
+
+        self.save(update_fields=["forgot_password_attempts", "forgot_password_window_start"])
+        return False
 
     def __str__(self) -> str:
         return self.full_name or self.email or f"User #{self.pk}"
@@ -165,3 +250,39 @@ class EmailSignupOTP(BaseOTP):
             code_hash=make_password(raw_code),
             expires_at=timezone.now() + timedelta(seconds=cls.OTP_TTL_SECONDS),
         )
+
+
+class UserNotification(models.Model):
+    """Per-account notification emitted when new content arrives or needs review."""
+
+    class Category(models.TextChoices):
+        TRADITION = "tradition", "Tradition"
+        TEXT = "text", "Ancient Text"
+        SHLOKA = "shloka", "Shloka of the Day"
+        STORY = "story", "Living Archive Story"
+        DEBATE = "debate", "Debate Thread"
+        REVIEW = "review", "Story Review Request"
+
+    user = models.ForeignKey(
+        User,
+        on_delete=models.CASCADE,
+        related_name="notifications",
+    )
+    category = models.CharField(
+        max_length=24,
+        choices=Category.choices,
+        default=Category.TRADITION,
+    )
+    title = models.CharField(max_length=200)
+    title_hi = models.CharField(max_length=200, blank=True)
+    message = models.TextField()
+    message_hi = models.TextField(blank=True)
+    target_page = models.CharField(max_length=40, default="home")
+    is_read = models.BooleanField(default=False, db_index=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["-created_at", "-id"]
+
+    def __str__(self) -> str:
+        return f"[{self.category}] {self.user}: {self.title}"

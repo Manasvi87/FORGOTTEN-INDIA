@@ -1,14 +1,39 @@
 """DRF serializers for registration, email login, profile, and OTP password reset."""
 
+from datetime import timedelta
+
 from django.contrib.auth import authenticate
 from django.contrib.auth.password_validation import validate_password
 from django.core.signing import BadSignature, SignatureExpired, TimestampSigner
+from django.utils import timezone
 from rest_framework import serializers
 
-from .models import EmailSignupOTP, User
+from .models import EmailSignupOTP, User, UserNotification
 
 SIGNUP_VERIFY_SALT = "forgotten-india-signup-email-verify"
 SIGNUP_TOKEN_MAX_AGE_SECONDS = 600
+
+
+def get_account_lock_message(user: User) -> str | None:
+    """Return a user-facing lock reason if the account is banned or suspended."""
+    if user.is_banned:
+        reason = f" Reason: {user.ban_reason}" if user.ban_reason else ""
+        return f"This account has been permanently banned.{reason}"
+    if user.is_currently_suspended():
+        until = timezone.localtime(user.suspended_until)
+        remaining = user.suspended_until - timezone.now()
+        total_minutes = max(1, int(remaining.total_seconds() // 60))
+        hours, minutes = divmod(total_minutes, 60)
+        if hours > 0:
+            time_note = f"{hours}h {minutes}m" if minutes else f"{hours}h"
+        else:
+            time_note = f"{minutes}m"
+        reason = f" {user.suspension_reason}" if user.suspension_reason else ""
+        return (
+            f"This account is temporarily suspended for another {time_note} "
+            f"(until {until.strftime('%d %b %Y, %H:%M %Z')}).{reason}"
+        )
+    return None
 
 
 def sign_verified_signup_email(email: str) -> str:
@@ -39,10 +64,55 @@ def find_active_user_by_email(email: str) -> User | None:
 
 
 class UserProfileSerializer(serializers.ModelSerializer):
+    is_suspended = serializers.SerializerMethodField()
+
     class Meta:
         model = User
-        fields = ("id", "email", "full_name", "phone_number", "date_joined")
+        fields = (
+            "id",
+            "email",
+            "full_name",
+            "phone_number",
+            "date_joined",
+            "is_staff",
+            "is_superuser",
+            "is_banned",
+            "is_suspended",
+            "suspended_until",
+        )
         read_only_fields = fields
+
+    def get_is_suspended(self, obj: User) -> bool:
+        return obj.is_currently_suspended()
+
+
+class AdminUserSummarySerializer(serializers.ModelSerializer):
+    is_suspended = serializers.SerializerMethodField()
+
+    class Meta:
+        model = User
+        fields = (
+            "id",
+            "full_name",
+            "email",
+            "phone_number",
+            "date_joined",
+            "last_login",
+            "is_active",
+            "is_staff",
+            "is_superuser",
+            "is_banned",
+            "ban_reason",
+            "banned_at",
+            "is_suspended",
+            "suspended_until",
+            "suspension_reason",
+            "forgot_password_attempts",
+        )
+        read_only_fields = fields
+
+    def get_is_suspended(self, obj: User) -> bool:
+        return obj.is_currently_suspended()
 
 
 class RegisterSerializer(serializers.Serializer):
@@ -141,24 +211,69 @@ class VerifySignupOTPSerializer(serializers.Serializer):
 
 
 class LoginSerializer(serializers.Serializer):
-    email = serializers.EmailField()
+    email = serializers.CharField(required=False, allow_blank=True)
+    identifier = serializers.CharField(required=False, allow_blank=True)
     password = serializers.CharField(write_only=True)
 
     def validate(self, attrs: dict) -> dict:
-        email = attrs["email"].strip().lower()
+        raw_identifier = (attrs.get("identifier") or attrs.get("email") or "").strip()
         password = attrs["password"]
-        candidate = User.objects.filter(email__iexact=email).first()
+        if not raw_identifier:
+            raise serializers.ValidationError("Please enter your email address or full name.")
+
+        candidate = None
+        if "@" in raw_identifier:
+            candidate = User.objects.filter(email__iexact=raw_identifier).first()
+        if candidate is None:
+            candidate = User.objects.filter(full_name__iexact=raw_identifier).first()
+
         user = (
             authenticate(full_name=candidate.full_name, password=password)
             if candidate
             else None
         )
         if not user:
-            raise serializers.ValidationError("Invalid email address or password.")
+            raise serializers.ValidationError("Invalid credentials or password.")
         if not user.is_active:
             raise serializers.ValidationError("This account is inactive.")
+        lock_msg = get_account_lock_message(user)
+        if lock_msg:
+            raise serializers.ValidationError(lock_msg)
         attrs["user"] = user
         return attrs
+
+
+class DeleteAccountSerializer(serializers.Serializer):
+    password = serializers.CharField(write_only=True)
+
+
+class AdminBanSerializer(serializers.Serializer):
+    reason = serializers.CharField(required=False, allow_blank=True, max_length=255)
+
+
+class AdminSuspendSerializer(serializers.Serializer):
+    hours = serializers.IntegerField(required=False, min_value=1, max_value=8760, default=24)
+    reason = serializers.CharField(required=False, allow_blank=True, max_length=255)
+
+    def get_duration(self) -> timedelta:
+        return timedelta(hours=self.validated_data.get("hours", 24))
+
+
+class UserNotificationSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = UserNotification
+        fields = (
+            "id",
+            "category",
+            "title",
+            "title_hi",
+            "message",
+            "message_hi",
+            "target_page",
+            "is_read",
+            "created_at",
+        )
+        read_only_fields = fields
 
 
 class RequestOTPSerializer(serializers.Serializer):
