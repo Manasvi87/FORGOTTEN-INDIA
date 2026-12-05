@@ -10,7 +10,7 @@ interface FlightTarget {
   scale: number;
 }
 
-const START_WIDTH = 220;
+const START_WIDTH = 230;
 
 export const LoadingSplash: React.FC<LoadingSplashProps> = ({ onFinished }) => {
   const [phase, setPhase] = useState<'opening' | 'flying' | 'done'>('opening');
@@ -50,12 +50,12 @@ export const LoadingSplash: React.FC<LoadingSplashProps> = ({ onFinished }) => {
         });
       }
       setPhase('flying');
-    }, 1850);
+    }, 2250);
 
     const doneTimer = window.setTimeout(() => {
       setPhase('done');
       onFinished?.();
-    }, 2650);
+    }, 3050);
 
     return () => {
       window.clearTimeout(flyTimer);
@@ -116,10 +116,90 @@ export const LoadingSplash: React.FC<LoadingSplashProps> = ({ onFinished }) => {
             </linearGradient>
           </defs>
 
-          {/* Lotus petals popping upward from inside the opening front-view book */}
+          {/*
+            Book group shifts smoothly from left-bound position (spine at x=42)
+            to centered lotus position (spine at x=90) as the covers & pages fan open.
+          */}
+          <g className="bl-book-shift">
+            {/* Curved binding on the LEFT side connecting top cover & bottom cover */}
+            <g className="bl-left-binding">
+              <path
+                d="M44 65 C27 66 25 94 44 95 L48 95 C34 93 35 67 48 65 Z"
+                fill="#4A1D3F"
+                stroke="#B8893B"
+                strokeWidth="1.5"
+                strokeLinejoin="round"
+              />
+              <line x1="34" y1="74" x2="41" y2="74" stroke="#E8CFA0" strokeWidth="1.4" strokeLinecap="round" />
+              <line x1="34" y1="86" x2="41" y2="86" stroke="#E8CFA0" strokeWidth="1.4" strokeLinecap="round" />
+            </g>
+
+            {/* Bottom cover (hinged at left spine (44, 93)) tilts gently into the lower-right open cover/petal */}
+            <g transform="translate(44, 93)">
+              <g className="bl-bottom-cover-arm">
+                <path
+                  d="M0 -2 L100 -2 L98 4 L2 4 Z"
+                  fill="#4A1D3F"
+                  stroke="#B8893B"
+                  strokeWidth="1.6"
+                  strokeLinejoin="round"
+                />
+              </g>
+            </g>
+
+            {/* Stacked pages in between — each sheet fans upward from the spine to become a lotus petal */}
+            <g className="bl-pages-stack">
+              {/* Sheet 5 (lowest sheet) -> fans to middle-right */}
+              <g transform="translate(44, 88)">
+                <g className="bl-sheet bl-sheet-5">
+                  <path d="M2 -2 L92 -2 L92 2 L2 2 Z" fill="#FFFFFF" stroke="#C5B69C" strokeWidth="1.2" />
+                </g>
+              </g>
+              {/* Sheet 4 -> fans to inner-right */}
+              <g transform="translate(44, 84)">
+                <g className="bl-sheet bl-sheet-4">
+                  <path d="M2 -2 L92 -2 L92 2 L2 2 Z" fill="#FFFDF8" stroke="#C5B69C" strokeWidth="1.2" />
+                </g>
+              </g>
+              {/* Sheet 3 (middle sheet) -> rises upright into center lotus petal */}
+              <g transform="translate(44, 80)">
+                <g className="bl-sheet bl-sheet-3">
+                  <path d="M2 -2 L92 -2 L92 2 L2 2 Z" fill="#FFFFFF" stroke="#B8893B" strokeWidth="1.2" />
+                </g>
+              </g>
+              {/* Sheet 2 -> fans over left to inner-left */}
+              <g transform="translate(44, 76)">
+                <g className="bl-sheet bl-sheet-2">
+                  <path d="M2 -2 L92 -2 L92 2 L2 2 Z" fill="#FFFDF8" stroke="#C5B69C" strokeWidth="1.2" />
+                </g>
+              </g>
+              {/* Sheet 1 (top sheet) -> swings open left to middle-left */}
+              <g transform="translate(44, 72)">
+                <g className="bl-sheet bl-sheet-1">
+                  <path d="M2 -2 L92 -2 L92 2 L2 2 Z" fill="#FFFFFF" stroke="#C5B69C" strokeWidth="1.2" />
+                </g>
+              </g>
+            </g>
+
+            {/* Top cover (hinged at left spine (44, 67)) swings UP and OVER LEFT (-158deg) */}
+            <g transform="translate(44, 67)">
+              <g className="bl-top-cover-arm">
+                <path
+                  d="M0 -3 L100 -3 L98 3 L2 3 Z"
+                  fill="#4A1D3F"
+                  stroke="#B8893B"
+                  strokeWidth="1.6"
+                  strokeLinejoin="round"
+                />
+                <rect x="46" y="-2" width="14" height="3.2" rx="1" fill="#E8CFA0" />
+              </g>
+            </g>
+          </g>
+
+          {/* The Lotus Petals — bloom directly out of the fanning pages & covers */}
           <g stroke="url(#splashLotusStroke)" strokeLinejoin="round" strokeLinecap="round">
             <g transform="translate(90, 94)">
-              <g className="bl-pop-outer-left">
+              <g className="bl-lotus-outer-left">
                 <g transform="translate(-90, -94)">
                   <path
                     d="M85 96C48 99 20 84 10 64C35 61 62 74 85 96Z"
@@ -130,7 +210,7 @@ export const LoadingSplash: React.FC<LoadingSplashProps> = ({ onFinished }) => {
               </g>
             </g>
             <g transform="translate(90, 94)">
-              <g className="bl-pop-outer-right">
+              <g className="bl-lotus-outer-right">
                 <g transform="translate(-90, -94)">
                   <path
                     d="M95 96C132 99 160 84 170 64C145 61 118 74 95 96Z"
@@ -142,7 +222,7 @@ export const LoadingSplash: React.FC<LoadingSplashProps> = ({ onFinished }) => {
             </g>
 
             <g transform="translate(90, 94)">
-              <g className="bl-pop-mid-left">
+              <g className="bl-lotus-mid-left">
                 <g transform="translate(-90, -94)">
                   <path
                     d="M88 94C54 88 30 66 28 40C51 43 72 64 88 94Z"
@@ -153,7 +233,7 @@ export const LoadingSplash: React.FC<LoadingSplashProps> = ({ onFinished }) => {
               </g>
             </g>
             <g transform="translate(90, 94)">
-              <g className="bl-pop-mid-right">
+              <g className="bl-lotus-mid-right">
                 <g transform="translate(-90, -94)">
                   <path
                     d="M92 94C126 88 150 66 152 40C129 43 108 64 92 94Z"
@@ -165,7 +245,7 @@ export const LoadingSplash: React.FC<LoadingSplashProps> = ({ onFinished }) => {
             </g>
 
             <g transform="translate(90, 94)">
-              <g className="bl-pop-inner-left">
+              <g className="bl-lotus-inner-left">
                 <g transform="translate(-90, -94)">
                   <path
                     d="M90 92C65 78 52 50 56 26C73 36 84 60 90 92Z"
@@ -176,7 +256,7 @@ export const LoadingSplash: React.FC<LoadingSplashProps> = ({ onFinished }) => {
               </g>
             </g>
             <g transform="translate(90, 94)">
-              <g className="bl-pop-inner-right">
+              <g className="bl-lotus-inner-right">
                 <g transform="translate(-90, -94)">
                   <path
                     d="M90 92C115 78 128 50 124 26C107 36 96 60 90 92Z"
@@ -188,7 +268,7 @@ export const LoadingSplash: React.FC<LoadingSplashProps> = ({ onFinished }) => {
             </g>
 
             <g transform="translate(90, 94)">
-              <g className="bl-pop-center">
+              <g className="bl-lotus-center">
                 <g transform="translate(-90, -94)">
                   <path
                     d="M90 10C75 34 73 66 90 92C107 66 105 34 90 10Z"
@@ -204,56 +284,12 @@ export const LoadingSplash: React.FC<LoadingSplashProps> = ({ onFinished }) => {
               </g>
             </g>
 
-            {/* Base cradle arc forming the resting lotus base */}
             <path
-              className="bl-cradle-line"
+              className="bl-lotus-cradle"
               d="M40 99C62 105 118 105 140 99"
               strokeWidth="2.4"
               strokeOpacity="0.95"
             />
-          </g>
-
-          {/* Front-view horizontal closed book (bottom cover, page block, and hinged top cover lifting up) */}
-          <g className="bl-front-book">
-            {/* Bottom cover board */}
-            <path
-              d="M28 94 L152 94 L148 100 L32 100 Z"
-              fill="#4A1D3F"
-              stroke="#B8893B"
-              strokeWidth="1.6"
-              strokeLinejoin="round"
-            />
-            {/* Stacked white/cream pages visible from front edge */}
-            <rect
-              x="33"
-              y="81"
-              width="114"
-              height="13"
-              rx="1.5"
-              fill="#FFFFFF"
-              stroke="#C9BFA9"
-              strokeWidth="1.3"
-            />
-            <line x1="36" y1="85" x2="144" y2="85" stroke="#DDD3C0" strokeWidth="1" />
-            <line x1="36" y1="89" x2="144" y2="89" stroke="#DDD3C0" strokeWidth="1" />
-            <line x1="90" y1="82" x2="90" y2="93" stroke="#E5DBC7" strokeWidth="1.2" />
-
-            {/* Top cover hinged at the back edge (y=75) that lifts UP open */}
-            <g transform="translate(90, 75)">
-              <g className="bl-top-cover-lid">
-                <g transform="translate(-90, -75)">
-                  <path
-                    d="M26 75 L154 75 L152 81 L28 81 Z"
-                    fill="#4A1D3F"
-                    stroke="#B8893B"
-                    strokeWidth="1.7"
-                    strokeLinejoin="round"
-                  />
-                  {/* Brass clasp / emblem notch on front edge of top cover */}
-                  <rect x="82" y="76" width="16" height="4" rx="1" fill="#E8CFA0" />
-                </g>
-              </g>
-            </g>
           </g>
         </svg>
       </div>

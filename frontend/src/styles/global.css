@@ -1453,7 +1453,7 @@ a {
   position: fixed;
   top: 50%;
   left: 50%;
-  width: 220px;
+  width: 230px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1474,163 +1474,339 @@ a {
   filter: drop-shadow(0 1px 6px rgba(252, 230, 166, 0.28));
 }
 
-.bl-front-book {
-  animation: bl-book-fade 1.85s ease forwards;
+/* 1. Shift book spine smoothly from left (x=44) to centered lotus axis (x=90) */
+.bl-book-shift {
+  animation: bl-shift-to-center 2.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
-.bl-top-cover-lid {
-  animation: bl-top-lid-lift 1.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+.bl-left-binding {
+  animation: bl-binding-morph 2.25s ease forwards;
 }
 
-.bl-cradle-line {
-  animation: bl-cradle-appear 1.85s ease forwards;
+.bl-top-cover-arm {
+  animation: bl-top-cover-swing 2.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
-.bl-pop-center {
-  animation: bl-pop-petal 1.85s cubic-bezier(0.34, 1.45, 0.64, 1) forwards;
+.bl-bottom-cover-arm {
+  animation: bl-bottom-cover-tilt 2.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
-.bl-pop-inner-left,
-.bl-pop-inner-right {
-  animation: bl-pop-petal-inner 1.85s cubic-bezier(0.34, 1.45, 0.64, 1) forwards;
+.bl-pages-stack {
+  animation: bl-pages-dissolve 2.25s ease forwards;
 }
 
-.bl-pop-mid-left,
-.bl-pop-mid-right {
-  animation: bl-pop-petal-mid 1.85s cubic-bezier(0.34, 1.45, 0.64, 1) forwards;
+.bl-sheet-1 {
+  animation: bl-fan-sheet-1 2.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.bl-sheet-2 {
+  animation: bl-fan-sheet-2 2.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.bl-sheet-3 {
+  animation: bl-fan-sheet-3 2.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.bl-sheet-4 {
+  animation: bl-fan-sheet-4 2.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.bl-sheet-5 {
+  animation: bl-fan-sheet-5 2.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
-.bl-pop-outer-left,
-.bl-pop-outer-right {
-  animation: bl-pop-petal-outer 1.85s cubic-bezier(0.34, 1.45, 0.64, 1) forwards;
+/* 2. Lotus petals emerge directly along the opening arc of covers & pages */
+.bl-lotus-outer-left {
+  animation: bl-petal-outer-left 2.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.bl-lotus-outer-right {
+  animation: bl-petal-outer-right 2.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.bl-lotus-mid-left {
+  animation: bl-petal-mid-left 2.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.bl-lotus-mid-right {
+  animation: bl-petal-mid-right 2.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.bl-lotus-inner-left {
+  animation: bl-petal-inner-left 2.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.bl-lotus-inner-right {
+  animation: bl-petal-inner-right 2.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.bl-lotus-center {
+  animation: bl-petal-center 2.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.bl-lotus-cradle {
+  animation: bl-cradle-fade 2.25s ease forwards;
 }
 
-@keyframes bl-top-lid-lift {
+@keyframes bl-shift-to-center {
   0%,
-  16% {
-    transform: translateY(0) scaleY(1) scaleX(1);
+  18% {
+    transform: translate(0px, 0px);
+  }
+  58%,
+  100% {
+    transform: translate(46px, 4px);
+  }
+}
+
+@keyframes bl-binding-morph {
+  0%,
+  26% {
     opacity: 1;
   }
-  38% {
-    transform: translateY(-28px) scaleY(2.2) scaleX(0.95);
-    opacity: 0.96;
+  56%,
+  100% {
+    opacity: 0;
   }
-  58% {
-    transform: translateY(-48px) scaleY(0.45) scaleX(0.88);
-    opacity: 0.3;
+}
+
+@keyframes bl-top-cover-swing {
+  0%,
+  18% {
+    transform: rotate(0deg);
+    opacity: 1;
+  }
+  55% {
+    transform: rotate(-156deg);
+    opacity: 0.92;
   }
   72%,
   100% {
-    transform: translateY(-54px) scaleY(0.1) scaleX(0.85);
+    transform: rotate(-160deg);
     opacity: 0;
   }
 }
 
-@keyframes bl-book-fade {
+@keyframes bl-bottom-cover-tilt {
   0%,
-  48% {
+  20% {
+    transform: rotate(0deg);
     opacity: 1;
-    transform: translateY(0);
+  }
+  55% {
+    transform: rotate(-20deg);
+    opacity: 0.92;
   }
   72%,
   100% {
+    transform: rotate(-22deg);
     opacity: 0;
-    transform: translateY(4px);
   }
 }
 
-@keyframes bl-cradle-appear {
+@keyframes bl-pages-dissolve {
   0%,
-  36% {
+  46% {
+    opacity: 1;
+  }
+  70%,
+  100% {
     opacity: 0;
+  }
+}
+
+@keyframes bl-fan-sheet-1 {
+  0%,
+  22% {
+    transform: rotate(0deg) scaleX(1);
+  }
+  58%,
+  100% {
+    transform: rotate(-132deg) scaleX(0.84);
+  }
+}
+
+@keyframes bl-fan-sheet-2 {
+  0%,
+  25% {
+    transform: rotate(0deg) scaleX(1);
   }
   60%,
   100% {
-    opacity: 1;
+    transform: rotate(-112deg) scaleX(0.84);
   }
 }
 
-@keyframes bl-pop-petal {
+@keyframes bl-fan-sheet-3 {
   0%,
   28% {
-    opacity: 0;
-    transform: translateY(18px) scale(0.08);
+    transform: rotate(0deg) scaleX(1);
   }
-  58% {
-    opacity: 1;
-    transform: translateY(-5px) scale(1.06);
-  }
-  76%,
+  62%,
   100% {
-    opacity: 1;
-    transform: translateY(0) scale(1);
+    transform: rotate(-90deg) scaleX(0.92);
   }
 }
 
-@keyframes bl-pop-petal-inner {
+@keyframes bl-fan-sheet-4 {
+  0%,
+  31% {
+    transform: rotate(0deg) scaleX(1);
+  }
+  64%,
+  100% {
+    transform: rotate(-64deg) scaleX(0.84);
+  }
+}
+
+@keyframes bl-fan-sheet-5 {
   0%,
   34% {
-    opacity: 0;
-    transform: translateY(18px) scale(0.08);
+    transform: rotate(0deg) scaleX(1);
   }
-  65% {
-    opacity: 1;
-    transform: translateY(-4px) scale(1.05);
-  }
-  82%,
+  66%,
   100% {
-    opacity: 1;
-    transform: translateY(0) scale(1);
+    transform: rotate(-40deg) scaleX(0.86);
   }
 }
 
-@keyframes bl-pop-petal-mid {
+@keyframes bl-petal-outer-left {
   0%,
-  40% {
+  42% {
     opacity: 0;
-    transform: translateY(16px) scale(0.08);
+    transform: rotate(30deg) scale(0.75);
+  }
+  68% {
+    opacity: 1;
+    transform: rotate(-2deg) scale(1.02);
+  }
+  84%,
+  100% {
+    opacity: 1;
+    transform: rotate(0deg) scale(1);
+  }
+}
+
+@keyframes bl-petal-outer-right {
+  0%,
+  42% {
+    opacity: 0;
+    transform: rotate(-22deg) scale(0.75);
+  }
+  68% {
+    opacity: 1;
+    transform: rotate(2deg) scale(1.02);
+  }
+  84%,
+  100% {
+    opacity: 1;
+    transform: rotate(0deg) scale(1);
+  }
+}
+
+@keyframes bl-petal-mid-left {
+  0%,
+  44% {
+    opacity: 0;
+    transform: rotate(22deg) scale(0.72);
   }
   72% {
     opacity: 1;
-    transform: translateY(-3px) scale(1.04);
+    transform: rotate(-2deg) scale(1.03);
+  }
+  86%,
+  100% {
+    opacity: 1;
+    transform: rotate(0deg) scale(1);
+  }
+}
+
+@keyframes bl-petal-mid-right {
+  0%,
+  44% {
+    opacity: 0;
+    transform: rotate(-22deg) scale(0.72);
+  }
+  72% {
+    opacity: 1;
+    transform: rotate(2deg) scale(1.03);
+  }
+  86%,
+  100% {
+    opacity: 1;
+    transform: rotate(0deg) scale(1);
+  }
+}
+
+@keyframes bl-petal-inner-left {
+  0%,
+  46% {
+    opacity: 0;
+    transform: rotate(14deg) scale(0.72);
+  }
+  74% {
+    opacity: 1;
+    transform: rotate(-1.5deg) scale(1.03);
   }
   88%,
   100% {
     opacity: 1;
-    transform: translateY(0) scale(1);
+    transform: rotate(0deg) scale(1);
   }
 }
 
-@keyframes bl-pop-petal-outer {
+@keyframes bl-petal-inner-right {
   0%,
   46% {
     opacity: 0;
-    transform: translateY(12px) scale(0.08);
+    transform: rotate(-14deg) scale(0.72);
   }
-  78% {
+  74% {
     opacity: 1;
-    transform: translateY(-2px) scale(1.03);
+    transform: rotate(1.5deg) scale(1.03);
   }
-  92%,
+  88%,
   100% {
     opacity: 1;
-    transform: translateY(0) scale(1);
+    transform: rotate(0deg) scale(1);
+  }
+}
+
+@keyframes bl-petal-center {
+  0%,
+  46% {
+    opacity: 0;
+    transform: scaleX(0.35) scaleY(0.85);
+  }
+  75% {
+    opacity: 1;
+    transform: scaleX(1.04) scaleY(1.02);
+  }
+  90%,
+  100% {
+    opacity: 1;
+    transform: scaleX(1) scaleY(1);
+  }
+}
+
+@keyframes bl-cradle-fade {
+  0%,
+  46% {
+    opacity: 0;
+  }
+  72%,
+  100% {
+    opacity: 1;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .bl-front-book {
+  .bl-book-shift,
+  .bl-left-binding,
+  .bl-top-cover-arm,
+  .bl-bottom-cover-arm,
+  .bl-pages-stack,
+  .bl-sheet {
     opacity: 0;
     animation: none;
   }
-  .bl-cradle-line,
-  .bl-pop-center,
-  .bl-pop-inner-left,
-  .bl-pop-inner-right,
-  .bl-pop-mid-left,
-  .bl-pop-mid-right,
-  .bl-pop-outer-left,
-  .bl-pop-outer-right {
+  .bl-lotus-outer-left,
+  .bl-lotus-outer-right,
+  .bl-lotus-mid-left,
+  .bl-lotus-mid-right,
+  .bl-lotus-inner-left,
+  .bl-lotus-inner-right,
+  .bl-lotus-center,
+  .bl-lotus-cradle {
     animation: none;
     transform: none;
     opacity: 1;
