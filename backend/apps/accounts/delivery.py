@@ -68,6 +68,14 @@ def send_otp_email(
             "This code expires in 5 minutes. If you did not try to create an account, "
             "you can safely ignore this message."
         )
+    elif purpose == "email-change":
+        subject = "Forgotten India — Confirm New Email (OTP)"
+        action_note = (
+            "Your 6-digit verification code to update your Forgotten India email address "
+            f"is: {code}\n\n"
+            "This code expires in 5 minutes. If you did not request this email change, "
+            "you can safely ignore this message."
+        )
     else:
         subject = "Forgotten India — Your Password Reset OTP"
         action_note = (

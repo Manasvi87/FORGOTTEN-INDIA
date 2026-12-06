@@ -73,6 +73,7 @@ class UserProfileSerializer(serializers.ModelSerializer):
             "email",
             "full_name",
             "phone_number",
+            "avatar_id",
             "date_joined",
             "is_staff",
             "is_superuser",
@@ -96,6 +97,7 @@ class AdminUserSummarySerializer(serializers.ModelSerializer):
             "full_name",
             "email",
             "phone_number",
+            "avatar_id",
             "date_joined",
             "last_login",
             "is_active",
@@ -292,3 +294,57 @@ class VerifyOTPResetSerializer(serializers.Serializer):
     def validate_new_password(self, value: str) -> str:
         validate_password(value)
         return value
+
+
+class UpdateProfileSerializer(serializers.Serializer):
+    full_name = serializers.CharField(max_length=150, required=False)
+    avatar_id = serializers.CharField(max_length=64, required=False, allow_blank=True)
+
+    def validate_full_name(self, value: str) -> str:
+        cleaned = value.strip()
+        if not cleaned:
+            raise serializers.ValidationError("Username / full name cannot be empty.")
+        user = self.context.get("user")
+        qs = User.objects.filter(full_name__iexact=cleaned)
+        if user is not None:
+            qs = qs.exclude(pk=user.pk)
+        if qs.exists():
+            raise serializers.ValidationError("This username is already taken.")
+        return cleaned
+
+    def validate_avatar_id(self, value: str) -> str:
+        cleaned = (value or "").strip()
+        if cleaned not in User.ALLOWED_AVATAR_IDS:
+            raise serializers.ValidationError("Please choose a valid profile avatar option.")
+        return cleaned
+
+
+def _validate_new_email_for_user(user: User | None, raw_email: str) -> str:
+    cleaned = raw_email.strip().lower()
+    if user and (user.email or "").strip().lower() == cleaned:
+        raise serializers.ValidationError("New email must be different from your current email.")
+    qs = User.objects.filter(email__iexact=cleaned)
+    if user is not None:
+        qs = qs.exclude(pk=user.pk)
+    if qs.exists():
+        raise serializers.ValidationError("An account with this email already exists.")
+    return cleaned
+
+
+class RequestEmailChangeOTPSerializer(serializers.Serializer):
+    new_email = serializers.EmailField(
+        error_messages={"invalid": "Enter a valid new email address."}
+    )
+
+    def validate_new_email(self, value: str) -> str:
+        return _validate_new_email_for_user(self.context.get("user"), value)
+
+
+class VerifyEmailChangeOTPSerializer(serializers.Serializer):
+    new_email = serializers.EmailField(
+        error_messages={"invalid": "Enter a valid new email address."}
+    )
+    otp = serializers.RegexField(r"^\d{6}$", error_messages={"invalid": "Enter a 6-digit OTP."})
+
+    def validate_new_email(self, value: str) -> str:
+        return _validate_new_email_for_user(self.context.get("user"), value)

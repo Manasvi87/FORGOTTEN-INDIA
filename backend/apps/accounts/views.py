@@ -17,7 +17,7 @@ from .delivery import (
     mask_destination,
     send_otp_email,
 )
-from .models import EmailSignupOTP, PasswordResetOTP, User, UserNotification
+from .models import EmailChangeOTP, EmailSignupOTP, PasswordResetOTP, User, UserNotification
 from .serializers import (
     AdminBanSerializer,
     AdminSuspendSerializer,
@@ -25,10 +25,13 @@ from .serializers import (
     DeleteAccountSerializer,
     LoginSerializer,
     RegisterSerializer,
+    RequestEmailChangeOTPSerializer,
     RequestOTPSerializer,
     RequestSignupOTPSerializer,
+    UpdateProfileSerializer,
     UserNotificationSerializer,
     UserProfileSerializer,
+    VerifyEmailChangeOTPSerializer,
     VerifyOTPResetSerializer,
     VerifySignupOTPSerializer,
     get_account_lock_message,
@@ -156,8 +159,113 @@ class MeView(APIView):
             return Response({"detail": lock_msg}, status=status.HTTP_403_FORBIDDEN)
         return Response({"user": UserProfileSerializer(request.user).data}, status=status.HTTP_200_OK)
 
+    def patch(self, request):
+        lock_msg = get_account_lock_message(request.user)
+        if lock_msg:
+            Token.objects.filter(user=request.user).delete()
+            return Response({"detail": lock_msg}, status=status.HTTP_403_FORBIDDEN)
+
+        serializer = UpdateProfileSerializer(
+            data=request.data,
+            context={"user": request.user},
+        )
+        serializer.is_valid(raise_exception=True)
+        update_fields: list[str] = []
+        if "full_name" in serializer.validated_data:
+            request.user.full_name = serializer.validated_data["full_name"]
+            update_fields.append("full_name")
+        if "avatar_id" in serializer.validated_data:
+            request.user.avatar_id = serializer.validated_data["avatar_id"]
+            update_fields.append("avatar_id")
+
+        if update_fields:
+            request.user.save(update_fields=update_fields)
+
+        return Response(
+            {
+                "detail": "Profile updated successfully.",
+                "user": UserProfileSerializer(request.user).data,
+            },
+            status=status.HTTP_200_OK,
+        )
+
     def delete(self, request):
         return _perform_account_deletion(request)
+
+
+class RequestEmailChangeOTPView(APIView):
+    """Send a 6-digit verification OTP to the new email address before changing email."""
+
+    permission_classes = [permissions.IsAuthenticated]
+
+    def post(self, request):
+        lock_msg = get_account_lock_message(request.user)
+        if lock_msg:
+            Token.objects.filter(user=request.user).delete()
+            return Response({"detail": lock_msg}, status=status.HTTP_403_FORBIDDEN)
+
+        serializer = RequestEmailChangeOTPSerializer(
+            data=request.data,
+            context={"user": request.user},
+        )
+        serializer.is_valid(raise_exception=True)
+        new_email = serializer.validated_data["new_email"]
+
+        code = generate_otp_code()
+        EmailChangeOTP.create_for_change(
+            user=request.user,
+            new_email=new_email,
+            raw_code=code,
+        )
+        return _send_otp_or_503(
+            email=new_email,
+            code=code,
+            recipient_name=request.user.full_name,
+            purpose="email-change",
+            detail_message="Verification OTP sent to your new email address.",
+            ttl_seconds=EmailChangeOTP.OTP_TTL_SECONDS,
+        )
+
+
+class VerifyEmailChangeOTPView(APIView):
+    """Verify the OTP sent to new_email and commit the email change for request.user."""
+
+    permission_classes = [permissions.IsAuthenticated]
+
+    def post(self, request):
+        lock_msg = get_account_lock_message(request.user)
+        if lock_msg:
+            Token.objects.filter(user=request.user).delete()
+            return Response({"detail": lock_msg}, status=status.HTTP_403_FORBIDDEN)
+
+        serializer = VerifyEmailChangeOTPSerializer(
+            data=request.data,
+            context={"user": request.user},
+        )
+        serializer.is_valid(raise_exception=True)
+        new_email = serializer.validated_data["new_email"]
+        raw_otp = serializer.validated_data["otp"]
+
+        latest_otp = EmailChangeOTP.objects.filter(
+            user=request.user,
+            new_email__iexact=new_email,
+            is_used=False,
+        ).first()
+        err = _validate_otp_record(latest_otp, raw_otp)
+        if err is not None:
+            return err
+
+        request.user.email = new_email
+        request.user.save(update_fields=["email"])
+        EmailChangeOTP.objects.filter(user=request.user).delete()
+
+        return Response(
+            {
+                "detail": "Email verified and updated successfully.",
+                "user": UserProfileSerializer(request.user).data,
+            },
+            status=status.HTTP_200_OK,
+        )
 
 
 class DeleteAccountView(APIView):

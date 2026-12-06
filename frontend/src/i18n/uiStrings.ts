@@ -41,6 +41,7 @@ export const UI_STRINGS: Record<
       col5Heading: string;
       col5EvidencePolicy: string;
       col5Translation: string;
+      col5GeetaPressNote: string;
       col5LicenseNote: string;
       col5BadgeTitle: string;
       col5BadgeSub: string;
@@ -250,7 +251,7 @@ export const UI_STRINGS: Record<
     searchPlaceholder: 'Search',
     searchPlaceholderLong: 'Search traditions, shlokas, debates...',
     footerTagline: 'Know the why behind what we do and what we read.',
-    footerSourceNote: 'Every claim carries a source',
+    footerSourceNote: 'Primary source: Geeta Press Books (Gorakhpur) • Every claim carries a source',
     footerDirectory: {
       col1Title: '© Forgotten India Archive',
       col1Sub: 'Independent Cultural & Textual Research',
@@ -276,9 +277,10 @@ export const UI_STRINGS: Record<
       col5Heading: 'Standards & Sources',
       col5EvidencePolicy: 'Claim Labelling Standard',
       col5Translation: 'Plain-Language Glosses',
+      col5GeetaPressNote: 'Main Content Source: Geeta Press Books (Gorakhpur)',
       col5LicenseNote: 'Open-Access Media (CC0 / CC BY-SA)',
       col5BadgeTitle: 'Scholar-Reviewed',
-      col5BadgeSub: 'Primary Sources Cited',
+      col5BadgeSub: 'Geeta Press Books & Primary Texts',
     },
     evidence: {
       supported: 'Supported',
@@ -491,7 +493,7 @@ export const UI_STRINGS: Record<
     searchPlaceholder: 'खोजें',
     searchPlaceholderLong: 'परंपराएँ, श्लोक, बहस खोजें...',
     footerTagline: 'हम जो करते हैं और पढ़ते हैं, उसके पीछे का कारण जानें।',
-    footerSourceNote: 'हर दावे के साथ स्रोत दर्ज है',
+    footerSourceNote: 'मुख्य स्रोत: गीता प्रेस पुस्तकें (गोरखपुर) • हर दावे के साथ स्रोत दर्ज है',
     footerDirectory: {
       col1Title: '© फॉरगॉटन इंडिया अभिलेखागार',
       col1Sub: 'स्वतंत्र सांस्कृतिक एवं ग्रंथ शोध मंच',
@@ -517,9 +519,10 @@ export const UI_STRINGS: Record<
       col5Heading: 'मानक एवं स्रोत',
       col5EvidencePolicy: 'दावा-वर्गीकरण मानक',
       col5Translation: 'सरल शब्दार्थ प्रणाली',
+      col5GeetaPressNote: 'मुख्य पाठ्य स्रोत: गीता प्रेस की पुस्तकें (गोरखपुर)',
       col5LicenseNote: 'ओपन-एक्सेस चित्र (CC0 / CC BY-SA)',
       col5BadgeTitle: 'विद्वान-समीक्षित',
-      col5BadgeSub: 'मूल स्रोत उद्धृत',
+      col5BadgeSub: 'गीता प्रेस पुस्तकें व मूल ग्रंथ',
     },
     evidence: {
       supported: 'प्रमाणित',

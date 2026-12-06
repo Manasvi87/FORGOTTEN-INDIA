@@ -4,7 +4,7 @@ from django.contrib import admin
 from django.contrib.auth.admin import UserAdmin as BaseUserAdmin
 from rest_framework.authtoken.models import Token
 
-from .models import EmailSignupOTP, PasswordResetOTP, User, UserNotification
+from .models import EmailChangeOTP, EmailSignupOTP, PasswordResetOTP, User, UserNotification
 
 
 @admin.action(description="Ban selected users permanently")
@@ -112,3 +112,11 @@ class UserNotificationAdmin(admin.ModelAdmin):
     list_filter = ("category", "is_read")
     search_fields = ("user__full_name", "title", "message")
     readonly_fields = ("created_at",)
+
+
+@admin.register(EmailChangeOTP)
+class EmailChangeOTPAdmin(admin.ModelAdmin):
+    list_display = ("user", "new_email", "attempts", "is_used", "expires_at", "created_at")
+    list_filter = ("is_used",)
+    search_fields = ("user__full_name", "new_email")
+    readonly_fields = ("code_hash", "created_at")

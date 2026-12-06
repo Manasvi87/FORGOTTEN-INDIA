@@ -217,6 +217,14 @@ export const TextsPage: React.FC<TextsPageProps> = ({
             {t.texts.heading}
           </h1>
           <p className="lead-copy">{t.texts.lead}</p>
+          <div style={{ marginTop: 12 }}>
+            <span className="ev-badge ev-badge--neutral">
+              <BookOpen size={12} />{' '}
+              {lang === 'hi'
+                ? 'हमारी सामग्री का मुख्य स्रोत: गीता प्रेस (गोरखपुर) की पुस्तकें'
+                : 'Primary Content Source: Geeta Press Books (Gorakhpur)'}
+            </span>
+          </div>
         </header>
 
         <div className="text-collection-grid" role="list" aria-label="Text collections">

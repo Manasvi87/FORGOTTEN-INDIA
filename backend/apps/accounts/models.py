@@ -66,10 +66,28 @@ class User(AbstractBaseUser, PermissionsMixin):
 
     FORGOT_PASSWORD_MAX_ATTEMPTS = 6
     FORGOT_PASSWORD_SUSPEND_HOURS = 24
+    ALLOWED_AVATAR_IDS = frozenset(
+        {
+            "",
+            "woman-sadhika",
+            "man-sadhaka",
+            "woman-vidushi",
+            "man-acharya",
+            "shiva-nandi",
+            "vishnu-garuda",
+            "durga-lion",
+            "ganesha-mushak",
+            "krishna-cow",
+            "saraswati-swan",
+            "kartikeya-peacock",
+            "hanuman",
+        }
+    )
 
     email = models.EmailField(unique=True, blank=True, null=True, max_length=254)
     full_name = models.CharField(max_length=150, unique=True)
     phone_number = models.CharField(max_length=24, blank=True)
+    avatar_id = models.CharField(max_length=64, blank=True, default="")
     is_active = models.BooleanField(default=True)
     is_staff = models.BooleanField(default=False)
     is_banned = models.BooleanField(default=False)
@@ -247,6 +265,33 @@ class EmailSignupOTP(BaseOTP):
         cls.objects.filter(email__iexact=clean_email, is_used=False).update(is_used=True)
         return cls.objects.create(
             email=clean_email,
+            code_hash=make_password(raw_code),
+            expires_at=timezone.now() + timedelta(seconds=cls.OTP_TTL_SECONDS),
+        )
+
+
+class EmailChangeOTP(BaseOTP):
+    """Short-lived, hashed 6-digit OTP sent to confirm a user's new email address."""
+
+    user = models.ForeignKey(User, on_delete=models.CASCADE, related_name="email_change_otps")
+    new_email = models.EmailField(max_length=254, db_index=True)
+
+    class Meta:
+        ordering = ["-created_at"]
+
+    @classmethod
+    def create_for_change(
+        cls,
+        *,
+        user: User,
+        new_email: str,
+        raw_code: str,
+    ) -> "EmailChangeOTP":
+        clean_email = new_email.strip().lower()
+        cls.objects.filter(user=user, is_used=False).update(is_used=True)
+        return cls.objects.create(
+            user=user,
+            new_email=clean_email,
             code_hash=make_password(raw_code),
             expires_at=timezone.now() + timedelta(seconds=cls.OTP_TTL_SECONDS),
         )

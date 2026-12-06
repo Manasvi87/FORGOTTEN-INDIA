@@ -9,14 +9,21 @@ import {
   KeyRound,
   LogOut,
   Mail,
+  Pencil,
   RefreshCw,
   ShieldAlert,
   ShieldCheck,
+  Sparkles,
   Trash2,
   UserCheck,
   Users,
+  X,
   XCircle,
 } from 'lucide-react';
+import {
+  SPIRITUAL_AVATARS,
+  SpiritualAvatar,
+} from '../components/SpiritualAvatar';
 import {
   AdminStoriesResponse,
   AdminUserItem,
@@ -48,6 +55,9 @@ export const AuthPage: React.FC<AuthPageProps> = ({ onBackHome }) => {
     register,
     logout,
     deleteAccount,
+    updateProfile,
+    requestEmailChangeOtp,
+    verifyEmailChangeOtp,
     requestOtp,
     verifyOtpReset,
   } = useAuth();
@@ -62,6 +72,18 @@ export const AuthPage: React.FC<AuthPageProps> = ({ onBackHome }) => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
+
+  // Edit profile state (avatar presets, rename username, OTP email change)
+  const [showEditProfile, setShowEditProfile] = useState(false);
+  const [editName, setEditName] = useState('');
+  const [editAvatarId, setEditAvatarId] = useState('');
+  const [isSavingProfile, setIsSavingProfile] = useState(false);
+  const [newEmailInput, setNewEmailInput] = useState('');
+  const [emailChangeDelivery, setEmailChangeDelivery] = useState<OtpRequestResponse | null>(null);
+  const [emailChangeOtpInput, setEmailChangeOtpInput] = useState('');
+  const [emailChangeSecondsLeft, setEmailChangeSecondsLeft] = useState(0);
+  const [isSendingEmailChangeOtp, setIsSendingEmailChangeOtp] = useState(false);
+  const [isVerifyingEmailChangeOtp, setIsVerifyingEmailChangeOtp] = useState(false);
 
   // Self-service account deletion state
   const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
@@ -118,6 +140,126 @@ export const AuthPage: React.FC<AuthPageProps> = ({ onBackHome }) => {
     }, 1000);
     return () => window.clearInterval(timer);
   }, [signupOtpSecondsLeft]);
+
+  useEffect(() => {
+    if (emailChangeSecondsLeft <= 0) return;
+    const timer = window.setInterval(() => {
+      setEmailChangeSecondsLeft((s) => (s > 0 ? s - 1 : 0));
+    }, 1000);
+    return () => window.clearInterval(timer);
+  }, [emailChangeSecondsLeft]);
+
+  useEffect(() => {
+    if (user) {
+      setEditName(user.name);
+      setEditAvatarId(user.avatarId || '');
+    }
+  }, [user]);
+
+  useEffect(() => {
+    if (!showEditProfile) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setShowEditProfile(false);
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [showEditProfile]);
+
+  const handleSaveProfile = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!editName.trim()) {
+      setStatusMessage({
+        type: 'error',
+        text: lang === 'hi' ? 'उपयोगकर्ता नाम खाली नहीं हो सकता।' : 'Username cannot be empty.',
+      });
+      return;
+    }
+    setIsSavingProfile(true);
+    setStatusMessage(null);
+    try {
+      await updateProfile({ fullName: editName.trim(), avatarId: editAvatarId });
+      setShowEditProfile(false);
+      setStatusMessage({
+        type: 'success',
+        text:
+          lang === 'hi'
+            ? 'प्रोफ़ाइल नाम और अवतार सफलतापूर्वक अपडेट हो गए।'
+            : 'Profile name and avatar updated cleanly.',
+      });
+    } catch (err) {
+      setStatusMessage({
+        type: 'error',
+        text: err instanceof ApiError ? err.message : 'Unable to save profile.',
+      });
+    } finally {
+      setIsSavingProfile(false);
+    }
+  };
+
+  const handleRequestEmailChangeOtp = async () => {
+    if (!newEmailInput.trim() || !newEmailInput.includes('@')) {
+      setStatusMessage({ type: 'error', text: t.errEnterEmailFirst });
+      return;
+    }
+    setIsSendingEmailChangeOtp(true);
+    setStatusMessage(null);
+    try {
+      const delivery = await requestEmailChangeOtp(newEmailInput);
+      setEmailChangeDelivery(delivery);
+      setEmailChangeSecondsLeft(delivery.expires_in_seconds || 300);
+      setEmailChangeOtpInput('');
+      setStatusMessage({ type: 'success', text: t.msgOtpSent });
+    } catch (err) {
+      setEmailChangeDelivery(null);
+      setEmailChangeSecondsLeft(0);
+      setStatusMessage({
+        type: 'error',
+        text: err instanceof ApiError ? err.message : 'Unable to send OTP.',
+      });
+    } finally {
+      setIsSendingEmailChangeOtp(false);
+    }
+  };
+
+  const handleVerifyEmailChangeOtp = async () => {
+    if (!emailChangeDelivery) {
+      setStatusMessage({ type: 'error', text: t.errGenerateOtpFirst });
+      return;
+    }
+    if (emailChangeSecondsLeft <= 0) {
+      setStatusMessage({ type: 'error', text: t.errOtpExpired });
+      return;
+    }
+    if (!/^\d{6}$/.test(emailChangeOtpInput.trim())) {
+      setStatusMessage({ type: 'error', text: t.errOtpMismatch });
+      return;
+    }
+    setIsVerifyingEmailChangeOtp(true);
+    setStatusMessage(null);
+    try {
+      await verifyEmailChangeOtp(newEmailInput, emailChangeOtpInput);
+      setEmailChangeDelivery(null);
+      setEmailChangeSecondsLeft(0);
+      setEmailChangeOtpInput('');
+      setNewEmailInput('');
+      setStatusMessage({
+        type: 'success',
+        text:
+          lang === 'hi'
+            ? 'OTP सत्यापित! आपका ईमेल पता अपडेट हो गया है।'
+            : 'OTP verified and email address updated!',
+      });
+    } catch (err) {
+      setStatusMessage({
+        type: 'error',
+        text: err instanceof ApiError ? err.message : t.errOtpMismatch,
+      });
+    } finally {
+      setIsVerifyingEmailChangeOtp(false);
+    }
+  };
 
   const loadAdminUsers = useCallback(
     async (searchTerm = adminSearch) => {
@@ -553,12 +695,28 @@ export const AuthPage: React.FC<AuthPageProps> = ({ onBackHome }) => {
         <section className="paper-card" style={{ padding: '28px 30px' }}>
           {user ? (
             <div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 14 }}>
-                <div className="way-icon-wrap">
-                  <UserCheck size={20} />
-                </div>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 14, marginBottom: 14 }}>
+                <button
+                  type="button"
+                  className="profile-avatar-edit-btn"
+                  aria-label={lang === 'hi' ? 'प्रोफ़ाइल संपादित करें' : 'Edit Profile'}
+                  title={lang === 'hi' ? 'प्रोफ़ाइल संपादित करें' : 'Edit Profile'}
+                  onClick={() => {
+                    setEditName(user.name);
+                    setEditAvatarId(user.avatarId || '');
+                    setStatusMessage(null);
+                    setShowEditProfile(true);
+                  }}
+                >
+                  <SpiritualAvatar avatarId={user.avatarId} fallbackName={user.name} size={62} />
+                  <span className="profile-avatar-edit-badge" aria-hidden="true">
+                    <Pencil size={12} />
+                  </span>
+                </button>
                 <div>
-                  <span className="ev-badge ev-badge--supported">{t.signedInBadge}</span>
+                  <span className="ev-badge ev-badge--supported">
+                    <UserCheck size={12} /> {t.signedInBadge}
+                  </span>
                   <h2 className="section-heading" style={{ fontSize: '1.55rem', marginTop: 4, marginBottom: 0 }}>
                     {user.name}
                   </h2>
@@ -566,7 +724,8 @@ export const AuthPage: React.FC<AuthPageProps> = ({ onBackHome }) => {
               </div>
 
               <p className="muted-meta" style={{ marginBottom: 18 }}>
-                {[user.email, user.phone].filter(Boolean).join(' • ')}
+                {[user.email, user.phone].filter(Boolean).join(' • ') ||
+                  (lang === 'hi' ? 'कोई ईमेल जुड़ा नहीं है' : 'No email linked yet')}
               </p>
 
               <div
@@ -594,6 +753,7 @@ export const AuthPage: React.FC<AuthPageProps> = ({ onBackHome }) => {
                     await logout();
                     resetOtpState();
                     resetSignupOtpState();
+                    setShowEditProfile(false);
                     setShowDeleteConfirm(false);
                     setDeletePassword('');
                     setMode('login');
@@ -607,7 +767,233 @@ export const AuthPage: React.FC<AuthPageProps> = ({ onBackHome }) => {
                 </button>
               </div>
 
-              {statusMessage && (
+              {showEditProfile && (
+                <div
+                  className="profile-modal-backdrop"
+                  onClick={() => setShowEditProfile(false)}
+                >
+                  <div
+                    className="profile-modal-dialog"
+                    role="dialog"
+                    aria-modal="true"
+                    aria-label={lang === 'hi' ? 'प्रोफ़ाइल संपादित करें' : 'Edit Profile'}
+                    onClick={(e) => e.stopPropagation()}
+                  >
+                    <div className="profile-modal-header">
+                      <h3 style={{ margin: 0, fontSize: '1.1rem', color: 'var(--plum)' }}>
+                        <Sparkles size={16} style={{ verticalAlign: '-2px', marginRight: 6 }} />
+                        {lang === 'hi' ? 'प्रोफ़ाइल संपादित करें' : 'Edit Profile'}
+                      </h3>
+                      <button
+                        type="button"
+                        aria-label={lang === 'hi' ? 'बंद करें' : 'Close'}
+                        onClick={() => setShowEditProfile(false)}
+                        style={{
+                          background: 'var(--surface)',
+                          border: '1px solid var(--line)',
+                          borderRadius: 999,
+                          width: 34,
+                          height: 34,
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          color: 'var(--plum)',
+                          cursor: 'pointer',
+                        }}
+                      >
+                        <X size={17} />
+                      </button>
+                    </div>
+
+                    <div className="profile-modal-body">
+                      {statusMessage && (
+                        <div
+                          role="status"
+                          style={{
+                            padding: '10px 14px',
+                            borderRadius: 10,
+                            fontSize: '0.88rem',
+                            fontWeight: 500,
+                            background:
+                              statusMessage.type === 'success'
+                                ? 'var(--ev-supported-bg)'
+                                : 'var(--ev-unsupported-bg)',
+                            color:
+                              statusMessage.type === 'success'
+                                ? 'var(--ev-supported)'
+                                : 'var(--ev-unsupported)',
+                            border:
+                              statusMessage.type === 'success'
+                                ? '1px solid rgba(46, 125, 91, 0.28)'
+                                : '1px solid rgba(178, 58, 72, 0.28)',
+                          }}
+                        >
+                          {statusMessage.text}
+                        </div>
+                      )}
+
+                      <form
+                        onSubmit={handleSaveProfile}
+                        style={{ display: 'flex', flexDirection: 'column', gap: 14 }}
+                      >
+                        <div
+                          style={{
+                            display: 'flex',
+                            flexWrap: 'wrap',
+                            alignItems: 'center',
+                            justifyContent: 'space-between',
+                            gap: 8,
+                          }}
+                        >
+                          <span style={{ fontWeight: 700, fontSize: '0.92rem', color: 'var(--ink)' }}>
+                            {lang === 'hi'
+                              ? 'अवतार चुनें और नाम बदलें'
+                              : 'Choose Avatar & Rename Username'}
+                          </span>
+                          <button
+                            type="button"
+                            className="teal-link"
+                            style={{ fontSize: '0.8rem' }}
+                            onClick={() => setEditAvatarId('')}
+                          >
+                            {lang === 'hi' ? 'डिफ़ॉल्ट अक्षर रखें' : 'Use Initial Monogram'}
+                          </button>
+                        </div>
+
+                        <div className="avatar-picker-grid" role="radiogroup" aria-label="Profile avatar presets">
+                          {SPIRITUAL_AVATARS.map((item) => {
+                            const isSelected = editAvatarId === item.id;
+                            return (
+                              <button
+                                key={item.id}
+                                type="button"
+                                role="radio"
+                                aria-checked={isSelected}
+                                className={`avatar-choice-btn ${
+                                  isSelected ? 'avatar-choice-btn--active' : ''
+                                }`}
+                                onClick={() => setEditAvatarId(item.id)}
+                              >
+                                <SpiritualAvatar avatarId={item.id} fallbackName={editName} size={52} />
+                                <span style={{ fontSize: '0.78rem', fontWeight: 700, lineHeight: 1.25 }}>
+                                  {lang === 'hi' ? item.labelHi : item.labelEn}
+                                </span>
+                              </button>
+                            );
+                          })}
+                        </div>
+
+                        <label className="auth-field">
+                          <span>{lang === 'hi' ? 'उपयोगकर्ता नाम (Full Name)' : 'Username / Full Name'}</span>
+                          <div className="auth-otp-row">
+                            <input
+                              type="text"
+                              value={editName}
+                              onChange={(e) => setEditName(e.target.value)}
+                              placeholder={t.namePlaceholder}
+                              required
+                            />
+                            <button
+                              type="submit"
+                              className="btn-primary"
+                              disabled={isSavingProfile}
+                            >
+                              {isSavingProfile
+                                ? lang === 'hi'
+                                  ? 'सहेजा जा रहा है...'
+                                  : 'Saving...'
+                                : lang === 'hi'
+                                ? 'प्रोफ़ाइल सहेजें'
+                                : 'Save Profile'}
+                            </button>
+                          </div>
+                        </label>
+                      </form>
+
+                      <div
+                        style={{
+                          paddingTop: 14,
+                          borderTop: '1px solid var(--line)',
+                          display: 'flex',
+                          flexDirection: 'column',
+                          gap: 10,
+                        }}
+                      >
+                        <h4 style={{ margin: 0, fontSize: '0.96rem', color: 'var(--plum)' }}>
+                          <Mail size={14} style={{ verticalAlign: '-2px', marginRight: 6 }} />
+                          {lang === 'hi' ? 'ईमेल बदलें' : 'Change Email'}
+                        </h4>
+
+                        <label className="auth-field">
+                          <span>{lang === 'hi' ? 'नया ईमेल पता' : 'New Email Address'}</span>
+                          <div className="auth-otp-row">
+                            <input
+                              type="email"
+                              value={newEmailInput}
+                              onChange={(e) => {
+                                setNewEmailInput(e.target.value);
+                                if (emailChangeDelivery) {
+                                  setEmailChangeDelivery(null);
+                                  setEmailChangeSecondsLeft(0);
+                                  setEmailChangeOtpInput('');
+                                }
+                              }}
+                              placeholder="new-email@example.com"
+                            />
+                            <button
+                              type="button"
+                              className="btn-secondary"
+                              onClick={handleRequestEmailChangeOtp}
+                              disabled={isSendingEmailChangeOtp}
+                              style={{ borderRadius: 10 }}
+                            >
+                              <RefreshCw size={14} />{' '}
+                              {emailChangeDelivery ? t.regenerateOtpBtn : t.generateOtpBtn}
+                            </button>
+                          </div>
+                        </label>
+
+                        {emailChangeDelivery && (
+                          <>
+                            <div className="auth-otp-banner">
+                              <span style={{ fontSize: '0.82rem', fontWeight: 600, color: 'var(--saffron)' }}>
+                                {t.otpDispatchedTitle} • {emailChangeDelivery.masked_destination}
+                              </span>
+                              <span className="ev-badge ev-badge--neutral">
+                                <ShieldCheck size={13} /> {emailChangeSecondsLeft}s
+                              </span>
+                            </div>
+
+                            <label className="auth-field">
+                              <span>{t.enterOtpLabel}</span>
+                              <div className="auth-otp-row">
+                                <input
+                                  type="text"
+                                  inputMode="numeric"
+                                  maxLength={6}
+                                  value={emailChangeOtpInput}
+                                  onChange={(e) => setEmailChangeOtpInput(e.target.value)}
+                                  placeholder="000000"
+                                />
+                                <button
+                                  type="button"
+                                  className="btn-primary"
+                                  onClick={handleVerifyEmailChangeOtp}
+                                  disabled={isVerifyingEmailChangeOtp}
+                                >
+                                  {lang === 'hi' ? 'सत्यापित कर ईमेल बदलें' : 'Verify & Update Email'}
+                                </button>
+                              </div>
+                            </label>
+                          </>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {!showEditProfile && statusMessage && (
                 <div
                   role="status"
                   style={{

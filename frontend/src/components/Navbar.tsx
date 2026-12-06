@@ -5,6 +5,7 @@ import { useAuth } from '../i18n/AuthContext';
 import { useSiteLanguage } from '../i18n/LanguageContext';
 import { UI_STRINGS } from '../i18n/uiStrings';
 import { LotusLogo } from './LotusLogo';
+import { SpiritualAvatar } from './SpiritualAvatar';
 
 export type PageId =
   | 'home'
@@ -303,9 +304,13 @@ export const Navbar: React.FC<NavbarProps> = ({
                 type="button"
                 className="header-auth-btn"
                 onClick={() => handleNavClick('auth')}
-                title={user.email}
+                title={user.email || user.name}
               >
-                <User size={14} />
+                {user.avatarId ? (
+                  <SpiritualAvatar avatarId={user.avatarId} fallbackName={user.name} size={20} />
+                ) : (
+                  <User size={14} />
+                )}
                 <span className="header-auth-name">{user.name.split(' ')[0]}</span>
               </button>
               <button

@@ -511,3 +511,89 @@ class AccountsAndOTPTests(APITestCase):
         self.assertEqual(unlocked_res.status_code, status.HTTP_200_OK)
         user.refresh_from_db()
         self.assertEqual(user.forgot_password_attempts, 1)
+
+    def test_edit_profile_avatar_username_and_otp_email_change(self) -> None:
+        user = User.objects.create_user(
+            email="original@example.com",
+            password="UserPass123!",
+            full_name="Arjun Verma",
+        )
+        User.objects.create_user(
+            email="taken@example.com",
+            password="OtherPass123!",
+            full_name="Existing Member",
+        )
+        token = Token.objects.create(user=user)
+        self.client.credentials(HTTP_AUTHORIZATION=f"Token {token.key}")
+
+        # Unknown/arbitrary avatar IDs are rejected
+        bad_avatar = self.client.patch(
+            "/api/auth/me/",
+            {"avatar_id": "https://evil.example/pic.png"},
+            format="json",
+        )
+        self.assertEqual(bad_avatar.status_code, status.HTTP_400_BAD_REQUEST)
+
+        # Duplicate username is rejected
+        dup_name = self.client.patch(
+            "/api/auth/me/",
+            {"full_name": "Existing Member"},
+            format="json",
+        )
+        self.assertEqual(dup_name.status_code, status.HTTP_400_BAD_REQUEST)
+
+        # Valid avatar preset and new unique username update cleanly
+        updated = self.client.patch(
+            "/api/auth/me/",
+            {"full_name": "Arjun K.", "avatar_id": "shiva-nandi"},
+            format="json",
+        )
+        self.assertEqual(updated.status_code, status.HTTP_200_OK)
+        self.assertEqual(updated.data["user"]["full_name"], "Arjun K.")
+        self.assertEqual(updated.data["user"]["avatar_id"], "shiva-nandi")
+
+        # Email cannot change to an already-used address
+        dup_email_otp = self.client.post(
+            "/api/auth/me/email/otp/request/",
+            {"new_email": "taken@example.com"},
+            format="json",
+        )
+        self.assertEqual(dup_email_otp.status_code, status.HTTP_400_BAD_REQUEST)
+
+        # Request OTP to a valid unused new email
+        mail.outbox.clear()
+        otp_req = self.client.post(
+            "/api/auth/me/email/otp/request/",
+            {"new_email": "arjun.new@example.com"},
+            format="json",
+        )
+        self.assertEqual(otp_req.status_code, status.HTTP_200_OK)
+        self.assertEqual(len(mail.outbox), 1)
+        self.assertEqual(mail.outbox[0].to, ["arjun.new@example.com"])
+        match = re.search(r"\b(\d{6})\b", mail.outbox[0].body)
+        self.assertIsNotNone(match)
+        otp_code = match.group(1)
+
+        # Wrong OTP does not change email
+        wrong_verify = self.client.post(
+            "/api/auth/me/email/otp/verify/",
+            {
+                "new_email": "arjun.new@example.com",
+                "otp": "000000" if otp_code != "000000" else "111111",
+            },
+            format="json",
+        )
+        self.assertEqual(wrong_verify.status_code, status.HTTP_400_BAD_REQUEST)
+        user.refresh_from_db()
+        self.assertEqual(user.email, "original@example.com")
+
+        # Valid OTP commits email change
+        ok_verify = self.client.post(
+            "/api/auth/me/email/otp/verify/",
+            {"new_email": "arjun.new@example.com", "otp": otp_code},
+            format="json",
+        )
+        self.assertEqual(ok_verify.status_code, status.HTTP_200_OK)
+        self.assertEqual(ok_verify.data["user"]["email"], "arjun.new@example.com")
+        user.refresh_from_db()
+        self.assertEqual(user.email, "arjun.new@example.com")

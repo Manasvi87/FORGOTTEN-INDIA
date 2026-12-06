@@ -12,6 +12,7 @@ export interface ApiUser {
   email: string;
   full_name: string;
   phone_number: string;
+  avatar_id?: string;
   date_joined: string;
   is_staff?: boolean;
   is_superuser?: boolean;
@@ -202,6 +203,36 @@ export const authApi = {
       method: 'POST',
       token,
       body: { password },
+    });
+  },
+
+  updateProfile(
+    token: string,
+    input: { full_name?: string; avatar_id?: string }
+  ): Promise<{ detail: string; user: ApiUser }> {
+    return apiRequest<{ detail: string; user: ApiUser }>('/api/auth/me/', {
+      method: 'PATCH',
+      token,
+      body: input,
+    });
+  },
+
+  requestEmailChangeOtp(token: string, newEmail: string): Promise<OtpRequestResponse> {
+    return apiRequest<OtpRequestResponse>('/api/auth/me/email/otp/request/', {
+      method: 'POST',
+      token,
+      body: { new_email: newEmail },
+    });
+  },
+
+  verifyEmailChangeOtp(
+    token: string,
+    input: { new_email: string; otp: string }
+  ): Promise<{ detail: string; user: ApiUser }> {
+    return apiRequest<{ detail: string; user: ApiUser }>('/api/auth/me/email/otp/verify/', {
+      method: 'POST',
+      token,
+      body: input,
     });
   },
 
