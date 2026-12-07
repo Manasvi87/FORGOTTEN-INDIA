@@ -331,6 +331,22 @@ def _validate_new_email_for_user(user: User | None, raw_email: str) -> str:
     return cleaned
 
 
+def _validate_new_password_for_user(
+    user: User | None,
+    raw_password: str,
+    confirm_password: str | None = None,
+) -> str:
+    """Validate password strength, confirmation match, and ensure it differs from current password."""
+    validate_password(raw_password, user=user)
+    if confirm_password is not None and confirm_password != "" and confirm_password != raw_password:
+        raise serializers.ValidationError({"confirm_password": "Passwords do not match."})
+    if user is not None and user.check_password(raw_password):
+        raise serializers.ValidationError(
+            {"new_password": "Please choose a new password different from your current password."}
+        )
+    return raw_password
+
+
 class RequestEmailChangeOTPSerializer(serializers.Serializer):
     new_email = serializers.EmailField(
         error_messages={"invalid": "Enter a valid new email address."}
@@ -345,6 +361,30 @@ class VerifyEmailChangeOTPSerializer(serializers.Serializer):
         error_messages={"invalid": "Enter a valid new email address."}
     )
     otp = serializers.RegexField(r"^\d{6}$", error_messages={"invalid": "Enter a 6-digit OTP."})
+    new_password = serializers.CharField(write_only=True, min_length=6)
+    confirm_password = serializers.CharField(write_only=True, required=False, allow_blank=True)
 
     def validate_new_email(self, value: str) -> str:
         return _validate_new_email_for_user(self.context.get("user"), value)
+
+    def validate(self, attrs: dict) -> dict:
+        _validate_new_password_for_user(
+            self.context.get("user"),
+            attrs["new_password"],
+            attrs.get("confirm_password"),
+        )
+        return attrs
+
+
+class VerifyPasswordChangeOTPSerializer(serializers.Serializer):
+    otp = serializers.RegexField(r"^\d{6}$", error_messages={"invalid": "Enter a 6-digit OTP."})
+    new_password = serializers.CharField(write_only=True, min_length=6)
+    confirm_password = serializers.CharField(write_only=True, required=False, allow_blank=True)
+
+    def validate(self, attrs: dict) -> dict:
+        _validate_new_password_for_user(
+            self.context.get("user"),
+            attrs["new_password"],
+            attrs.get("confirm_password"),
+        )
+        return attrs

@@ -58,6 +58,8 @@ export const AuthPage: React.FC<AuthPageProps> = ({ onBackHome }) => {
     updateProfile,
     requestEmailChangeOtp,
     verifyEmailChangeOtp,
+    requestPasswordChangeOtp,
+    verifyPasswordChangeOtp,
     requestOtp,
     verifyOtpReset,
   } = useAuth();
@@ -75,15 +77,28 @@ export const AuthPage: React.FC<AuthPageProps> = ({ onBackHome }) => {
 
   // Edit profile state (avatar presets, rename username, OTP email change)
   const [showEditProfile, setShowEditProfile] = useState(false);
+  const [showAvatarPreview, setShowAvatarPreview] = useState(false);
   const [editName, setEditName] = useState('');
   const [editAvatarId, setEditAvatarId] = useState('');
   const [isSavingProfile, setIsSavingProfile] = useState(false);
   const [newEmailInput, setNewEmailInput] = useState('');
   const [emailChangeDelivery, setEmailChangeDelivery] = useState<OtpRequestResponse | null>(null);
   const [emailChangeOtpInput, setEmailChangeOtpInput] = useState('');
+  const [emailNewPassword, setEmailNewPassword] = useState('');
+  const [emailConfirmPassword, setEmailConfirmPassword] = useState('');
   const [emailChangeSecondsLeft, setEmailChangeSecondsLeft] = useState(0);
   const [isSendingEmailChangeOtp, setIsSendingEmailChangeOtp] = useState(false);
   const [isVerifyingEmailChangeOtp, setIsVerifyingEmailChangeOtp] = useState(false);
+
+  // Edit profile: dedicated Change Password (OTP-verified) toggle section
+  const [showChangePasswordPanel, setShowChangePasswordPanel] = useState(false);
+  const [passwordChangeDelivery, setPasswordChangeDelivery] = useState<OtpRequestResponse | null>(null);
+  const [passwordChangeOtpInput, setPasswordChangeOtpInput] = useState('');
+  const [passwordNewInput, setPasswordNewInput] = useState('');
+  const [passwordConfirmInput, setPasswordConfirmInput] = useState('');
+  const [passwordChangeSecondsLeft, setPasswordChangeSecondsLeft] = useState(0);
+  const [isSendingPasswordChangeOtp, setIsSendingPasswordChangeOtp] = useState(false);
+  const [isVerifyingPasswordChangeOtp, setIsVerifyingPasswordChangeOtp] = useState(false);
 
   // Self-service account deletion state
   const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
@@ -117,6 +132,7 @@ export const AuthPage: React.FC<AuthPageProps> = ({ onBackHome }) => {
   const [otpDelivery, setOtpDelivery] = useState<OtpRequestResponse | null>(null);
   const [otpInput, setOtpInput] = useState('');
   const [newPassword, setNewPassword] = useState('');
+  const [confirmNewPassword, setConfirmNewPassword] = useState('');
   const [otpSecondsLeft, setOtpSecondsLeft] = useState(0);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isRequestingOtp, setIsRequestingOtp] = useState(false);
@@ -150,6 +166,14 @@ export const AuthPage: React.FC<AuthPageProps> = ({ onBackHome }) => {
   }, [emailChangeSecondsLeft]);
 
   useEffect(() => {
+    if (passwordChangeSecondsLeft <= 0) return;
+    const timer = window.setInterval(() => {
+      setPasswordChangeSecondsLeft((s) => (s > 0 ? s - 1 : 0));
+    }, 1000);
+    return () => window.clearInterval(timer);
+  }, [passwordChangeSecondsLeft]);
+
+  useEffect(() => {
     if (user) {
       setEditName(user.name);
       setEditAvatarId(user.avatarId || '');
@@ -157,15 +181,16 @@ export const AuthPage: React.FC<AuthPageProps> = ({ onBackHome }) => {
   }, [user]);
 
   useEffect(() => {
-    if (!showEditProfile) return;
+    if (!showEditProfile && !showAvatarPreview) return;
     const onKey = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         setShowEditProfile(false);
+        setShowAvatarPreview(false);
       }
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [showEditProfile]);
+  }, [showEditProfile, showAvatarPreview]);
 
   const handleSaveProfile = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -223,6 +248,18 @@ export const AuthPage: React.FC<AuthPageProps> = ({ onBackHome }) => {
     }
   };
 
+  const validateModalNewPassword = (pw: string, confirmPw: string): string | null => {
+    if (pw.length < 8) {
+      return lang === 'hi'
+        ? 'नया पासवर्ड कम से कम 8 अक्षरों का होना चाहिए।'
+        : 'New password must be at least 8 characters long.';
+    }
+    if (pw !== confirmPw) {
+      return lang === 'hi' ? 'दोनों पासवर्ड मेल नहीं खाते।' : 'Passwords do not match.';
+    }
+    return null;
+  };
+
   const handleVerifyEmailChangeOtp = async () => {
     if (!emailChangeDelivery) {
       setStatusMessage({ type: 'error', text: t.errGenerateOtpFirst });
@@ -236,20 +273,33 @@ export const AuthPage: React.FC<AuthPageProps> = ({ onBackHome }) => {
       setStatusMessage({ type: 'error', text: t.errOtpMismatch });
       return;
     }
+    const pwErr = validateModalNewPassword(emailNewPassword, emailConfirmPassword);
+    if (pwErr) {
+      setStatusMessage({ type: 'error', text: pwErr });
+      return;
+    }
     setIsVerifyingEmailChangeOtp(true);
     setStatusMessage(null);
     try {
-      await verifyEmailChangeOtp(newEmailInput, emailChangeOtpInput);
+      await verifyEmailChangeOtp(
+        newEmailInput,
+        emailChangeOtpInput,
+        emailNewPassword,
+        emailConfirmPassword
+      );
       setEmailChangeDelivery(null);
       setEmailChangeSecondsLeft(0);
       setEmailChangeOtpInput('');
       setNewEmailInput('');
+      setEmailNewPassword('');
+      setEmailConfirmPassword('');
+      setShowEditProfile(false);
       setStatusMessage({
         type: 'success',
         text:
           lang === 'hi'
-            ? 'OTP सत्यापित! आपका ईमेल पता अपडेट हो गया है।'
-            : 'OTP verified and email address updated!',
+            ? 'OTP सत्यापित! आपका ईमेल और पासवर्ड दोनों अपडेट हो गए हैं।'
+            : 'Email and password verified and updated cleanly.',
       });
     } catch (err) {
       setStatusMessage({
@@ -258,6 +308,77 @@ export const AuthPage: React.FC<AuthPageProps> = ({ onBackHome }) => {
       });
     } finally {
       setIsVerifyingEmailChangeOtp(false);
+    }
+  };
+
+  const handleRequestPasswordChangeOtp = async () => {
+    setIsSendingPasswordChangeOtp(true);
+    setStatusMessage(null);
+    try {
+      const delivery = await requestPasswordChangeOtp();
+      setPasswordChangeDelivery(delivery);
+      setPasswordChangeSecondsLeft(delivery.expires_in_seconds || 300);
+      setPasswordChangeOtpInput('');
+      setStatusMessage({ type: 'success', text: t.msgOtpSent });
+    } catch (err) {
+      setPasswordChangeDelivery(null);
+      setPasswordChangeSecondsLeft(0);
+      setStatusMessage({
+        type: 'error',
+        text: err instanceof ApiError ? err.message : 'Unable to send OTP.',
+      });
+    } finally {
+      setIsSendingPasswordChangeOtp(false);
+    }
+  };
+
+  const handleVerifyPasswordChangeOtp = async () => {
+    if (!passwordChangeDelivery) {
+      setStatusMessage({ type: 'error', text: t.errGenerateOtpFirst });
+      return;
+    }
+    if (passwordChangeSecondsLeft <= 0) {
+      setStatusMessage({ type: 'error', text: t.errOtpExpired });
+      return;
+    }
+    if (!/^\d{6}$/.test(passwordChangeOtpInput.trim())) {
+      setStatusMessage({ type: 'error', text: t.errOtpMismatch });
+      return;
+    }
+    const pwErr = validateModalNewPassword(passwordNewInput, passwordConfirmInput);
+    if (pwErr) {
+      setStatusMessage({ type: 'error', text: pwErr });
+      return;
+    }
+    setIsVerifyingPasswordChangeOtp(true);
+    setStatusMessage(null);
+    try {
+      await verifyPasswordChangeOtp(
+        passwordChangeOtpInput,
+        passwordNewInput,
+        passwordConfirmInput
+      );
+      setPasswordChangeDelivery(null);
+      setPasswordChangeSecondsLeft(0);
+      setPasswordChangeOtpInput('');
+      setPasswordNewInput('');
+      setPasswordConfirmInput('');
+      setShowChangePasswordPanel(false);
+      setShowEditProfile(false);
+      setStatusMessage({
+        type: 'success',
+        text:
+          lang === 'hi'
+            ? 'OTP सत्यापित! आपका पासवर्ड सफलतापूर्वक बदल गया है।'
+            : 'OTP verified and password updated cleanly.',
+      });
+    } catch (err) {
+      setStatusMessage({
+        type: 'error',
+        text: err instanceof ApiError ? err.message : t.errOtpMismatch,
+      });
+    } finally {
+      setIsVerifyingPasswordChangeOtp(false);
     }
   };
 
@@ -518,6 +639,7 @@ export const AuthPage: React.FC<AuthPageProps> = ({ onBackHome }) => {
     setOtpSecondsLeft(0);
     setOtpInput('');
     setNewPassword('');
+    setConfirmNewPassword('');
   };
 
   const handleGenerateOtp = async () => {
@@ -567,6 +689,10 @@ export const AuthPage: React.FC<AuthPageProps> = ({ onBackHome }) => {
       setStatusMessage({ type: 'error', text: t.errPasswordLength });
       return;
     }
+    if (newPassword !== confirmNewPassword) {
+      setStatusMessage({ type: 'error', text: t.errPasswordMismatch });
+      return;
+    }
 
     setIsSubmitting(true);
     setStatusMessage(null);
@@ -577,6 +703,7 @@ export const AuthPage: React.FC<AuthPageProps> = ({ onBackHome }) => {
       setOtpSecondsLeft(0);
       setOtpInput('');
       setNewPassword('');
+      setConfirmNewPassword('');
       if (resetContact.includes('@')) {
         setEmail(resetContact.trim());
       }
@@ -696,23 +823,31 @@ export const AuthPage: React.FC<AuthPageProps> = ({ onBackHome }) => {
           {user ? (
             <div>
               <div style={{ display: 'flex', alignItems: 'center', gap: 14, marginBottom: 14 }}>
-                <button
-                  type="button"
-                  className="profile-avatar-edit-btn"
-                  aria-label={lang === 'hi' ? 'प्रोफ़ाइल संपादित करें' : 'Edit Profile'}
-                  title={lang === 'hi' ? 'प्रोफ़ाइल संपादित करें' : 'Edit Profile'}
-                  onClick={() => {
-                    setEditName(user.name);
-                    setEditAvatarId(user.avatarId || '');
-                    setStatusMessage(null);
-                    setShowEditProfile(true);
-                  }}
-                >
-                  <SpiritualAvatar avatarId={user.avatarId} fallbackName={user.name} size={62} />
-                  <span className="profile-avatar-edit-badge" aria-hidden="true">
+                <div className="profile-avatar-wrap">
+                  <button
+                    type="button"
+                    className="profile-avatar-preview-btn"
+                    aria-label={lang === 'hi' ? 'प्रोफ़ाइल चित्र देखें' : 'View Profile Picture'}
+                    title={lang === 'hi' ? 'प्रोफ़ाइल चित्र देखें' : 'View Profile Picture'}
+                    onClick={() => setShowAvatarPreview(true)}
+                  >
+                    <SpiritualAvatar avatarId={user.avatarId} fallbackName={user.name} size={62} />
+                  </button>
+                  <button
+                    type="button"
+                    className="profile-avatar-edit-badge"
+                    aria-label={lang === 'hi' ? 'प्रोफ़ाइल संपादित करें' : 'Edit Profile'}
+                    title={lang === 'hi' ? 'प्रोफ़ाइल संपादित करें' : 'Edit Profile'}
+                    onClick={() => {
+                      setEditName(user.name);
+                      setEditAvatarId(user.avatarId || '');
+                      setStatusMessage(null);
+                      setShowEditProfile(true);
+                    }}
+                  >
                     <Pencil size={12} />
-                  </span>
-                </button>
+                  </button>
+                </div>
                 <div>
                   <span className="ev-badge ev-badge--supported">
                     <UserCheck size={12} /> {t.signedInBadge}
@@ -766,6 +901,66 @@ export const AuthPage: React.FC<AuthPageProps> = ({ onBackHome }) => {
                   <LogOut size={15} /> {t.logoutBtn}
                 </button>
               </div>
+
+              {showAvatarPreview && (
+                <div
+                  className="profile-modal-backdrop"
+                  onClick={() => setShowAvatarPreview(false)}
+                >
+                  <div
+                    className="profile-modal-dialog profile-avatar-preview-dialog"
+                    role="dialog"
+                    aria-modal="true"
+                    aria-label={lang === 'hi' ? 'प्रोफ़ाइल चित्र' : 'Profile Picture'}
+                    onClick={(e) => e.stopPropagation()}
+                  >
+                    <div className="profile-modal-header">
+                      <h3 style={{ margin: 0, fontSize: '1.05rem', color: 'var(--plum)' }}>
+                        {user.name}
+                      </h3>
+                      <button
+                        type="button"
+                        aria-label={lang === 'hi' ? 'बंद करें' : 'Close'}
+                        onClick={() => setShowAvatarPreview(false)}
+                        style={{
+                          background: 'var(--surface)',
+                          border: '1px solid var(--line)',
+                          borderRadius: 999,
+                          width: 34,
+                          height: 34,
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          color: 'var(--plum)',
+                          cursor: 'pointer',
+                        }}
+                      >
+                        <X size={17} />
+                      </button>
+                    </div>
+                    <div
+                      style={{
+                        padding: '24px 20px 26px',
+                        display: 'flex',
+                        flexDirection: 'column',
+                        alignItems: 'center',
+                        gap: 12,
+                      }}
+                    >
+                      <SpiritualAvatar avatarId={user.avatarId} fallbackName={user.name} size={220} />
+                      {(() => {
+                        const preset = SPIRITUAL_AVATARS.find((item) => item.id === user.avatarId);
+                        if (!preset) return null;
+                        return (
+                          <span style={{ fontWeight: 700, fontSize: '0.96rem', color: 'var(--plum)' }}>
+                            {lang === 'hi' ? preset.labelHi : preset.labelEn}
+                          </span>
+                        );
+                      })()}
+                    </div>
+                  </div>
+                </div>
+              )}
 
               {showEditProfile && (
                 <div
@@ -919,10 +1114,33 @@ export const AuthPage: React.FC<AuthPageProps> = ({ onBackHome }) => {
                           gap: 10,
                         }}
                       >
-                        <h4 style={{ margin: 0, fontSize: '0.96rem', color: 'var(--plum)' }}>
-                          <Mail size={14} style={{ verticalAlign: '-2px', marginRight: 6 }} />
-                          {lang === 'hi' ? 'ईमेल बदलें' : 'Change Email'}
-                        </h4>
+                        <div
+                          style={{
+                            display: 'flex',
+                            flexWrap: 'wrap',
+                            alignItems: 'center',
+                            justifyContent: 'space-between',
+                            gap: 8,
+                          }}
+                        >
+                          <h4 style={{ margin: 0, fontSize: '0.96rem', color: 'var(--plum)' }}>
+                            <Mail size={14} style={{ verticalAlign: '-2px', marginRight: 6 }} />
+                            {lang === 'hi' ? 'ईमेल बदलें' : 'Change Email'}
+                          </h4>
+
+                          <button
+                            type="button"
+                            className="btn-secondary"
+                            style={{ borderRadius: 10, padding: '6px 12px', fontSize: '0.82rem' }}
+                            onClick={() => {
+                              setShowChangePasswordPanel((prev) => !prev);
+                              setStatusMessage(null);
+                            }}
+                          >
+                            <KeyRound size={14} />{' '}
+                            {lang === 'hi' ? 'पासवर्ड बदलें' : 'Change Password'}
+                          </button>
+                        </div>
 
                         <label className="auth-field">
                           <span>{lang === 'hi' ? 'नया ईमेल पता' : 'New Email Address'}</span>
@@ -936,6 +1154,8 @@ export const AuthPage: React.FC<AuthPageProps> = ({ onBackHome }) => {
                                   setEmailChangeDelivery(null);
                                   setEmailChangeSecondsLeft(0);
                                   setEmailChangeOtpInput('');
+                                  setEmailNewPassword('');
+                                  setEmailConfirmPassword('');
                                 }
                               }}
                               placeholder="new-email@example.com"
@@ -966,26 +1186,166 @@ export const AuthPage: React.FC<AuthPageProps> = ({ onBackHome }) => {
 
                             <label className="auth-field">
                               <span>{t.enterOtpLabel}</span>
-                              <div className="auth-otp-row">
+                              <input
+                                type="text"
+                                inputMode="numeric"
+                                maxLength={6}
+                                value={emailChangeOtpInput}
+                                onChange={(e) => setEmailChangeOtpInput(e.target.value)}
+                                placeholder="000000"
+                              />
+                            </label>
+
+                            <div className="two-col-grid">
+                              <label className="auth-field">
+                                <span>{lang === 'hi' ? 'नया पासवर्ड' : 'New Password'}</span>
                                 <input
-                                  type="text"
-                                  inputMode="numeric"
-                                  maxLength={6}
-                                  value={emailChangeOtpInput}
-                                  onChange={(e) => setEmailChangeOtpInput(e.target.value)}
-                                  placeholder="000000"
+                                  type="password"
+                                  minLength={8}
+                                  value={emailNewPassword}
+                                  onChange={(e) => setEmailNewPassword(e.target.value)}
+                                  placeholder="••••••••"
                                 />
+                              </label>
+                              <label className="auth-field">
+                                <span>
+                                  {lang === 'hi' ? 'नए पासवर्ड की पुष्टि करें' : 'Confirm New Password'}
+                                </span>
+                                <input
+                                  type="password"
+                                  minLength={8}
+                                  value={emailConfirmPassword}
+                                  onChange={(e) => setEmailConfirmPassword(e.target.value)}
+                                  placeholder="••••••••"
+                                />
+                              </label>
+                            </div>
+
+                            <button
+                              type="button"
+                              className="btn-primary"
+                              style={{ alignSelf: 'flex-start' }}
+                              onClick={handleVerifyEmailChangeOtp}
+                              disabled={isVerifyingEmailChangeOtp}
+                            >
+                              {lang === 'hi'
+                                ? 'सत्यापित कर ईमेल और पासवर्ड बदलें'
+                                : 'Verify & Update Email & Password'}
+                            </button>
+                          </>
+                        )}
+
+                        {showChangePasswordPanel && (
+                          <div
+                            style={{
+                              marginTop: 8,
+                              padding: 14,
+                              borderRadius: 12,
+                              background: 'var(--surface)',
+                              border: '1px solid var(--line)',
+                              display: 'flex',
+                              flexDirection: 'column',
+                              gap: 10,
+                            }}
+                          >
+                            <div
+                              style={{
+                                display: 'flex',
+                                alignItems: 'center',
+                                justifyContent: 'space-between',
+                                gap: 8,
+                              }}
+                            >
+                              <h4 style={{ margin: 0, fontSize: '0.94rem', color: 'var(--plum)' }}>
+                                <KeyRound size={14} style={{ verticalAlign: '-2px', marginRight: 6 }} />
+                                {lang === 'hi' ? 'पासवर्ड बदलें' : 'Change Password'}
+                              </h4>
+                              <button
+                                type="button"
+                                className="btn-secondary"
+                                style={{ borderRadius: 10, padding: '6px 12px' }}
+                                onClick={handleRequestPasswordChangeOtp}
+                                disabled={isSendingPasswordChangeOtp || !user.email}
+                              >
+                                <RefreshCw size={14} />{' '}
+                                {passwordChangeDelivery ? t.regenerateOtpBtn : t.generateOtpBtn}
+                              </button>
+                            </div>
+
+                            <p className="muted-meta" style={{ margin: 0, fontSize: '0.8rem' }}>
+                              {user.email
+                                ? lang === 'hi'
+                                  ? `OTP आपके पंजीकृत ईमेल (${user.email}) पर भेजा जाएगा।`
+                                  : `A verification OTP will be sent to your email (${user.email}).`
+                                : lang === 'hi'
+                                ? 'पासवर्ड बदलने से पहले कृपया अपना ईमेल पता जोड़ें।'
+                                : 'Please add an email address above before changing your password with OTP.'}
+                            </p>
+
+                            {passwordChangeDelivery && (
+                              <>
+                                <div className="auth-otp-banner">
+                                  <span style={{ fontSize: '0.82rem', fontWeight: 600, color: 'var(--saffron)' }}>
+                                    {t.otpDispatchedTitle} • {passwordChangeDelivery.masked_destination}
+                                  </span>
+                                  <span className="ev-badge ev-badge--neutral">
+                                    <ShieldCheck size={13} /> {passwordChangeSecondsLeft}s
+                                  </span>
+                                </div>
+
+                                <label className="auth-field">
+                                  <span>{t.enterOtpLabel}</span>
+                                  <input
+                                    type="text"
+                                    inputMode="numeric"
+                                    maxLength={6}
+                                    value={passwordChangeOtpInput}
+                                    onChange={(e) => setPasswordChangeOtpInput(e.target.value)}
+                                    placeholder="000000"
+                                  />
+                                </label>
+
+                                <div className="two-col-grid">
+                                  <label className="auth-field">
+                                    <span>{lang === 'hi' ? 'नया पासवर्ड' : 'New Password'}</span>
+                                    <input
+                                      type="password"
+                                      minLength={8}
+                                      value={passwordNewInput}
+                                      onChange={(e) => setPasswordNewInput(e.target.value)}
+                                      placeholder="••••••••"
+                                    />
+                                  </label>
+                                  <label className="auth-field">
+                                    <span>
+                                      {lang === 'hi'
+                                        ? 'नए पासवर्ड की पुष्टि करें'
+                                        : 'Confirm New Password'}
+                                    </span>
+                                    <input
+                                      type="password"
+                                      minLength={8}
+                                      value={passwordConfirmInput}
+                                      onChange={(e) => setPasswordConfirmInput(e.target.value)}
+                                      placeholder="••••••••"
+                                    />
+                                  </label>
+                                </div>
+
                                 <button
                                   type="button"
                                   className="btn-primary"
-                                  onClick={handleVerifyEmailChangeOtp}
-                                  disabled={isVerifyingEmailChangeOtp}
+                                  style={{ alignSelf: 'flex-start' }}
+                                  onClick={handleVerifyPasswordChangeOtp}
+                                  disabled={isVerifyingPasswordChangeOtp}
                                 >
-                                  {lang === 'hi' ? 'सत्यापित कर ईमेल बदलें' : 'Verify & Update Email'}
+                                  {lang === 'hi'
+                                    ? 'सत्यापित कर पासवर्ड बदलें'
+                                    : 'Verify & Update Password'}
                                 </button>
-                              </div>
-                            </label>
-                          </>
+                              </>
+                            )}
+                          </div>
                         )}
                       </div>
                     </div>
@@ -1958,14 +2318,25 @@ export const AuthPage: React.FC<AuthPageProps> = ({ onBackHome }) => {
                     />
                   </label>
 
-                  <label className="auth-field">
-                    <span>{t.newPasswordLabel}</span>
-                    <input
-                      type="password"
-                      value={newPassword}
-                      onChange={(e) => setNewPassword(e.target.value)}
-                    />
-                  </label>
+                  <div className="two-col-grid">
+                    <label className="auth-field">
+                      <span>{t.newPasswordLabel}</span>
+                      <input
+                        type="password"
+                        value={newPassword}
+                        onChange={(e) => setNewPassword(e.target.value)}
+                      />
+                    </label>
+
+                    <label className="auth-field">
+                      <span>{t.confirmPasswordLabel}</span>
+                      <input
+                        type="password"
+                        value={confirmNewPassword}
+                        onChange={(e) => setConfirmNewPassword(e.target.value)}
+                      />
+                    </label>
+                  </div>
 
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: 4 }}>
                     <button

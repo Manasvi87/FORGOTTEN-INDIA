@@ -4,6 +4,7 @@ import { UserNotificationDto, authApi } from '../api/client';
 import { useAuth } from '../i18n/AuthContext';
 import { useSiteLanguage } from '../i18n/LanguageContext';
 import { UI_STRINGS } from '../i18n/uiStrings';
+import { EclipseLanguageToggle } from './EclipseLanguageToggle';
 import { LotusLogo } from './LotusLogo';
 import { SpiritualAvatar } from './SpiritualAvatar';
 
@@ -139,27 +140,8 @@ export const Navbar: React.FC<NavbarProps> = ({
             />
           </form>
 
-          {/* Top-right site language toggle (English / Hindi) */}
-          <div className="lang-toggle" role="group" aria-label="Site language">
-            <button
-              type="button"
-              onClick={() => setLang('en')}
-              aria-pressed={lang === 'en'}
-              className={`lang-toggle-btn ${lang === 'en' ? 'lang-toggle-btn--active' : ''}`}
-            >
-              EN
-            </button>
-            <button
-              type="button"
-              onClick={() => setLang('hi')}
-              aria-pressed={lang === 'hi'}
-              className={`lang-toggle-btn devanagari-text ${
-                lang === 'hi' ? 'lang-toggle-btn--active' : ''
-              }`}
-            >
-              हिन्दी
-            </button>
-          </div>
+          {/* Top-right site language toggle (English / Hindi Eclipse switch) */}
+          <EclipseLanguageToggle lang={lang} onChange={setLang} />
 
           {user && token && (
             <div className="notif-wrap" ref={notifWrapRef}>

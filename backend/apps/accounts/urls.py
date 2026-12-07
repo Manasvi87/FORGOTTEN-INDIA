@@ -15,9 +15,11 @@ from .views import (
     RegisterView,
     RequestEmailChangeOTPView,
     RequestOTPView,
+    RequestPasswordChangeOTPView,
     RequestSignupOTPView,
     VerifyEmailChangeOTPView,
     VerifyOTPResetView,
+    VerifyPasswordChangeOTPView,
     VerifySignupOTPView,
 )
 
@@ -31,6 +33,8 @@ urlpatterns = [
     path("me/delete/", DeleteAccountView.as_view(), name="auth-me-delete"),
     path("me/email/otp/request/", RequestEmailChangeOTPView.as_view(), name="auth-email-change-otp-request"),
     path("me/email/otp/verify/", VerifyEmailChangeOTPView.as_view(), name="auth-email-change-otp-verify"),
+    path("me/password/otp/request/", RequestPasswordChangeOTPView.as_view(), name="auth-password-change-otp-request"),
+    path("me/password/otp/verify/", VerifyPasswordChangeOTPView.as_view(), name="auth-password-change-otp-verify"),
     path("otp/request/", RequestOTPView.as_view(), name="auth-otp-request"),
     path("otp/verify-reset/", VerifyOTPResetView.as_view(), name="auth-otp-verify-reset"),
     path("admin/users/", AdminUsersListView.as_view(), name="auth-admin-users"),

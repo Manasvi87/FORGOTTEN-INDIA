@@ -187,6 +187,20 @@ a {
   color: var(--plum);
 }
 
+.lang-toggle--eclipse {
+  padding: 0;
+  border: none;
+  background: transparent;
+}
+
+.eclipse-switch-host {
+  display: block;
+  width: 72px;
+  height: 34px;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
 .search-pill {
   display: flex;
   align-items: center;
@@ -1786,23 +1800,35 @@ a {
   box-shadow: 0 0 0 2px rgba(74, 29, 63, 0.16);
 }
 
-.profile-avatar-edit-btn {
+.profile-avatar-wrap {
   position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+.profile-avatar-preview-btn {
   display: inline-flex;
   padding: 0;
   border: none;
   background: transparent;
   border-radius: 50%;
-  cursor: pointer;
-  flex-shrink: 0;
+  cursor: zoom-in;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.profile-avatar-preview-btn:hover {
+  transform: scale(1.03);
+  box-shadow: 0 0 0 3px rgba(184, 137, 59, 0.28);
 }
 
 .profile-avatar-edit-badge {
   position: absolute;
   right: -2px;
   bottom: -2px;
+  z-index: 2;
   width: 24px;
   height: 24px;
+  padding: 0;
   border-radius: 50%;
   background: var(--plum);
   color: var(--paper);
@@ -1810,13 +1836,18 @@ a {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  cursor: pointer;
   box-shadow: 0 2px 6px rgba(24, 15, 22, 0.28);
   transition: transform 0.15s ease, background-color 0.15s ease;
 }
 
-.profile-avatar-edit-btn:hover .profile-avatar-edit-badge {
+.profile-avatar-edit-badge:hover {
   transform: scale(1.08);
   background: var(--teal);
+}
+
+.profile-modal-dialog.profile-avatar-preview-dialog {
+  width: min(360px, 100%);
 }
 
 .profile-modal-backdrop {
@@ -2037,7 +2068,21 @@ a {
     gap: 10px;
   }
 
-  .mobile-drawer .search-pill {
+  .mobile-drawer .lang-toggle--eclipse {
+  padding: 0;
+  border: none;
+  background: transparent;
+}
+
+.eclipse-switch-host {
+  display: block;
+  width: 72px;
+  height: 34px;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.search-pill {
     display: flex;
     width: 100%;
   }
@@ -2132,6 +2177,11 @@ a {
 
   .header-actions {
     gap: 6px;
+  }
+
+  .eclipse-switch-host {
+    width: 58px;
+    height: 28px;
   }
 
   .lang-toggle-btn {

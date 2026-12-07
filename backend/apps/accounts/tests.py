@@ -580,6 +580,8 @@ class AccountsAndOTPTests(APITestCase):
             {
                 "new_email": "arjun.new@example.com",
                 "otp": "000000" if otp_code != "000000" else "111111",
+                "new_password": "BrandNewPassword123!",
+                "confirm_password": "BrandNewPassword123!",
             },
             format="json",
         )
@@ -587,13 +589,70 @@ class AccountsAndOTPTests(APITestCase):
         user.refresh_from_db()
         self.assertEqual(user.email, "original@example.com")
 
-        # Valid OTP commits email change
-        ok_verify = self.client.post(
+        # Changing email without providing a new password or reusing current password fails
+        no_pw = self.client.post(
             "/api/auth/me/email/otp/verify/",
             {"new_email": "arjun.new@example.com", "otp": otp_code},
             format="json",
         )
+        self.assertEqual(no_pw.status_code, status.HTTP_400_BAD_REQUEST)
+
+        same_pw = self.client.post(
+            "/api/auth/me/email/otp/verify/",
+            {
+                "new_email": "arjun.new@example.com",
+                "otp": otp_code,
+                "new_password": "UserPass123!",
+                "confirm_password": "UserPass123!",
+            },
+            format="json",
+        )
+        self.assertEqual(same_pw.status_code, status.HTTP_400_BAD_REQUEST)
+
+        # Valid OTP + new password updates both email and password and rotates token
+        ok_verify = self.client.post(
+            "/api/auth/me/email/otp/verify/",
+            {
+                "new_email": "arjun.new@example.com",
+                "otp": otp_code,
+                "new_password": "BrandNewPassword123!",
+                "confirm_password": "BrandNewPassword123!",
+            },
+            format="json",
+        )
         self.assertEqual(ok_verify.status_code, status.HTTP_200_OK)
         self.assertEqual(ok_verify.data["user"]["email"], "arjun.new@example.com")
+        self.assertTrue(ok_verify.data.get("token"))
         user.refresh_from_db()
         self.assertEqual(user.email, "arjun.new@example.com")
+        self.assertTrue(user.check_password("BrandNewPassword123!"))
+
+        # Signed-in user can also request & verify OTP to change password via dedicated endpoints
+        self.client.credentials(HTTP_AUTHORIZATION=f"Token {ok_verify.data['token']}")
+        mail.outbox.clear()
+        pw_otp_req = self.client.post("/api/auth/me/password/otp/request/", {}, format="json")
+        self.assertEqual(pw_otp_req.status_code, status.HTTP_200_OK)
+        self.assertEqual(mail.outbox[0].to, ["arjun.new@example.com"])
+        pw_match = re.search(r"\b(\d{6})\b", mail.outbox[0].body)
+        self.assertIsNotNone(pw_match)
+        pw_code = pw_match.group(1)
+
+        pw_ok = self.client.post(
+            "/api/auth/me/password/otp/verify/",
+            {
+                "otp": pw_code,
+                "new_password": "FinalRotatedPassword456!",
+                "confirm_password": "FinalRotatedPassword456!",
+            },
+            format="json",
+        )
+        self.assertEqual(pw_ok.status_code, status.HTTP_200_OK)
+        self.assertTrue(pw_ok.data.get("token"))
+        user.refresh_from_db()
+        self.assertTrue(user.check_password("FinalRotatedPassword456!"))
+
+        # Rotated token works on /api/auth/me/ while previous token is invalidated
+        self.client.credentials(HTTP_AUTHORIZATION=f"Token {ok_verify.data['token']}")
+        self.assertEqual(self.client.get("/api/auth/me/").status_code, status.HTTP_401_UNAUTHORIZED)
+        self.client.credentials(HTTP_AUTHORIZATION=f"Token {pw_ok.data['token']}")
+        self.assertEqual(self.client.get("/api/auth/me/").status_code, status.HTTP_200_OK)

@@ -32,7 +32,18 @@ interface AuthContextValue {
   deleteAccount: (password: string) => Promise<void>;
   updateProfile: (input: { fullName?: string; avatarId?: string }) => Promise<AuthUser>;
   requestEmailChangeOtp: (newEmail: string) => Promise<OtpRequestResponse>;
-  verifyEmailChangeOtp: (newEmail: string, otp: string) => Promise<AuthUser>;
+  verifyEmailChangeOtp: (
+    newEmail: string,
+    otp: string,
+    newPassword: string,
+    confirmPassword?: string
+  ) => Promise<AuthUser>;
+  requestPasswordChangeOtp: () => Promise<OtpRequestResponse>;
+  verifyPasswordChangeOtp: (
+    otp: string,
+    newPassword: string,
+    confirmPassword?: string
+  ) => Promise<AuthUser>;
   requestOtp: (contact: string) => Promise<OtpRequestResponse>;
   verifyOtpReset: (
     contact: string,
@@ -207,16 +218,48 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     return authApi.requestEmailChangeOtp(token, newEmail.trim());
   };
 
-  const verifyEmailChangeOtp = async (newEmail: string, otp: string): Promise<AuthUser> => {
+  const verifyEmailChangeOtp = async (
+    newEmail: string,
+    otp: string,
+    newPassword: string,
+    confirmPassword?: string
+  ): Promise<AuthUser> => {
     if (!token) {
       throw new ApiError('Please sign in first.', 401);
     }
     const data = await authApi.verifyEmailChangeOtp(token, {
       new_email: newEmail.trim(),
       otp: otp.trim(),
+      new_password: newPassword,
+      confirm_password: confirmPassword,
     });
     const mapped = mapApiUser(data.user);
-    persistSession(token, mapped);
+    persistSession(data.token || token, mapped);
+    return mapped;
+  };
+
+  const requestPasswordChangeOtp = () => {
+    if (!token) {
+      return Promise.reject(new ApiError('Please sign in first.', 401));
+    }
+    return authApi.requestPasswordChangeOtp(token);
+  };
+
+  const verifyPasswordChangeOtp = async (
+    otp: string,
+    newPassword: string,
+    confirmPassword?: string
+  ): Promise<AuthUser> => {
+    if (!token) {
+      throw new ApiError('Please sign in first.', 401);
+    }
+    const data = await authApi.verifyPasswordChangeOtp(token, {
+      otp: otp.trim(),
+      new_password: newPassword,
+      confirm_password: confirmPassword,
+    });
+    const mapped = mapApiUser(data.user);
+    persistSession(data.token || token, mapped);
     return mapped;
   };
 
@@ -244,6 +287,8 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         updateProfile,
         requestEmailChangeOtp,
         verifyEmailChangeOtp,
+        requestPasswordChangeOtp,
+        verifyPasswordChangeOtp,
         requestOtp,
         verifyOtpReset,
       }}

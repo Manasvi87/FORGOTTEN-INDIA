@@ -33,6 +33,7 @@ from .serializers import (
     UserProfileSerializer,
     VerifyEmailChangeOTPSerializer,
     VerifyOTPResetSerializer,
+    VerifyPasswordChangeOTPSerializer,
     VerifySignupOTPSerializer,
     get_account_lock_message,
     sign_verified_signup_email,
@@ -256,12 +257,106 @@ class VerifyEmailChangeOTPView(APIView):
             return err
 
         request.user.email = new_email
-        request.user.save(update_fields=["email"])
+        request.user.set_password(serializer.validated_data["new_password"])
+        request.user.save(update_fields=["email", "password"])
         EmailChangeOTP.objects.filter(user=request.user).delete()
+        Token.objects.filter(user=request.user).delete()
+        new_token = Token.objects.create(user=request.user)
 
         return Response(
             {
-                "detail": "Email verified and updated successfully.",
+                "detail": "Email verified and email & password updated successfully.",
+                "token": new_token.key,
+                "user": UserProfileSerializer(request.user).data,
+            },
+            status=status.HTTP_200_OK,
+        )
+
+
+class RequestPasswordChangeOTPView(APIView):
+    """Send a 6-digit verification OTP to the signed-in user's email to change password."""
+
+    permission_classes = [permissions.IsAuthenticated]
+
+    def post(self, request):
+        lock_msg = get_account_lock_message(request.user)
+        if lock_msg:
+            Token.objects.filter(user=request.user).delete()
+            return Response({"detail": lock_msg}, status=status.HTTP_403_FORBIDDEN)
+
+        email = (request.user.email or "").strip().lower()
+        if not email:
+            return Response(
+                {
+                    "detail": "Add an email address to your account before requesting a password change OTP."
+                },
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+
+        if request.user.record_forgot_password_attempt():
+            Token.objects.filter(user=request.user).delete()
+            return Response(
+                {"detail": get_account_lock_message(request.user)},
+                status=status.HTTP_403_FORBIDDEN,
+            )
+
+        code = generate_otp_code()
+        PasswordResetOTP.create_for_user(
+            user=request.user,
+            channel="email",
+            destination=email,
+            raw_code=code,
+        )
+        return _send_otp_or_503(
+            email=email,
+            code=code,
+            recipient_name=request.user.full_name,
+            purpose="reset",
+            detail_message="Verification OTP sent to your registered email address.",
+            ttl_seconds=PasswordResetOTP.OTP_TTL_SECONDS,
+        )
+
+
+class VerifyPasswordChangeOTPView(APIView):
+    """Verify the signed-in user's OTP and update their password while rotating auth token."""
+
+    permission_classes = [permissions.IsAuthenticated]
+
+    def post(self, request):
+        lock_msg = get_account_lock_message(request.user)
+        if lock_msg:
+            Token.objects.filter(user=request.user).delete()
+            return Response({"detail": lock_msg}, status=status.HTTP_403_FORBIDDEN)
+
+        serializer = VerifyPasswordChangeOTPSerializer(
+            data=request.data,
+            context={"user": request.user},
+        )
+        serializer.is_valid(raise_exception=True)
+        raw_otp = serializer.validated_data["otp"]
+        new_password = serializer.validated_data["new_password"]
+
+        latest_otp = PasswordResetOTP.objects.filter(user=request.user, is_used=False).first()
+        err = _validate_otp_record(latest_otp, raw_otp)
+        if err is not None:
+            if request.user.record_forgot_password_attempt():
+                Token.objects.filter(user=request.user).delete()
+                return Response(
+                    {"detail": get_account_lock_message(request.user)},
+                    status=status.HTTP_403_FORBIDDEN,
+                )
+            return err
+
+        request.user.set_password(new_password)
+        request.user.save(update_fields=["password"])
+        request.user.clear_forgot_password_attempts()
+        Token.objects.filter(user=request.user).delete()
+        new_token = Token.objects.create(user=request.user)
+
+        return Response(
+            {
+                "detail": "OTP verified and password updated cleanly.",
+                "token": new_token.key,
                 "user": UserProfileSerializer(request.user).data,
             },
             status=status.HTTP_200_OK,

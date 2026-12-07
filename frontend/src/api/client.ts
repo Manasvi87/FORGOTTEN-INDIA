@@ -227,13 +227,35 @@ export const authApi = {
 
   verifyEmailChangeOtp(
     token: string,
-    input: { new_email: string; otp: string }
-  ): Promise<{ detail: string; user: ApiUser }> {
-    return apiRequest<{ detail: string; user: ApiUser }>('/api/auth/me/email/otp/verify/', {
+    input: { new_email: string; otp: string; new_password: string; confirm_password?: string }
+  ): Promise<{ detail: string; token: string; user: ApiUser }> {
+    return apiRequest<{ detail: string; token: string; user: ApiUser }>('/api/auth/me/email/otp/verify/', {
       method: 'POST',
       token,
       body: input,
     });
+  },
+
+  requestPasswordChangeOtp(token: string): Promise<OtpRequestResponse> {
+    return apiRequest<OtpRequestResponse>('/api/auth/me/password/otp/request/', {
+      method: 'POST',
+      token,
+      body: {},
+    });
+  },
+
+  verifyPasswordChangeOtp(
+    token: string,
+    input: { otp: string; new_password: string; confirm_password?: string }
+  ): Promise<{ detail: string; token: string; user: ApiUser }> {
+    return apiRequest<{ detail: string; token: string; user: ApiUser }>(
+      '/api/auth/me/password/otp/verify/',
+      {
+        method: 'POST',
+        token,
+        body: input,
+      }
+    );
   },
 
   adminListUsers(token: string, query = ''): Promise<AdminUsersResponse> {
