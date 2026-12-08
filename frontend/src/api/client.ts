@@ -90,15 +90,25 @@ function extractErrorMessage(payload: unknown, fallback: string): string {
   return fallback;
 }
 
-export async function apiRequest<T>(
+const WAKE_RETRY_DELAYS_MS = [1200, 2000, 3000, 4500, 6000, 7500, 9000];
+const RETRYABLE_WAKE_STATUSES = new Set([0, 502, 503, 504]);
+const inFlightWakeGets = new Map<string, Promise<unknown>>();
+
+function sleep(ms: number): Promise<void> {
+  return new Promise((resolve) => {
+    window.setTimeout(resolve, ms);
+  });
+}
+
+async function performApiFetch<T>(
   path: string,
   options: {
-    method?: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
+    method: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
     body?: unknown;
     token?: string | null;
-  } = {}
+  }
 ): Promise<T> {
-  const { method = 'GET', body, token } = options;
+  const { method, body, token } = options;
   const headers: Record<string, string> = {
     Accept: 'application/json',
   };
@@ -115,6 +125,7 @@ export async function apiRequest<T>(
       method,
       headers,
       body: body !== undefined ? JSON.stringify(body) : undefined,
+      ...(method === 'GET' ? { cache: 'no-store' as RequestCache } : {}),
     });
   } catch {
     throw new ApiError(
@@ -141,6 +152,51 @@ export async function apiRequest<T>(
   }
 
   return payload as T;
+}
+
+export async function apiRequest<T>(
+  path: string,
+  options: {
+    method?: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
+    body?: unknown;
+    token?: string | null;
+    retryOnWake?: boolean;
+  } = {}
+): Promise<T> {
+  const { method = 'GET', body, token, retryOnWake = false } = options;
+
+  if (method !== 'GET' || !retryOnWake) {
+    return performApiFetch<T>(path, { method, body, token });
+  }
+
+  const key = `${path}::${token ?? ''}`;
+  const existing = inFlightWakeGets.get(key) as Promise<T> | undefined;
+  if (existing) {
+    return existing;
+  }
+
+  const runWithRetries = (async (): Promise<T> => {
+    let lastError: unknown;
+    for (let attempt = 0; attempt <= WAKE_RETRY_DELAYS_MS.length; attempt += 1) {
+      try {
+        return await performApiFetch<T>(path, { method, body, token });
+      } catch (err) {
+        lastError = err;
+        const status = err instanceof ApiError ? err.status : 0;
+        const canRetry = RETRYABLE_WAKE_STATUSES.has(status) && attempt < WAKE_RETRY_DELAYS_MS.length;
+        if (!canRetry) {
+          throw err;
+        }
+        await sleep(WAKE_RETRY_DELAYS_MS[attempt]);
+      }
+    }
+    throw lastError;
+  })().finally(() => {
+    inFlightWakeGets.delete(key);
+  });
+
+  inFlightWakeGets.set(key, runWithRetries);
+  return runWithRetries;
 }
 
 export const authApi = {
@@ -421,29 +477,40 @@ export const archiveApi = {
       params.set('category', category);
     }
     return apiRequest<{ count: number; results: TraditionEntry[] }>(
-      `/api/traditions/?${params.toString()}`
+      `/api/traditions/?${params.toString()}`,
+      { retryOnWake: true }
     );
   },
 
   getTradition(slug: string, lang: 'en' | 'hi'): Promise<TraditionEntry> {
-    return apiRequest<TraditionEntry>(`/api/traditions/${encodeURIComponent(slug)}/?lang=${lang}`);
+    return apiRequest<TraditionEntry>(`/api/traditions/${encodeURIComponent(slug)}/?lang=${lang}`, {
+      retryOnWake: true,
+    });
   },
 
   getTexts(lang: 'en' | 'hi'): Promise<{ count: number; results: TextCollection[] }> {
-    return apiRequest<{ count: number; results: TextCollection[] }>(`/api/texts/?lang=${lang}`);
+    return apiRequest<{ count: number; results: TextCollection[] }>(`/api/texts/?lang=${lang}`, {
+      retryOnWake: true,
+    });
   },
 
   getShlokas(lang: 'en' | 'hi'): Promise<{ count: number; results: ShlokaOfDay[] }> {
-    return apiRequest<{ count: number; results: ShlokaOfDay[] }>(`/api/shlokas/?lang=${lang}`);
+    return apiRequest<{ count: number; results: ShlokaOfDay[] }>(`/api/shlokas/?lang=${lang}`, {
+      retryOnWake: true,
+    });
   },
 
   getDailyShloka(lang: 'en' | 'hi'): Promise<ShlokaOfDay> {
-    return apiRequest<ShlokaOfDay>(`/api/shlokas/daily/?lang=${lang}`);
+    return apiRequest<ShlokaOfDay>(`/api/shlokas/daily/?lang=${lang}`, {
+      retryOnWake: true,
+    });
   },
 
   search(query: string, lang: 'en' | 'hi'): Promise<ArchiveSearchResponse> {
     const params = new URLSearchParams({ q: query, lang });
-    return apiRequest<ArchiveSearchResponse>(`/api/search/?${params.toString()}`);
+    return apiRequest<ArchiveSearchResponse>(`/api/search/?${params.toString()}`, {
+      retryOnWake: true,
+    });
   },
 };
 
@@ -457,7 +524,8 @@ export const communityApi = {
       params.set('tradition_id', traditionId);
     }
     return apiRequest<{ count: number; results: CommunityStoryDto[] }>(
-      `/api/stories/?${params.toString()}`
+      `/api/stories/?${params.toString()}`,
+      { retryOnWake: true }
     );
   },
 

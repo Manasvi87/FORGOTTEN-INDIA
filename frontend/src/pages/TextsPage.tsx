@@ -9,12 +9,13 @@ import {
   Info,
   Layers,
   PanelLeft,
+  RefreshCw,
   X,
 } from 'lucide-react';
-import { archiveApi } from '../api/client';
 import { FolioCorners } from '../components/FolioCorners';
-import { TEXT_COLLECTIONS, TextCollection, VerseEntry } from '../data/texts';
+import { TEXT_COLLECTIONS, VerseEntry } from '../data/texts';
 import { localizeCollection } from '../data/translationsHi';
+import { useArchiveData } from '../i18n/ArchiveDataContext';
 import { useSiteLanguage } from '../i18n/LanguageContext';
 import { UI_STRINGS } from '../i18n/uiStrings';
 
@@ -90,7 +91,9 @@ export const TextsPage: React.FC<TextsPageProps> = ({
 }) => {
   const { lang } = useSiteLanguage();
   const t = UI_STRINGS[lang];
-  const [apiCollections, setApiCollections] = useState<TextCollection[] | null>(null);
+  const { texts: apiCollections, textsStatus, refreshArchive } = useArchiveData();
+  const isInitialSyncing = apiCollections === null && textsStatus !== 'error';
+  const isOfflineFallback = apiCollections === null && textsStatus === 'error';
   const [isReaderOpen, setIsReaderOpen] = useState(openReaderSignal > 0);
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
 
@@ -114,25 +117,6 @@ export const TextsPage: React.FC<TextsPageProps> = ({
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [isSidebarOpen]);
-
-  useEffect(() => {
-    let cancelled = false;
-    archiveApi
-      .getTexts(lang)
-      .then((res) => {
-        if (!cancelled && res.results.length > 0) {
-          setApiCollections(res.results);
-        }
-      })
-      .catch(() => {
-        if (!cancelled) {
-          setApiCollections(null);
-        }
-      });
-    return () => {
-      cancelled = true;
-    };
-  }, [lang]);
 
   const localizedCollections = useMemo(
     () => apiCollections ?? TEXT_COLLECTIONS.map((c) => localizeCollection(c, lang)),
@@ -227,64 +211,102 @@ export const TextsPage: React.FC<TextsPageProps> = ({
           </div>
         </header>
 
-        <div className="text-collection-grid" role="list" aria-label="Text collections">
-          {localizedCollections.map((col) => {
-            const verseCountLabel =
-              lang === 'hi'
-                ? `${col.verses.length} श्लोक`
-                : `${col.verses.length} ${col.verses.length === 1 ? 'verse' : 'verses'}`;
-            return (
-              <button
-                key={col.id}
-                type="button"
-                role="listitem"
-                className="texts-lobby-card"
-                onClick={() => openCollectionReader(col.id)}
-              >
-                <div>
-                  <div className="texts-lobby-thumb">
-                    <img src={getCollectionImage(col.id)} alt={col.name} loading="lazy" />
-                  </div>
-                  <div
-                    style={{
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'space-between',
-                      gap: 8,
-                      flexWrap: 'wrap',
-                      marginBottom: 10,
-                    }}
-                  >
-                    <span className="ev-badge ev-badge--neutral">{col.eraNote}</span>
-                    <span className="muted-meta" style={{ fontSize: '0.76rem', fontWeight: 600 }}>
-                      {verseCountLabel}
-                    </span>
-                  </div>
-                  <h2 className="section-heading" style={{ fontSize: '1.22rem', margin: '0 0 6px' }}>
-                    {col.name}
-                  </h2>
-                  <p style={{ margin: 0, fontSize: '0.86rem', color: 'var(--muted)', lineHeight: 1.5 }}>
-                    {col.description}
-                  </p>
-                </div>
-
-                <span
-                  style={{
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    gap: 6,
-                    fontSize: '0.84rem',
-                    fontWeight: 600,
-                    color: 'var(--teal)',
-                    marginTop: 4,
-                  }}
-                >
-                  {lang === 'hi' ? 'ग्रंथ पढ़ें' : 'Read text'} <ArrowRight size={14} />
+        {isInitialSyncing ? (
+          <div className="archive-sync-card" role="status" aria-live="polite">
+            <RefreshCw
+              size={22}
+              className="archive-sync-spinner"
+              style={{ color: 'var(--teal)', flexShrink: 0 }}
+            />
+            <div>
+              <div style={{ fontWeight: 700, color: 'var(--plum)', fontSize: '1.05rem' }}>
+                {lang === 'hi'
+                  ? 'पुरालेख से नवीनतम प्राचीन ग्रंथ लोड हो रहे हैं...'
+                  : 'Syncing latest Ancient Texts from archive...'}
+              </div>
+              <p className="muted-meta" style={{ margin: '4px 0 0', fontSize: '0.88rem' }}>
+                {lang === 'hi'
+                  ? 'सर्वर प्रारंभ होते ही अद्यतन श्लोक स्वतः दिखाई देंगे।'
+                  : 'Waking the archive server so only the latest uploaded verses are shown.'}
+              </p>
+            </div>
+          </div>
+        ) : (
+          <>
+            {isOfflineFallback && (
+              <div className="archive-sync-banner" role="status">
+                <span>
+                  {lang === 'hi'
+                    ? 'लाइव पुरालेख अभी उपलब्ध नहीं है; प्रारंभिक ग्रंथ दिखाए जा रहे हैं।'
+                    : 'Unable to reach live archive server; showing starter texts for now.'}
                 </span>
-              </button>
-            );
-          })}
-        </div>
+                <button type="button" className="btn-secondary" onClick={refreshArchive}>
+                  <RefreshCw size={14} />
+                  {lang === 'hi' ? 'पुनः सिंक करें' : 'Retry Sync'}
+                </button>
+              </div>
+            )}
+
+            <div className="text-collection-grid" role="list" aria-label="Text collections">
+              {localizedCollections.map((col) => {
+                const verseCountLabel =
+                  lang === 'hi'
+                    ? `${col.verses.length} श्लोक`
+                    : `${col.verses.length} ${col.verses.length === 1 ? 'verse' : 'verses'}`;
+                return (
+                  <button
+                    key={col.id}
+                    type="button"
+                    role="listitem"
+                    className="texts-lobby-card"
+                    onClick={() => openCollectionReader(col.id)}
+                  >
+                    <div>
+                      <div className="texts-lobby-thumb">
+                        <img src={getCollectionImage(col.id)} alt={col.name} loading="lazy" />
+                      </div>
+                      <div
+                        style={{
+                          display: 'flex',
+                          alignItems: 'center',
+                          justifyContent: 'space-between',
+                          gap: 8,
+                          flexWrap: 'wrap',
+                          marginBottom: 10,
+                        }}
+                      >
+                        <span className="ev-badge ev-badge--neutral">{col.eraNote}</span>
+                        <span className="muted-meta" style={{ fontSize: '0.76rem', fontWeight: 600 }}>
+                          {verseCountLabel}
+                        </span>
+                      </div>
+                      <h2 className="section-heading" style={{ fontSize: '1.22rem', margin: '0 0 6px' }}>
+                        {col.name}
+                      </h2>
+                      <p style={{ margin: 0, fontSize: '0.86rem', color: 'var(--muted)', lineHeight: 1.5 }}>
+                        {col.description}
+                      </p>
+                    </div>
+
+                    <span
+                      style={{
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: 6,
+                        fontSize: '0.84rem',
+                        fontWeight: 600,
+                        color: 'var(--teal)',
+                        marginTop: 4,
+                      }}
+                    >
+                      {lang === 'hi' ? 'ग्रंथ पढ़ें' : 'Read text'} <ArrowRight size={14} />
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </>
+        )}
       </div>
     );
   }
@@ -564,6 +586,33 @@ export const TextsPage: React.FC<TextsPageProps> = ({
 
       {/* Focused Contents Reader View */}
       <div className="texts-reader-shell">
+        {isInitialSyncing && (
+          <div className="archive-sync-card" role="status" aria-live="polite" style={{ marginBottom: 14, padding: '14px 18px' }}>
+            <RefreshCw
+              size={18}
+              className="archive-sync-spinner"
+              style={{ color: 'var(--teal)', flexShrink: 0 }}
+            />
+            <span style={{ fontWeight: 600, color: 'var(--plum)', fontSize: '0.92rem' }}>
+              {lang === 'hi'
+                ? 'पुरालेख से नवीनतम श्लोक सिंक हो रहे हैं...'
+                : 'Syncing latest verses from archive...'}
+            </span>
+          </div>
+        )}
+        {isOfflineFallback && (
+          <div className="archive-sync-banner" role="status">
+            <span>
+              {lang === 'hi'
+                ? 'लाइव पुरालेख अभी उपलब्ध नहीं है; प्रारंभिक श्लोक दिखाए जा रहे हैं।'
+                : 'Unable to reach live archive server; showing starter verses for now.'}
+            </span>
+            <button type="button" className="btn-secondary" onClick={refreshArchive}>
+              <RefreshCw size={14} />
+              {lang === 'hi' ? 'पुनः सिंक करें' : 'Retry Sync'}
+            </button>
+          </div>
+        )}
         <div className="texts-reader-bar">
           <div className="texts-reader-bar-group">
             <button

@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import {
   ArrowRight,
   Check,
@@ -6,7 +6,6 @@ import {
   ChevronRight,
   Share2,
 } from 'lucide-react';
-import { archiveApi } from '../api/client';
 import { AddOwnStorySection } from '../components/AddOwnStorySection';
 import {
   DiyaIcon,
@@ -18,13 +17,14 @@ import { EvidenceBadge } from '../components/EvidenceBadge';
 import { FolioCorners } from '../components/FolioCorners';
 import { FriezeBorder } from '../components/FriezeBorder';
 import { PageId } from '../components/Navbar';
-import { SHLOKAS_OF_THE_DAY, ShlokaOfDay } from '../data/guideAndDebates';
-import { TRADITIONS, TraditionEntry } from '../data/traditions';
+import { SHLOKAS_OF_THE_DAY } from '../data/guideAndDebates';
+import { TRADITIONS } from '../data/traditions';
 import {
   localizeCategory,
   localizeShloka,
   localizeTradition,
 } from '../data/translationsHi';
+import { useArchiveData } from '../i18n/ArchiveDataContext';
 import { useSiteLanguage } from '../i18n/LanguageContext';
 import { UI_STRINGS } from '../i18n/uiStrings';
 
@@ -36,31 +36,10 @@ interface HomePageProps {
 export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectTradition }) => {
   const { lang } = useSiteLanguage();
   const t = UI_STRINGS[lang];
+  const { shlokas: apiShlokas, traditions: apiTraditions } = useArchiveData();
   const [shlokaIndex, setShlokaIndex] = useState(0);
   const [demoIndex, setDemoIndex] = useState(0);
   const [copied, setCopied] = useState(false);
-  const [apiShlokas, setApiShlokas] = useState<ShlokaOfDay[] | null>(null);
-  const [apiTraditions, setApiTraditions] = useState<TraditionEntry[] | null>(null);
-
-  useEffect(() => {
-    let cancelled = false;
-    Promise.allSettled([archiveApi.getShlokas(lang), archiveApi.getTraditions(lang)]).then(
-      ([shlokaRes, traditionRes]) => {
-        if (cancelled) return;
-        if (shlokaRes.status === 'fulfilled' && shlokaRes.value.results.length > 0) {
-          setApiShlokas(shlokaRes.value.results);
-        }
-        if (traditionRes.status === 'fulfilled' && traditionRes.value.results.length > 0) {
-          setApiTraditions(traditionRes.value.results);
-        } else {
-          setApiTraditions(null);
-        }
-      }
-    );
-    return () => {
-      cancelled = true;
-    };
-  }, [lang]);
 
   const shlokaList = apiShlokas ?? SHLOKAS_OF_THE_DAY.map((s) => localizeShloka(s, lang));
   const safeShlokaIdx = shlokaIndex < shlokaList.length ? shlokaIndex : 0;

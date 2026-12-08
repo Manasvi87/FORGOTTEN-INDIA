@@ -4,6 +4,7 @@ import { LoadingSplash } from './components/LoadingSplash';
 import { Navbar, PageId } from './components/Navbar';
 import { TEXT_COLLECTIONS } from './data/texts';
 import { TRADITIONS } from './data/traditions';
+import { ArchiveDataProvider } from './i18n/ArchiveDataContext';
 import { AuthProvider } from './i18n/AuthContext';
 import { LanguageProvider } from './i18n/LanguageContext';
 import { LivingStoriesProvider } from './i18n/LivingStoriesContext';
@@ -48,7 +49,8 @@ export const App: React.FC = () => {
 
   return (
     <LanguageProvider>
-      <AuthProvider>
+      <ArchiveDataProvider>
+        <AuthProvider>
         <LivingStoriesProvider>
           {showSplash && <LoadingSplash onFinished={() => setShowSplash(false)} />}
           <div className={`app-shell ${showSplash ? 'app-shell--splash-active' : ''}`}>
@@ -113,7 +115,8 @@ export const App: React.FC = () => {
           />
         </div>
         </LivingStoriesProvider>
-      </AuthProvider>
+        </AuthProvider>
+      </ArchiveDataProvider>
     </LanguageProvider>
   );
 };

@@ -1,11 +1,11 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { BookMarked, History, Quote, ShieldAlert } from 'lucide-react';
-import { archiveApi } from '../api/client';
 import { AddOwnStorySection } from '../components/AddOwnStorySection';
 import { DiyaIcon } from '../components/CulturalIcons';
 import { EvidenceBadge } from '../components/EvidenceBadge';
 import { TRADITIONS, TraditionEntry } from '../data/traditions';
 import { localizeCategory, localizeTradition } from '../data/translationsHi';
+import { useArchiveData } from '../i18n/ArchiveDataContext';
 import { useSiteLanguage } from '../i18n/LanguageContext';
 import { UI_STRINGS } from '../i18n/uiStrings';
 
@@ -28,27 +28,8 @@ export const TraditionsPage: React.FC<TraditionsPageProps> = ({
 }) => {
   const { lang } = useSiteLanguage();
   const t = UI_STRINGS[lang];
+  const { traditions: apiTraditions } = useArchiveData();
   const [activeCategory, setActiveCategory] = useState<'All' | TraditionEntry['category']>('All');
-  const [apiTraditions, setApiTraditions] = useState<TraditionEntry[] | null>(null);
-
-  useEffect(() => {
-    let cancelled = false;
-    archiveApi
-      .getTraditions(lang)
-      .then((res) => {
-        if (!cancelled) {
-          setApiTraditions(res.results.length > 0 ? res.results : null);
-        }
-      })
-      .catch(() => {
-        if (!cancelled) {
-          setApiTraditions(null);
-        }
-      });
-    return () => {
-      cancelled = true;
-    };
-  }, [lang]);
 
   const localizedList = useMemo(
     () => apiTraditions ?? TRADITIONS.map((item) => localizeTradition(item, lang)),

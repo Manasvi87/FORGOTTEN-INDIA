@@ -24,6 +24,7 @@ import {
   SPIRITUAL_AVATARS,
   SpiritualAvatar,
 } from '../components/SpiritualAvatar';
+import { PasswordInput } from '../components/PasswordInput';
 import {
   AdminStoriesResponse,
   AdminUserItem,
@@ -1199,8 +1200,7 @@ export const AuthPage: React.FC<AuthPageProps> = ({ onBackHome }) => {
                             <div className="two-col-grid">
                               <label className="auth-field">
                                 <span>{lang === 'hi' ? 'नया पासवर्ड' : 'New Password'}</span>
-                                <input
-                                  type="password"
+                                <PasswordInput
                                   minLength={8}
                                   value={emailNewPassword}
                                   onChange={(e) => setEmailNewPassword(e.target.value)}
@@ -1308,8 +1308,7 @@ export const AuthPage: React.FC<AuthPageProps> = ({ onBackHome }) => {
                                 <div className="two-col-grid">
                                   <label className="auth-field">
                                     <span>{lang === 'hi' ? 'नया पासवर्ड' : 'New Password'}</span>
-                                    <input
-                                      type="password"
+                                    <PasswordInput
                                       minLength={8}
                                       value={passwordNewInput}
                                       onChange={(e) => setPasswordNewInput(e.target.value)}
@@ -1900,8 +1899,7 @@ export const AuthPage: React.FC<AuthPageProps> = ({ onBackHome }) => {
                         : 'This removes your profile and active sessions permanently. Enter your current password to confirm.'}
                     </p>
                     <label className="auth-field">
-                      <input
-                        type="password"
+                      <PasswordInput
                         value={deletePassword}
                         onChange={(e) => setDeletePassword(e.target.value)}
                         placeholder={lang === 'hi' ? 'वर्तमान पासवर्ड' : 'Current password'}
@@ -2022,8 +2020,7 @@ export const AuthPage: React.FC<AuthPageProps> = ({ onBackHome }) => {
 
                       <label className="auth-field">
                         <span>{t.passwordLabel}</span>
-                        <input
-                          type="password"
+                        <PasswordInput
                           value={password}
                           onChange={(e) => setPassword(e.target.value)}
                           placeholder="••••••••"
@@ -2170,8 +2167,7 @@ export const AuthPage: React.FC<AuthPageProps> = ({ onBackHome }) => {
 
                       <label className="auth-field">
                         <span>{t.passwordLabel}</span>
-                        <input
-                          type="password"
+                        <PasswordInput
                           value={password}
                           onChange={(e) => setPassword(e.target.value)}
                           placeholder="••••••••"
@@ -2321,8 +2317,7 @@ export const AuthPage: React.FC<AuthPageProps> = ({ onBackHome }) => {
                   <div className="two-col-grid">
                     <label className="auth-field">
                       <span>{t.newPasswordLabel}</span>
-                      <input
-                        type="password"
+                      <PasswordInput
                         value={newPassword}
                         onChange={(e) => setNewPassword(e.target.value)}
                       />
