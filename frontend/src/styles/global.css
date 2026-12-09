@@ -58,6 +58,7 @@ a {
   z-index: 40;
   background-color: var(--plum);
   border-bottom: 1px solid var(--brass);
+  transform: translateZ(0);
 }
 
 .header-inner {
@@ -1168,7 +1169,7 @@ a {
   font-size: 0.84rem;
   font-weight: 500;
   cursor: pointer;
-  transition: all 0.16s ease;
+  transition: border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease;
 }
 
 .filter-chip:hover {
@@ -1600,8 +1601,7 @@ a {
   cursor: pointer;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 8px;
+  gap: 10px;
   transition: border-color 0.15s ease, background-color 0.15s ease;
 }
 
@@ -2425,4 +2425,37 @@ a {
 
 .splash-book-lotus-svg--gold {
   filter: drop-shadow(0 1px 6px rgba(252, 230, 166, 0.28));
+}
+
+/* ==================== MOBILE COMPOSITING & SCROLL SMOOTHNESS ==================== */
+@media (max-width: 960px), (pointer: coarse) {
+  /* Full-screen fixed feTurbulence SVG overlay forces full-viewport software rasterization per scroll frame on mobile. */
+  .app-shell::before {
+    display: none;
+  }
+
+  /* Avoid expensive live backdrop-blur & drop-shadow filter passes on mobile GPUs. */
+  .texts-sidebar-backdrop,
+  .profile-modal-backdrop {
+    backdrop-filter: none;
+  }
+
+  .brand-lotus {
+    filter: none;
+  }
+
+  .texts-sidebar-scroll,
+  .profile-modal-body,
+  .chat-stream {
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+  }
+}
+
+@media (max-width: 768px) {
+  .auth-mandala-orbit,
+  .auth-diya-halo,
+  .auth-diya-flame {
+    animation: none;
+  }
 }

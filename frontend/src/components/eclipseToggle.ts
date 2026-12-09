@@ -20,7 +20,8 @@ class ToggleBase extends HTMLElement {
     super();
     this.root = this.attachShadow({ mode: 'open' });
     this.scale = 1;
-    this.dpr = Math.min(Math.max(window.devicePixelRatio || 1, 2.5), 4);
+    // Cap at 2x DPR: crisp on retina phones without 3x-4x mobile fillrate overhead.
+    this.dpr = Math.min(window.devicePixelRatio || 1, 2);
     this._raf = 0;
     this._last = 0;
   }
@@ -30,8 +31,26 @@ class ToggleBase extends HTMLElement {
   }
   setup?(): void;
   render(_on: boolean, _instant: boolean): void {}
-  tick(_t: number, _dt: number): void {}
+  tick(_t: number, _dt: number): boolean | void {}
   onResize(): void {}
+  _onVisChange?: () => void;
+
+  _startLoop(): void {
+    if (this._raf || document.hidden || !this.isConnected) return;
+    const loop = (t: number) => {
+      this._raf = 0;
+      if (!this.isConnected || document.hidden) return;
+      const dt = this._last ? Math.min(t - this._last, 64) : 16;
+      this._last = t;
+      const keepRunning = this.tick(t, dt);
+      if (keepRunning !== false) {
+        this._raf = requestAnimationFrame(loop);
+      } else {
+        this._last = 0;
+      }
+    };
+    this._raf = requestAnimationFrame(loop);
+  }
 
   connectedCallback(): void {
     if (!this._built) {
@@ -67,19 +86,27 @@ class ToggleBase extends HTMLElement {
     }
     this._ro = new ResizeObserver(() => this._fit());
     this._ro.observe(this);
-    this._fit();
-    const loop = (t: number) => {
-      const dt = this._last ? Math.min(t - this._last, 64) : 16;
-      this._last = t;
-      this.tick(t, dt);
-      this._raf = requestAnimationFrame(loop);
+    this._onVisChange = () => {
+      if (document.hidden) {
+        cancelAnimationFrame(this._raf);
+        this._raf = 0;
+        this._last = 0;
+      } else {
+        this._startLoop();
+      }
     };
-    this._raf = requestAnimationFrame(loop);
+    document.addEventListener('visibilitychange', this._onVisChange);
+    this._fit();
+    this._startLoop();
   }
 
   disconnectedCallback(): void {
     cancelAnimationFrame(this._raf);
+    this._raf = 0;
     this._ro?.disconnect();
+    if (this._onVisChange) {
+      document.removeEventListener('visibilitychange', this._onVisChange);
+    }
     this._last = 0;
   }
 
@@ -256,6 +283,10 @@ export class EclipseToggleElement extends ToggleBase {
       <div class="hit" data-hit role="switch" tabindex="0" aria-label="Toggle between English and Hindi"></div>`;
   }
 
+  private _needsDraw = true;
+  private _idleAccum = 0;
+  private _isTouchDevice = false;
+
   setup(): void {
     const cv = this.$<HTMLCanvasElement>('canvas');
     if (!cv) return;
@@ -265,17 +296,20 @@ export class EclipseToggleElement extends ToggleBase {
     this.run = false;
     this.on = false;
     this.dys = 1;
-    this.stars = Array.from({ length: 180 }, (_, i) => ({
+    this._isTouchDevice =
+      typeof window !== 'undefined' &&
+      Boolean(window.matchMedia?.('(pointer: coarse)').matches || window.innerWidth <= 960);
+    this.stars = Array.from({ length: 72 }, (_, i) => ({
       x: h1(i * 3.1),
       y: h1(i * 7.7 + 2),
-      r: 0.35 + h1(i * 1.9) ** 3 * 1.2,
+      r: 0.45 + h1(i * 1.9) ** 3 * 1.2,
       ph: h1(i * 5.3) * 6.28,
       sp: 0.6 + h1(i * 9.1) * 2,
     }));
-    this.rays = Array.from({ length: 120 }, (_, i) => ({
-      a: (i / 120) * Math.PI * 2 + (h1(i * 4.4) - 0.5) * 0.05,
+    this.rays = Array.from({ length: 56 }, (_, i) => ({
+      a: (i / 56) * Math.PI * 2 + (h1(i * 4.4) - 0.5) * 0.05,
       len: h1(i * 2.2),
-      w: 0.4 + h1(i * 6.6) * 1.4,
+      w: 0.55 + h1(i * 6.6) * 1.4,
       ph: h1(i * 8.8) * 6.28,
     }));
   }
@@ -289,25 +323,30 @@ export class EclipseToggleElement extends ToggleBase {
     this.oy = (220 - this.hh) / 2;
     Object.assign(this.cv.style, { left: `${this.ox}px`, top: `${this.oy}px` });
     this.ctx = this.sizeCanvas(this.cv, this.hw, this.hh);
+    this._needsDraw = true;
+    this._startLoop();
   }
 
   render(on: boolean, instant: boolean): void {
     this.on = on;
     const prof = on ? PON : POFF;
     this.$('.hit')?.setAttribute('aria-checked', String(on));
+    this._needsDraw = true;
     if (instant) {
       this.q = on ? 1 : 0;
       this.tau = prof.T;
       this.run = false;
       this.dys = on ? -1 : 1;
+      this._startLoop();
       return;
     }
     this.tau = prof.inv(on ? this.q : 1 - this.q);
     this.run = true;
+    this._startLoop();
   }
 
-  tick(t: number, dt: number): void {
-    if (!this.ctx) return;
+  tick(t: number, dt: number): boolean {
+    if (!this.ctx) return false;
     this._dt = dt;
     if (this.run) {
       const prof = this.on ? PON : POFF;
@@ -319,8 +358,35 @@ export class EclipseToggleElement extends ToggleBase {
         this.q = this.on ? 1 : 0;
       }
     }
-    this.dys += ((this.on ? -1 : 1) - this.dys) * Math.min(1, dt / 220);
-    this.draw(t / 1000);
+    const targetDys = this.on ? -1 : 1;
+    const dysSettling = Math.abs(targetDys - this.dys) > 0.004;
+    if (dysSettling) {
+      this.dys += (targetDys - this.dys) * Math.min(1, dt / 220);
+    } else {
+      this.dys = targetDys;
+    }
+
+    const animating = this.run || dysSettling || this.ringMem > 0.005;
+    if (animating || this._needsDraw) {
+      this._needsDraw = false;
+      this._idleAccum = 0;
+      this.draw(t / 1000);
+      if (animating) return true;
+      // On touch/mobile devices, stop rAF completely once settled so scroll & battery stay silky.
+      return !this._isTouchDevice;
+    }
+
+    if (this._isTouchDevice) {
+      return false;
+    }
+
+    // Desktop idle shimmer capped to ~15fps instead of 60fps.
+    this._idleAccum += dt;
+    if (this._idleAccum >= 66) {
+      this._idleAccum = 0;
+      this.draw(t / 1000);
+    }
+    return true;
   }
 
   private bodies(): { sx: number; mx: number; my: number } {

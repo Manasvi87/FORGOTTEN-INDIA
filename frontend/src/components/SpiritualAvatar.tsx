@@ -148,6 +148,7 @@ export const SpiritualAvatar: React.FC<SpiritualAvatarProps> = ({
         height={size}
         className={className}
         loading="lazy"
+        decoding="async"
         style={{
           width: size,
           height: size,

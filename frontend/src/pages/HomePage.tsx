@@ -123,6 +123,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectTraditio
                 <img
                   src="/images/hoysaleswara-carving.jpg"
                   alt="Stone frieze carving detail from Hoysaleswara Temple, Karnataka"
+                  decoding="async"
                 />
                 <span className="saffron-tag">{t.home.livePreviewTag}</span>
                 <div style={{ display: 'flex', gap: 6 }}>
@@ -254,6 +255,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectTraditio
                   src="/images/rigveda-manuscript.jpg"
                   alt="Devanagari Rigveda manuscript page"
                   className="plum-archive-img"
+                  decoding="async"
                 />
               </div>
 
@@ -440,6 +442,8 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectTraditio
                 <img
                   src="/images/way-traditions-diya.jpg"
                   alt="Traditional Sukunda brass ritual oil lamp"
+                  loading="lazy"
+                  decoding="async"
                 />
               </div>
             </button>
@@ -462,6 +466,8 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectTraditio
                 <img
                   src="/images/rigveda-manuscript.jpg"
                   alt="Devanagari Rigveda manuscript page"
+                  loading="lazy"
+                  decoding="async"
                 />
               </div>
             </button>
@@ -484,6 +490,8 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectTraditio
                 <img
                   src="/images/way-guide-hampi.jpg"
                   alt="Stone Chariot at Vittala Temple, Hampi"
+                  loading="lazy"
+                  decoding="async"
                 />
               </div>
             </button>
@@ -506,6 +514,8 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectTraditio
                 <img
                   src="/images/way-debate-nalanda.jpg"
                   alt="Carved stone pillar at Nalanda Mahavihara"
+                  loading="lazy"
+                  decoding="async"
                 />
               </div>
             </button>
@@ -522,6 +532,8 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectTraditio
             src="/images/palm-leaf-manuscript.jpg"
             alt="Ancient Sanskrit palm-leaf manuscript in Brahmi script"
             className="plum-archive-img"
+            loading="lazy"
+            decoding="async"
             style={{ objectPosition: 'center 42%' }}
           />
         </div>

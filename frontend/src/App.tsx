@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { Suspense, lazy, useState } from 'react';
 import { Footer } from './components/Footer';
 import { LoadingSplash } from './components/LoadingSplash';
 import { Navbar, PageId } from './components/Navbar';
@@ -8,13 +8,26 @@ import { ArchiveDataProvider } from './i18n/ArchiveDataContext';
 import { AuthProvider } from './i18n/AuthContext';
 import { LanguageProvider } from './i18n/LanguageContext';
 import { LivingStoriesProvider } from './i18n/LivingStoriesContext';
-import { AskGuidePage } from './pages/AskGuidePage';
-import { AuthPage } from './pages/AuthPage';
 import { HomePage } from './pages/HomePage';
-import { SearchPage } from './pages/SearchPage';
-import { TextsPage } from './pages/TextsPage';
-import { TodaysDebatePage } from './pages/TodaysDebatePage';
-import { TraditionsPage } from './pages/TraditionsPage';
+
+const AskGuidePage = lazy(() =>
+  import('./pages/AskGuidePage').then((m) => ({ default: m.AskGuidePage }))
+);
+const AuthPage = lazy(() =>
+  import('./pages/AuthPage').then((m) => ({ default: m.AuthPage }))
+);
+const SearchPage = lazy(() =>
+  import('./pages/SearchPage').then((m) => ({ default: m.SearchPage }))
+);
+const TextsPage = lazy(() =>
+  import('./pages/TextsPage').then((m) => ({ default: m.TextsPage }))
+);
+const TodaysDebatePage = lazy(() =>
+  import('./pages/TodaysDebatePage').then((m) => ({ default: m.TodaysDebatePage }))
+);
+const TraditionsPage = lazy(() =>
+  import('./pages/TraditionsPage').then((m) => ({ default: m.TraditionsPage }))
+);
 
 export const App: React.FC = () => {
   const [showSplash, setShowSplash] = useState(true);
@@ -71,38 +84,46 @@ export const App: React.FC = () => {
             ) : (
               <div className="inner-page-shell">
                 <div className="page-container">
-                  {activePage === 'traditions' && (
-                    <TraditionsPage
-                      selectedTraditionId={selectedTraditionId}
-                      onSelectTradition={setSelectedTraditionId}
-                    />
-                  )}
+                  <Suspense
+                    fallback={
+                      <div className="archive-sync-card" role="status" aria-live="polite">
+                        <span className="muted-meta">Loading page...</span>
+                      </div>
+                    }
+                  >
+                    {activePage === 'traditions' && (
+                      <TraditionsPage
+                        selectedTraditionId={selectedTraditionId}
+                        onSelectTradition={setSelectedTraditionId}
+                      />
+                    )}
 
-                  {activePage === 'texts' && (
-                    <TextsPage
-                      selectedCollectionId={selectedCollectionId}
-                      onSelectCollection={setSelectedCollectionId}
-                      openReaderSignal={openReaderSignal}
-                    />
-                  )}
+                    {activePage === 'texts' && (
+                      <TextsPage
+                        selectedCollectionId={selectedCollectionId}
+                        onSelectCollection={setSelectedCollectionId}
+                        openReaderSignal={openReaderSignal}
+                      />
+                    )}
 
-                  {activePage === 'ask-guide' && <AskGuidePage />}
+                    {activePage === 'ask-guide' && <AskGuidePage />}
 
-                  {activePage === 'todays-debate' && <TodaysDebatePage />}
+                    {activePage === 'todays-debate' && <TodaysDebatePage />}
 
-                  {activePage === 'auth' && <AuthPage onBackHome={() => handleNavigate('home')} />}
+                    {activePage === 'auth' && <AuthPage onBackHome={() => handleNavigate('home')} />}
 
-                  {activePage === 'search' && (
-                    <SearchPage
-                      query={searchQuery}
-                      onOpenTradition={(id) => {
-                        setSelectedTraditionId(id);
-                        handleNavigate('traditions');
-                      }}
-                      onOpenCollection={openCollectionInReader}
-                      onOpenDebate={() => handleNavigate('todays-debate')}
-                    />
-                  )}
+                    {activePage === 'search' && (
+                      <SearchPage
+                        query={searchQuery}
+                        onOpenTradition={(id) => {
+                          setSelectedTraditionId(id);
+                          handleNavigate('traditions');
+                        }}
+                        onOpenCollection={openCollectionInReader}
+                        onOpenDebate={() => handleNavigate('todays-debate')}
+                      />
+                    )}
+                  </Suspense>
                 </div>
               </div>
             )}

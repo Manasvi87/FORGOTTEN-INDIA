@@ -557,22 +557,27 @@ export const TextsPage: React.FC<TextsPageProps> = ({
                           setOpenSectionKey(null);
                         }}
                       >
-                        <span style={{ display: 'flex', alignItems: 'center', gap: 9, minWidth: 0 }}>
+                        <span style={{ display: 'flex', alignItems: 'center', gap: 10, minWidth: 0, width: '100%' }}>
                           <img
                             src={getCollectionImage(col.id)}
                             alt=""
                             className="texts-sidebar-col-thumb"
+                            decoding="async"
                           />
-                          <span style={{ fontWeight: 600, fontSize: '0.9rem' }}>{col.name}</span>
-                        </span>
-                        <span
-                          style={{
-                            fontSize: '0.74rem',
-                            color: isActive ? 'rgba(250, 247, 242, 0.8)' : 'var(--muted)',
-                            flexShrink: 0,
-                          }}
-                        >
-                          {col.eraNote}
+                          <span style={{ display: 'flex', flexDirection: 'column', gap: 2, minWidth: 0 }}>
+                            <span style={{ fontWeight: 600, fontSize: '0.9rem', lineHeight: 1.25 }}>
+                              {col.name}
+                            </span>
+                            <span
+                              style={{
+                                fontSize: '0.74rem',
+                                lineHeight: 1.3,
+                                color: isActive ? 'rgba(250, 247, 242, 0.8)' : 'var(--muted)',
+                              }}
+                            >
+                              {col.eraNote}
+                            </span>
+                          </span>
                         </span>
                       </button>
                     );
