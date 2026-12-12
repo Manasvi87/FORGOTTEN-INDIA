@@ -16,6 +16,7 @@ interface AuthContextValue {
   token: string | null;
   isLoading: boolean;
   login: (email: string, password: string) => Promise<AuthUser>;
+  loginWithGoogle: (input: { accessToken?: string; credential?: string }) => Promise<AuthUser>;
   requestSignupOtp: (email: string) => Promise<OtpRequestResponse>;
   verifySignupOtp: (
     email: string,
@@ -143,6 +144,19 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   const login = async (email: string, password: string): Promise<AuthUser> => {
     const data = await authApi.login({ email: email.trim(), password });
+    const mapped = mapApiUser(data.user);
+    persistSession(data.token, mapped);
+    return mapped;
+  };
+
+  const loginWithGoogle = async (input: {
+    accessToken?: string;
+    credential?: string;
+  }): Promise<AuthUser> => {
+    const data = await authApi.googleLogin({
+      access_token: input.accessToken,
+      credential: input.credential,
+    });
     const mapped = mapApiUser(data.user);
     persistSession(data.token, mapped);
     return mapped;
@@ -279,6 +293,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         token,
         isLoading,
         login,
+        loginWithGoogle,
         requestSignupOtp,
         verifySignupOtp,
         register,

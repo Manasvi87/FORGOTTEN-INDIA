@@ -249,6 +249,20 @@ class LoginSerializer(serializers.Serializer):
         return attrs
 
 
+class GoogleAuthSerializer(serializers.Serializer):
+    access_token = serializers.CharField(required=False, allow_blank=True)
+    credential = serializers.CharField(required=False, allow_blank=True)
+
+    def validate(self, attrs: dict) -> dict:
+        access_token = (attrs.get("access_token") or "").strip()
+        credential = (attrs.get("credential") or "").strip()
+        if not access_token and not credential:
+            raise serializers.ValidationError("Google credential or access_token is required.")
+        attrs["access_token"] = access_token
+        attrs["credential"] = credential
+        return attrs
+
+
 class DeleteAccountSerializer(serializers.Serializer):
     password = serializers.CharField(write_only=True)
 

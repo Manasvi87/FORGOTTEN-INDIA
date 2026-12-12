@@ -257,6 +257,23 @@ export const authApi = {
     });
   },
 
+  getGoogleConfig(): Promise<{ enabled: boolean; client_id: string }> {
+    return apiRequest<{ enabled: boolean; client_id: string }>('/api/auth/google/config/', {
+      method: 'GET',
+      retryOnWake: true,
+    });
+  },
+
+  googleLogin(input: {
+    access_token?: string;
+    credential?: string;
+  }): Promise<AuthTokenResponse & { created?: boolean }> {
+    return apiRequest<AuthTokenResponse & { created?: boolean }>('/api/auth/google/', {
+      method: 'POST',
+      body: input,
+    });
+  },
+
   me(token: string): Promise<{ user: ApiUser }> {
     return apiRequest<{ user: ApiUser }>('/api/auth/me/', {
       method: 'GET',

@@ -682,3 +682,98 @@ class AccountsAndOTPTests(APITestCase):
         )
         self.assertEqual(wrong_pw_res.status_code, status.HTTP_400_BAD_REQUEST)
         self.assertNotEqual(wrong_pw_res.data.get("code"), "account_not_found")
+
+    def test_google_oauth_config_and_verified_signin(self) -> None:
+        # Without GOOGLE_OAUTH_CLIENT_ID configured
+        with self.settings(GOOGLE_OAUTH_CLIENT_ID=""):
+            cfg_off = self.client.get("/api/auth/google/config/")
+            self.assertEqual(cfg_off.status_code, status.HTTP_200_OK)
+            self.assertEqual(cfg_off.data, {"enabled": False, "client_id": ""})
+
+            disabled_res = self.client.post(
+                "/api/auth/google/",
+                {"access_token": "fake-access-token"},
+                format="json",
+            )
+            self.assertEqual(disabled_res.status_code, status.HTTP_503_SERVICE_UNAVAILABLE)
+
+        fake_client_id = "1234567890-test.apps.googleusercontent.com"
+        with self.settings(GOOGLE_OAUTH_CLIENT_ID=fake_client_id):
+            cfg_on = self.client.get("/api/auth/google/config/")
+            self.assertEqual(cfg_on.status_code, status.HTTP_200_OK)
+            self.assertEqual(cfg_on.data, {"enabled": True, "client_id": fake_client_id})
+
+            # Seed another user with the same display name to verify unique full_name handling
+            User.objects.create_user(
+                full_name="Meera Google",
+                email="other.meera@example.com",
+                password="OtherPassword123!",
+            )
+
+            class _FakeHTTPResp:
+                def __init__(self, payload: dict) -> None:
+                    self._raw = json.dumps(payload).encode("utf-8")
+
+                def read(self) -> bytes:
+                    return self._raw
+
+                def __enter__(self):
+                    return self
+
+                def __exit__(self, exc_type, exc, tb) -> None:
+                    return None
+
+            def fake_urlopen(req, timeout=10):
+                url = req.full_url if hasattr(req, "full_url") else str(req)
+                if "tokeninfo" in url:
+                    return _FakeHTTPResp(
+                        {
+                            "aud": fake_client_id,
+                            "email": "meera.google@example.com",
+                            "email_verified": "true",
+                        }
+                    )
+                if "userinfo" in url:
+                    return _FakeHTTPResp(
+                        {
+                            "email": "meera.google@example.com",
+                            "email_verified": True,
+                            "name": "Meera Google",
+                        }
+                    )
+                raise AssertionError(f"Unexpected URL: {url}")
+
+            with patch("apps.accounts.google_oauth.urllib.request.urlopen", side_effect=fake_urlopen):
+                created_res = self.client.post(
+                    "/api/auth/google/",
+                    {"access_token": "valid-google-token"},
+                    format="json",
+                )
+            self.assertEqual(created_res.status_code, status.HTTP_201_CREATED)
+            self.assertTrue(created_res.data["created"])
+            self.assertEqual(created_res.data["user"]["email"], "meera.google@example.com")
+            self.assertEqual(created_res.data["user"]["full_name"], "Meera Google 2")
+            self.assertTrue(created_res.data.get("token"))
+
+            # Subsequent Google login reuses existing account without recreating it
+            with patch("apps.accounts.google_oauth.urllib.request.urlopen", side_effect=fake_urlopen):
+                existing_res = self.client.post(
+                    "/api/auth/google/",
+                    {"access_token": "valid-google-token"},
+                    format="json",
+                )
+            self.assertEqual(existing_res.status_code, status.HTTP_200_OK)
+            self.assertFalse(existing_res.data["created"])
+            self.assertEqual(existing_res.data["user"]["id"], created_res.data["user"]["id"])
+
+            # Token issued for wrong client_id must be rejected
+            def wrong_aud_urlopen(req, timeout=10):
+                return _FakeHTTPResp({"aud": "wrong-client-id.apps.googleusercontent.com"})
+
+            with patch("apps.accounts.google_oauth.urllib.request.urlopen", side_effect=wrong_aud_urlopen):
+                bad_res = self.client.post(
+                    "/api/auth/google/",
+                    {"access_token": "wrong-aud-token"},
+                    format="json",
+                )
+            self.assertEqual(bad_res.status_code, status.HTTP_400_BAD_REQUEST)

@@ -2,6 +2,8 @@
 
 import logging
 
+from django.conf import settings
+from django.db import transaction
 from django.db.models import Q
 from django.shortcuts import get_object_or_404
 from django.utils import timezone
@@ -18,12 +20,14 @@ from .delivery import (
     mask_destination,
     send_otp_email,
 )
+from .google_oauth import GoogleAuthVerificationError, verify_google_oauth_payload
 from .models import EmailChangeOTP, EmailSignupOTP, PasswordResetOTP, User, UserNotification
 from .serializers import (
     AdminBanSerializer,
     AdminSuspendSerializer,
     AdminUserSummarySerializer,
     DeleteAccountSerializer,
+    GoogleAuthSerializer,
     LoginSerializer,
     RegisterSerializer,
     RequestEmailChangeOTPSerializer,
@@ -160,6 +164,88 @@ class LoginView(APIView):
                 "user": UserProfileSerializer(user).data,
             },
             status=status.HTTP_200_OK,
+        )
+
+
+def _generate_unique_full_name(base_name: str, email: str) -> str:
+    """Return a unique display name (full_name is USERNAME_FIELD and unique=True)."""
+    raw = (base_name or "").strip()[:140] or email.split("@")[0][:140] or "Reader"
+    if not User.objects.filter(full_name__iexact=raw).exists():
+        return raw
+    suffix = 2
+    while True:
+        candidate = f"{raw[:140]} {suffix}"
+        if not User.objects.filter(full_name__iexact=candidate).exists():
+            return candidate
+        suffix += 1
+
+
+class GoogleAuthConfigView(APIView):
+    permission_classes = [permissions.AllowAny]
+
+    def get(self, request):
+        client_id = getattr(settings, "GOOGLE_OAUTH_CLIENT_ID", "").strip()
+        return Response({"enabled": bool(client_id), "client_id": client_id}, status=status.HTTP_200_OK)
+
+
+class GoogleAuthView(APIView):
+    permission_classes = [permissions.AllowAny]
+
+    def post(self, request):
+        client_id = getattr(settings, "GOOGLE_OAUTH_CLIENT_ID", "").strip()
+        if not client_id:
+            return Response(
+                {
+                    "detail": (
+                        "Google Sign-In is not configured on the server yet. "
+                        "Set GOOGLE_OAUTH_CLIENT_ID in backend environment variables."
+                    )
+                },
+                status=status.HTTP_503_SERVICE_UNAVAILABLE,
+            )
+
+        serializer = GoogleAuthSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+
+        try:
+            google_profile = verify_google_oauth_payload(
+                access_token=serializer.validated_data.get("access_token", ""),
+                credential=serializer.validated_data.get("credential", ""),
+                expected_client_id=client_id,
+            )
+        except GoogleAuthVerificationError as exc:
+            return Response({"detail": str(exc)}, status=status.HTTP_400_BAD_REQUEST)
+
+        email = google_profile["email"]
+        created = False
+        with transaction.atomic():
+            user = User.objects.filter(email__iexact=email).first()
+            if user is None:
+                unique_name = _generate_unique_full_name(google_profile["full_name"], email)
+                user = User.objects.create_user(
+                    full_name=unique_name,
+                    email=email,
+                    password=None,
+                )
+                created = True
+
+        if not user.is_active:
+            return Response({"detail": "This account is inactive."}, status=status.HTTP_400_BAD_REQUEST)
+
+        from .serializers import get_account_lock_message
+
+        lock_msg = get_account_lock_message(user)
+        if lock_msg:
+            return Response({"detail": lock_msg}, status=status.HTTP_400_BAD_REQUEST)
+
+        token, _ = Token.objects.get_or_create(user=user)
+        return Response(
+            {
+                "token": token.key,
+                "user": UserProfileSerializer(user).data,
+                "created": created,
+            },
+            status=status.HTTP_201_CREATED if created else status.HTTP_200_OK,
         )
 
 
