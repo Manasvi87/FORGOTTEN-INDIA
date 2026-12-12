@@ -229,13 +229,17 @@ class LoginSerializer(serializers.Serializer):
         if candidate is None:
             candidate = User.objects.filter(full_name__iexact=raw_identifier).first()
 
-        user = (
-            authenticate(full_name=candidate.full_name, password=password)
-            if candidate
-            else None
-        )
+        if candidate is None:
+            raise serializers.ValidationError(
+                {
+                    "detail": "You don't have an account with this email yet. Redirecting to Create Account.",
+                    "code": "account_not_found",
+                }
+            )
+
+        user = authenticate(full_name=candidate.full_name, password=password)
         if not user:
-            raise serializers.ValidationError("Invalid credentials or password.")
+            raise serializers.ValidationError("Incorrect email or password.")
         if not user.is_active:
             raise serializers.ValidationError("This account is inactive.")
         lock_msg = get_account_lock_message(user)

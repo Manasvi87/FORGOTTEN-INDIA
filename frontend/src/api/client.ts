@@ -63,12 +63,28 @@ export interface OtpRequestResponse {
 
 export class ApiError extends Error {
   status: number;
+  code?: string;
 
-  constructor(message: string, status: number) {
+  constructor(message: string, status: number, code?: string) {
     super(message);
     this.name = 'ApiError';
     this.status = status;
+    this.code = code;
   }
+}
+
+function extractErrorCode(payload: unknown): string | undefined {
+  if (!payload || typeof payload !== 'object') {
+    return undefined;
+  }
+  const code = (payload as Record<string, unknown>).code;
+  if (typeof code === 'string' && code.trim()) {
+    return code;
+  }
+  if (Array.isArray(code) && typeof code[0] === 'string' && code[0].trim()) {
+    return code[0];
+  }
+  return undefined;
 }
 
 function extractErrorMessage(payload: unknown, fallback: string): string {
@@ -147,7 +163,8 @@ async function performApiFetch<T>(
   if (!response.ok) {
     throw new ApiError(
       extractErrorMessage(payload, `Request failed (${response.status}).`),
-      response.status
+      response.status,
+      extractErrorCode(payload)
     );
   }
 

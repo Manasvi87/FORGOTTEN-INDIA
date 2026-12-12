@@ -656,3 +656,29 @@ class AccountsAndOTPTests(APITestCase):
         self.assertEqual(self.client.get("/api/auth/me/").status_code, status.HTTP_401_UNAUTHORIZED)
         self.client.credentials(HTTP_AUTHORIZATION=f"Token {pw_ok.data['token']}")
         self.assertEqual(self.client.get("/api/auth/me/").status_code, status.HTTP_200_OK)
+
+    def test_login_unregistered_email_returns_account_not_found_code(self) -> None:
+        user = User.objects.create_user(
+            full_name="Existing Reader",
+            email="existing.reader@example.com",
+            password="ExistingPassword123!",
+        )
+
+        # Unregistered email -> explicit account_not_found code for Create Account redirect
+        missing_res = self.client.post(
+            "/api/auth/login/",
+            {"email": "new.visitor@example.com", "password": "SomePassword123!"},
+            format="json",
+        )
+        self.assertEqual(missing_res.status_code, status.HTTP_400_BAD_REQUEST)
+        self.assertEqual(missing_res.data.get("code"), "account_not_found")
+        self.assertIn("account", str(missing_res.data.get("detail", "")).lower())
+
+        # Registered email with wrong password -> standard credential error without account_not_found
+        wrong_pw_res = self.client.post(
+            "/api/auth/login/",
+            {"email": user.email, "password": "WrongPassword999!"},
+            format="json",
+        )
+        self.assertEqual(wrong_pw_res.status_code, status.HTTP_400_BAD_REQUEST)
+        self.assertNotEqual(wrong_pw_res.data.get("code"), "account_not_found")

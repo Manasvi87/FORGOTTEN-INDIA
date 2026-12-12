@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
   ArrowLeft,
   Ban,
@@ -141,6 +141,16 @@ export const AuthPage: React.FC<AuthPageProps> = ({ onBackHome }) => {
     type: 'success' | 'error';
     text: string;
   } | null>(null);
+  const signupRedirectTimerRef = useRef<number | null>(null);
+
+  const clearSignupRedirectTimer = useCallback(() => {
+    if (signupRedirectTimerRef.current !== null) {
+      window.clearTimeout(signupRedirectTimerRef.current);
+      signupRedirectTimerRef.current = null;
+    }
+  }, []);
+
+  useEffect(() => clearSignupRedirectTimer, [clearSignupRedirectTimer]);
 
   useEffect(() => {
     if (otpSecondsLeft <= 0) return;
@@ -613,6 +623,7 @@ export const AuthPage: React.FC<AuthPageProps> = ({ onBackHome }) => {
       return;
     }
 
+    clearSignupRedirectTimer();
     setIsSubmitting(true);
     setStatusMessage(null);
     try {
@@ -626,6 +637,34 @@ export const AuthPage: React.FC<AuthPageProps> = ({ onBackHome }) => {
       setPassword('');
       setConfirmPassword('');
     } catch (err) {
+      if (mode === 'login' && err instanceof ApiError && err.code === 'account_not_found') {
+        const attemptedEmail = email.trim();
+        setPassword('');
+        setStatusMessage({
+          type: 'error',
+          text:
+            lang === 'hi'
+              ? 'इस ईमेल से आपका कोई खाता नहीं मिला। आपको नया खाता बनाने वाले पृष्ठ पर भेजा जा रहा है...'
+              : "You don't have an account with this email yet. Redirecting you to Create Account...",
+        });
+        signupRedirectTimerRef.current = window.setTimeout(() => {
+          signupRedirectTimerRef.current = null;
+          resetSignupOtpState();
+          if (!attemptedEmail.includes('@')) {
+            setEmail('');
+          }
+          setMode('signup');
+          setStatusMessage({
+            type: 'error',
+            text:
+              lang === 'hi'
+                ? 'इस ईमेल से कोई खाता नहीं मिला — नीचे ओटीपी से सत्यापन कर नया खाता बनाएँ।'
+                : "You don't have an account with this email yet — verify it below to create one.",
+          });
+        }, 1600);
+        return;
+      }
+
       setStatusMessage({
         type: 'error',
         text: err instanceof ApiError ? err.message : t.errFillFields,
@@ -1945,6 +1984,7 @@ export const AuthPage: React.FC<AuthPageProps> = ({ onBackHome }) => {
                     type="button"
                     className={`filter-chip ${mode === 'login' ? 'filter-chip--active' : ''}`}
                     onClick={() => {
+                      clearSignupRedirectTimer();
                       resetSignupOtpState();
                       setMode('login');
                       setStatusMessage(null);
@@ -1956,6 +1996,7 @@ export const AuthPage: React.FC<AuthPageProps> = ({ onBackHome }) => {
                     type="button"
                     className={`filter-chip ${mode === 'signup' ? 'filter-chip--active' : ''}`}
                     onClick={() => {
+                      clearSignupRedirectTimer();
                       resetSignupOtpState();
                       setMode('signup');
                       setStatusMessage(null);

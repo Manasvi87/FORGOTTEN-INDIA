@@ -7,6 +7,7 @@ from django.shortcuts import get_object_or_404
 from django.utils import timezone
 from rest_framework import permissions, status
 from rest_framework.authtoken.models import Token
+from rest_framework.exceptions import ValidationError
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
@@ -130,7 +131,27 @@ class LoginView(APIView):
 
     def post(self, request):
         serializer = LoginSerializer(data=request.data)
-        serializer.is_valid(raise_exception=True)
+        try:
+            serializer.is_valid(raise_exception=True)
+        except ValidationError as exc:
+            if isinstance(exc.detail, dict) and "code" in exc.detail:
+                raw_detail = exc.detail.get("detail")
+                raw_code = exc.detail.get("code")
+                detail_msg = (
+                    str(raw_detail[0])
+                    if isinstance(raw_detail, list) and raw_detail
+                    else str(raw_detail)
+                )
+                code_val = (
+                    str(raw_code[0])
+                    if isinstance(raw_code, list) and raw_code
+                    else str(raw_code)
+                )
+                return Response(
+                    {"detail": detail_msg, "code": code_val},
+                    status=status.HTTP_400_BAD_REQUEST,
+                )
+            raise
         user = serializer.validated_data["user"]
         token, _ = Token.objects.get_or_create(user=user)
         return Response(
