@@ -71,13 +71,17 @@ def _serialize_word_meanings(raw_items, lang: SiteLang) -> list[dict]:
     for item in raw_items:
         if not isinstance(item, dict):
             continue
+        word_hi = str(item.get("word_hi") or "").strip()
         if lang == "hi":
-            word = str(item.get("word_hi") or item.get("word") or "")
+            word = word_hi or str(item.get("word") or "")
             meaning = str(item.get("meaning_hi") or item.get("meaning") or "")
         else:
             word = str(item.get("word") or "")
             meaning = str(item.get("meaning") or "")
-        result.append({"word": word, "meaning": meaning})
+        entry: dict[str, str] = {"word": word, "meaning": meaning}
+        if word_hi:
+            entry["wordDevanagari"] = word_hi
+        result.append(entry)
     return result
 
 

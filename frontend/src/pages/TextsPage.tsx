@@ -10,14 +10,30 @@ import {
   Layers,
   PanelLeft,
   RefreshCw,
+  Square,
+  Volume2,
+  VolumeX,
   X,
 } from 'lucide-react';
 import { FolioCorners } from '../components/FolioCorners';
-import { TEXT_COLLECTIONS, VerseEntry } from '../data/texts';
+import { TEXT_COLLECTIONS, VerseEntry, WordGloss } from '../data/texts';
 import { localizeCollection } from '../data/translationsHi';
 import { useArchiveData } from '../i18n/ArchiveDataContext';
 import { useSiteLanguage } from '../i18n/LanguageContext';
 import { UI_STRINGS } from '../i18n/uiStrings';
+import {
+  AudioManifest,
+  AudioPlaybackTarget,
+  loadAudioManifest,
+  playLineMeaning,
+  playVerseSanskrit,
+  playWordAndMeaning,
+  stopTextsAudio,
+} from '../utils/textsAudio';
+import {
+  shouldPromptBeforeEngineDownload,
+  type VagdhenuProgress,
+} from '../utils/vagdhenuBrowser';
 
 function getShortVerseLabel(verse: VerseEntry): string {
   if (verse.verseNumber?.trim()) {
@@ -130,6 +146,100 @@ export const TextsPage: React.FC<TextsPageProps> = ({
   const activeVerse = activeCollection.verses[safeVerseIdx];
   const [selectedWordIndex, setSelectedWordIndex] = useState<number | null>(0);
   const [openSectionKey, setOpenSectionKey] = useState<string | null>(null);
+  const [audioManifest, setAudioManifest] = useState<AudioManifest | null>(null);
+  const [playingTarget, setPlayingTarget] = useState<AudioPlaybackTarget>(null);
+  const [verseAudioProgress, setVerseAudioProgress] = useState<VagdhenuProgress | null>(null);
+  const [showMobileAudioPrompt, setShowMobileAudioPrompt] = useState(false);
+  const [wordAudioEnabled, setWordAudioEnabled] = useState(true);
+
+  useEffect(() => {
+    let cancelled = false;
+    loadAudioManifest().then((manifest) => {
+      if (!cancelled) {
+        setAudioManifest(manifest);
+      }
+    });
+    return () => {
+      cancelled = true;
+      stopTextsAudio();
+    };
+  }, []);
+
+  useEffect(() => {
+    stopTextsAudio();
+    setPlayingTarget(null);
+    setVerseAudioProgress(null);
+    setShowMobileAudioPrompt(false);
+  }, [activeVerse?.id, lang, isReaderOpen]);
+
+  const activeWordKey = (idx: number) => `${activeVerse.id}:${idx}`;
+  const isVersePlaying = playingTarget?.kind === 'verse' && playingTarget.id === activeVerse.id;
+  const isLinePlaying = playingTarget?.kind === 'line' && playingTarget.id === activeVerse.id;
+  const isSelectedWordPlaying =
+    selectedWordIndex !== null &&
+    playingTarget?.kind === 'word' &&
+    playingTarget.wordKey === activeWordKey(selectedWordIndex);
+
+  const startVerseChant = (mode: 'auto' | 'quick' | 'vagdhenu' = 'auto') => {
+    setShowMobileAudioPrompt(false);
+    playVerseSanskrit(activeVerse, audioManifest, setPlayingTarget, {
+      mode,
+      onProgress: setVerseAudioProgress,
+    });
+  };
+
+  const handleToggleVerseAudio = async () => {
+    if (isVersePlaying) {
+      stopTextsAudio();
+      setPlayingTarget(null);
+      setVerseAudioProgress(null);
+      return;
+    }
+    if (audioManifest?.verses?.[activeVerse.id]) {
+      startVerseChant('auto');
+      return;
+    }
+    const askFirst = await shouldPromptBeforeEngineDownload();
+    if (askFirst) {
+      setShowMobileAudioPrompt(true);
+      return;
+    }
+    startVerseChant('vagdhenu');
+  };
+
+  const handleWordChipClick = (gloss: WordGloss, idx: number) => {
+    setSelectedWordIndex(idx);
+    if (wordAudioEnabled) {
+      playWordAndMeaning(gloss, activeWordKey(idx), lang, audioManifest, setPlayingTarget);
+    }
+  };
+
+  const handleToggleSelectedWordAudio = () => {
+    if (selectedWordIndex === null) return;
+    const gloss = activeVerse.wordMeanings[selectedWordIndex];
+    if (!gloss) return;
+    if (isSelectedWordPlaying) {
+      stopTextsAudio();
+      setPlayingTarget(null);
+      return;
+    }
+    playWordAndMeaning(
+      gloss,
+      activeWordKey(selectedWordIndex),
+      lang,
+      audioManifest,
+      setPlayingTarget
+    );
+  };
+
+  const handleToggleLineAudio = () => {
+    if (isLinePlaying) {
+      stopTextsAudio();
+      setPlayingTarget(null);
+      return;
+    }
+    playLineMeaning(activeVerse.id, activeVerse.lineMeaning, lang, audioManifest, setPlayingTarget);
+  };
 
   const groupedSections = useMemo(() => {
     const groups: Array<{
@@ -691,11 +801,158 @@ export const TextsPage: React.FC<TextsPageProps> = ({
             />
           </div>
 
-          <div style={{ marginBottom: 12 }}>
+          <div
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              gap: 12,
+              flexWrap: 'wrap',
+              marginBottom: 12,
+            }}
+          >
             <span style={{ fontSize: '0.86rem', color: 'rgba(250,247,242,0.8)', fontWeight: 500 }}>
               {activeVerse.reference}
             </span>
+            <button
+              type="button"
+              className={`texts-audio-btn ${isVersePlaying ? 'texts-audio-btn--playing' : ''}`}
+              onClick={handleToggleVerseAudio}
+              aria-pressed={isVersePlaying}
+              aria-label={
+                isVersePlaying
+                  ? lang === 'hi'
+                    ? 'संस्कृत श्लोक उच्चारण रोकें'
+                    : 'Stop Sanskrit shloka recitation'
+                  : lang === 'hi'
+                  ? 'संस्कृत श्लोक सुनें'
+                  : 'Listen to Sanskrit shloka'
+              }
+              title={
+                isVersePlaying
+                  ? lang === 'hi'
+                    ? 'उच्चारण रोकें'
+                    : 'Stop recitation'
+                  : lang === 'hi'
+                  ? 'संस्कृत श्लोक सुनें'
+                  : 'Listen to Sanskrit shloka'
+              }
+            >
+              {isVersePlaying ? <Square size={12} fill="currentColor" /> : <Volume2 size={15} />}
+              <span>
+                {isVersePlaying
+                  ? verseAudioProgress
+                    ? lang === 'hi'
+                      ? `तैयारी ${Math.round(verseAudioProgress.progress * 100)}% · रोकें`
+                      : `Preparing ${Math.round(verseAudioProgress.progress * 100)}% · Stop`
+                    : lang === 'hi'
+                    ? 'रोकें'
+                    : 'Stop'
+                  : lang === 'hi'
+                  ? 'श्लोक सुनें'
+                  : 'Listen (Sanskrit)'}
+              </span>
+            </button>
           </div>
+
+          {showMobileAudioPrompt && !isVersePlaying && (
+            <div
+              role="status"
+              style={{
+                marginBottom: 14,
+                padding: '10px 14px',
+                borderRadius: 10,
+                background: 'rgba(232, 207, 160, 0.12)',
+                border: '1px solid rgba(232, 207, 160, 0.35)',
+                color: '#faf7f2',
+                fontSize: '0.84rem',
+                display: 'flex',
+                flexWrap: 'wrap',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                gap: 10,
+              }}
+            >
+              <span style={{ flex: '1 1 220px', lineHeight: 1.45 }}>
+                {lang === 'hi'
+                  ? 'पहली बार शास्त्रीय संस्कृत पाठ के लिए ~237 MB वॉइस इंजन डाउनलोड होगा (सिर्फ एक बार, फिर कैश रहेगा)।'
+                  : 'First-time classical Sanskrit chant downloads the Vagdhenu voice engine (~237 MB once, then offline-cached).'}
+              </span>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+                <button
+                  type="button"
+                  className="texts-audio-btn texts-audio-btn--sm"
+                  onClick={() => startVerseChant('vagdhenu')}
+                >
+                  {lang === 'hi' ? 'डाउनलोड करके सुनें' : 'Load & Chant'}
+                </button>
+                <button
+                  type="button"
+                  className="texts-audio-btn texts-audio-btn--subtle"
+                  onClick={() => startVerseChant('quick')}
+                >
+                  {lang === 'hi' ? 'त्वरित आवाज़' : 'Quick Voice'}
+                </button>
+                <button
+                  type="button"
+                  className="texts-audio-btn texts-audio-btn--subtle"
+                  onClick={() => setShowMobileAudioPrompt(false)}
+                  aria-label={lang === 'hi' ? 'बंद करें' : 'Dismiss'}
+                  style={{ padding: '4px 6px' }}
+                >
+                  <X size={13} />
+                </button>
+              </div>
+            </div>
+          )}
+
+          {isVersePlaying && verseAudioProgress && (
+            <div
+              role="status"
+              style={{
+                marginBottom: 14,
+                padding: '9px 14px',
+                borderRadius: 10,
+                background: 'rgba(232, 207, 160, 0.1)',
+                border: '1px solid rgba(232, 207, 160, 0.28)',
+                color: '#f7e6c4',
+                fontSize: '0.82rem',
+              }}
+            >
+              <div
+                style={{
+                  display: 'flex',
+                  justifyContent: 'space-between',
+                  gap: 10,
+                  marginBottom: 6,
+                }}
+              >
+                <span>
+                  {lang === 'hi'
+                    ? 'शास्त्रीय संस्कृत उच्चारण तैयार हो रहा है...'
+                    : verseAudioProgress.message || 'Preparing classical Sanskrit chant...'}
+                </span>
+                <span>{Math.round(verseAudioProgress.progress * 100)}%</span>
+              </div>
+              <div
+                style={{
+                  height: 4,
+                  borderRadius: 999,
+                  background: 'rgba(250, 247, 242, 0.14)',
+                  overflow: 'hidden',
+                }}
+              >
+                <div
+                  style={{
+                    height: '100%',
+                    width: `${Math.max(4, Math.min(100, Math.round(verseAudioProgress.progress * 100)))}%`,
+                    background: '#e8cfa0',
+                    transition: 'width 0.2s ease',
+                  }}
+                />
+              </div>
+            </div>
+          )}
 
           <div className="verse-margin-rule">
             <p
@@ -733,31 +990,77 @@ export const TextsPage: React.FC<TextsPageProps> = ({
           <div style={{ marginBottom: 18 }}>
             <div
               style={{
-                fontSize: '0.76rem',
-                fontWeight: 600,
-                textTransform: 'uppercase',
-                letterSpacing: '0.06em',
-                color: 'rgba(250,247,242,0.68)',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                gap: 10,
+                flexWrap: 'wrap',
                 marginBottom: 8,
               }}
             >
-              {t.texts.tapWordPrompt}
+              <div
+                style={{
+                  fontSize: '0.76rem',
+                  fontWeight: 600,
+                  textTransform: 'uppercase',
+                  letterSpacing: '0.06em',
+                  color: 'rgba(250,247,242,0.68)',
+                }}
+              >
+                {t.texts.tapWordPrompt}
+              </div>
+              <button
+                type="button"
+                className="texts-audio-btn texts-audio-btn--subtle"
+                onClick={() => {
+                  const next = !wordAudioEnabled;
+                  setWordAudioEnabled(next);
+                  if (!next) {
+                    stopTextsAudio();
+                  }
+                }}
+                aria-pressed={wordAudioEnabled}
+                title={
+                  wordAudioEnabled
+                    ? lang === 'hi'
+                      ? 'शब्द ध्वनि बंद करें'
+                      : 'Mute word tap audio'
+                    : lang === 'hi'
+                    ? 'शब्द ध्वनि चालू करें'
+                    : 'Enable word tap audio'
+                }
+              >
+                {wordAudioEnabled ? <Volume2 size={13} /> : <VolumeX size={13} />}
+                <span>
+                  {wordAudioEnabled
+                    ? lang === 'hi'
+                      ? 'शब्द ध्वनि चालू'
+                      : 'Word audio on'
+                    : lang === 'hi'
+                    ? 'शब्द ध्वनि बंद'
+                    : 'Word audio off'}
+                </span>
+              </button>
             </div>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
               {activeVerse.wordMeanings.map((item, idx) => {
                 const isWordActive = selectedWordIndex === idx;
+                const isWordSpeaking =
+                  playingTarget?.kind === 'word' && playingTarget.wordKey === activeWordKey(idx);
                 return (
                   <button
                     key={`${item.word}-${idx}`}
                     type="button"
-                    onClick={() => setSelectedWordIndex(idx)}
+                    onClick={() => handleWordChipClick(item, idx)}
                     style={{
                       padding: '5px 12px',
                       borderRadius: 999,
                       border: isWordActive
                         ? '1px solid var(--brass)'
                         : '1px solid rgba(250,247,242,0.22)',
-                      background: isWordActive
+                      background: isWordSpeaking
+                        ? 'rgba(212, 107, 30, 0.34)'
+                        : isWordActive
                         ? 'rgba(184, 137, 59, 0.24)'
                         : 'rgba(250,247,242,0.07)',
                       color: isWordActive ? '#F5DFB5' : 'var(--paper)',
@@ -779,12 +1082,50 @@ export const TextsPage: React.FC<TextsPageProps> = ({
                   borderRadius: 10,
                   background: 'rgba(250,247,242,0.08)',
                   fontSize: '0.92rem',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  gap: 10,
                 }}
               >
-                <strong style={{ color: '#E8CFA0' }}>
-                  {activeVerse.wordMeanings[selectedWordIndex].word}:
-                </strong>{' '}
-                {activeVerse.wordMeanings[selectedWordIndex].meaning}
+                <div>
+                  <strong style={{ color: '#E8CFA0' }}>
+                    {activeVerse.wordMeanings[selectedWordIndex].word}:
+                  </strong>{' '}
+                  {activeVerse.wordMeanings[selectedWordIndex].meaning}
+                </div>
+                <button
+                  type="button"
+                  className={`texts-audio-btn texts-audio-btn--sm ${
+                    isSelectedWordPlaying ? 'texts-audio-btn--playing' : ''
+                  }`}
+                  onClick={handleToggleSelectedWordAudio}
+                  aria-pressed={isSelectedWordPlaying}
+                  aria-label={
+                    isSelectedWordPlaying
+                      ? lang === 'hi'
+                        ? 'शब्द उच्चारण रोकें'
+                        : 'Stop word pronunciation'
+                      : lang === 'hi'
+                      ? 'शब्द उच्चारण और अर्थ सुनें'
+                      : 'Pronounce Sanskrit word and meaning'
+                  }
+                  title={
+                    isSelectedWordPlaying
+                      ? lang === 'hi'
+                        ? 'रोकें'
+                        : 'Stop'
+                      : lang === 'hi'
+                      ? 'शब्द व अर्थ सुनें'
+                      : 'Listen to word & meaning'
+                  }
+                >
+                  {isSelectedWordPlaying ? (
+                    <Square size={12} fill="currentColor" />
+                  ) : (
+                    <Volume2 size={14} />
+                  )}
+                </button>
               </div>
             )}
           </div>
@@ -798,8 +1139,55 @@ export const TextsPage: React.FC<TextsPageProps> = ({
               marginBottom: 14,
             }}
           >
-            <div style={{ fontSize: '0.8rem', color: '#E8CFA0', fontWeight: 600, marginBottom: 4 }}>
-              {t.texts.lineMeaning}
+            <div
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                gap: 10,
+                marginBottom: 6,
+              }}
+            >
+              <div style={{ fontSize: '0.8rem', color: '#E8CFA0', fontWeight: 600 }}>
+                {t.texts.lineMeaning}
+              </div>
+              <button
+                type="button"
+                className={`texts-audio-btn texts-audio-btn--sm ${
+                  isLinePlaying ? 'texts-audio-btn--playing' : ''
+                }`}
+                onClick={handleToggleLineAudio}
+                aria-pressed={isLinePlaying}
+                aria-label={
+                  isLinePlaying
+                    ? lang === 'hi'
+                      ? 'भावार्थ वाचन रोकें'
+                      : 'Stop meaning recitation'
+                    : lang === 'hi'
+                    ? 'पंक्ति का अर्थ हिंदी में सुनें'
+                    : 'Listen to line meaning in English'
+                }
+                title={
+                  isLinePlaying
+                    ? lang === 'hi'
+                      ? 'रोकें'
+                      : 'Stop'
+                    : lang === 'hi'
+                    ? 'हिंदी में सुनें'
+                    : 'Listen in English'
+                }
+              >
+                {isLinePlaying ? <Square size={12} fill="currentColor" /> : <Volume2 size={14} />}
+                <span>
+                  {isLinePlaying
+                    ? lang === 'hi'
+                      ? 'रोकें'
+                      : 'Stop'
+                    : lang === 'hi'
+                    ? 'सुनें'
+                    : 'Listen'}
+                </span>
+              </button>
             </div>
             <p style={{ margin: 0, fontSize: '1.02rem', lineHeight: 1.55, color: '#fff' }}>
               {activeVerse.lineMeaning}

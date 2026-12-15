@@ -1,11 +1,12 @@
 """Read-only Phase D API views for traditions, texts/verses, daily shloka, and search."""
 
+from django.http import HttpResponse
 from django.shortcuts import get_object_or_404
 from rest_framework import permissions, status
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
-from .models import ShlokaOfDay, TextCollection, Tradition
+from .models import ShlokaOfDay, TextCollection, Tradition, VerseEntry
 from .search import search_archive
 from .serializers import (
     resolve_lang,
@@ -13,6 +14,7 @@ from .serializers import (
     serialize_text_collection,
     serialize_tradition,
 )
+from .tts import TtsInputError, TtsSynthesisError, get_or_create_tts_mp3
 
 
 class TraditionListView(APIView):
@@ -103,3 +105,36 @@ class ArchiveSearchView(APIView):
         lang = resolve_lang(request.query_params.get("lang"))
         query = request.query_params.get("q", "")
         return Response(search_archive(query, lang), status=status.HTTP_200_OK)
+
+
+class TextsAudioView(APIView):
+    """On-demand neural MP3 audio for Sanskrit words and English/Hindi meanings."""
+
+    permission_classes = [permissions.AllowAny]
+
+    def get(self, request):
+        kind = (request.query_params.get("kind") or "line").strip().lower()
+        lang = resolve_lang(request.query_params.get("lang"))
+        verse_id = (request.query_params.get("verse_id") or "").strip()
+        text = request.query_params.get("text") or ""
+
+        if kind == "line" and verse_id:
+            verse = VerseEntry.objects.filter(verse_id=verse_id).first()
+            if verse is not None:
+                text = (
+                    verse.line_meaning_hi
+                    if lang == "hi" and verse.line_meaning_hi.strip()
+                    else verse.line_meaning
+                )
+
+        try:
+            audio_bytes, voice = get_or_create_tts_mp3(kind=kind, lang=lang, text=text)
+        except TtsInputError as exc:
+            return Response({"detail": str(exc)}, status=status.HTTP_400_BAD_REQUEST)
+        except TtsSynthesisError as exc:
+            return Response({"detail": str(exc)}, status=status.HTTP_503_SERVICE_UNAVAILABLE)
+
+        response = HttpResponse(audio_bytes, content_type="audio/mpeg")
+        response["Cache-Control"] = "public, max-age=31536000, immutable"
+        response["X-TTS-Voice"] = voice
+        return response

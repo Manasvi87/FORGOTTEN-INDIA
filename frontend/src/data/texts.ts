@@ -1,6 +1,7 @@
 export interface WordGloss {
   word: string;
   meaning: string;
+  wordDevanagari?: string;
 }
 
 export interface VerseDivergence {

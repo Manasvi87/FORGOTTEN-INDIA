@@ -333,3 +333,86 @@ class ContentYAMLImportTests(TestCase):
             self.assertIn("sample.yaml:18:", err_text)
             self.assertIn("src-missing", err_text)
             self.assertEqual(Tradition.objects.count(), 0)
+
+
+class TextsAudioViewTests(APITestCase):
+    def test_audio_endpoint_caches_and_selects_expected_voices(self) -> None:
+        with TemporaryDirectory() as tmp:
+            cache_dir = Path(tmp)
+            with (
+                patch("apps.traditions.tts.get_tts_cache_dir", return_value=cache_dir),
+                patch(
+                    "apps.traditions.tts.synthesize_tts_mp3",
+                    return_value=b"ID3-mock-mp3-bytes",
+                ) as mock_synth,
+            ):
+                resp_meaning = self.client.get(
+                    "/api/texts/audio/",
+                    {"kind": "meaning", "lang": "en", "text": "penance / austerity"},
+                )
+                self.assertEqual(resp_meaning.status_code, status.HTTP_200_OK)
+                self.assertEqual(resp_meaning["Content-Type"], "audio/mpeg")
+                self.assertEqual(resp_meaning["X-TTS-Voice"], "en-IN-NeerjaNeural")
+                self.assertIn("max-age=31536000", resp_meaning["Cache-Control"])
+                mock_synth.assert_called_once_with(
+                    "penance, austerity", "en-IN-NeerjaNeural", "-3%"
+                )
+
+                # Repeat request hits temp disk cache without calling edge-tts again.
+                resp_cached = self.client.get(
+                    "/api/texts/audio/",
+                    {"kind": "meaning", "lang": "en", "text": "penance / austerity"},
+                )
+                self.assertEqual(resp_cached.status_code, status.HTTP_200_OK)
+                self.assertEqual(resp_cached.content, b"ID3-mock-mp3-bytes")
+                self.assertEqual(mock_synth.call_count, 1)
+
+                # Sanskrit word strips Devanagari dandas and uses Hindi male voice.
+                resp_word = self.client.get(
+                    "/api/texts/audio/",
+                    {"kind": "word", "lang": "en", "text": "तपः॥"},
+                )
+                self.assertEqual(resp_word.status_code, status.HTTP_200_OK)
+                self.assertEqual(resp_word["X-TTS-Voice"], "hi-IN-MadhurNeural")
+                mock_synth.assert_called_with("तपः", "hi-IN-MadhurNeural", "-6%")
+
+    def test_line_audio_resolves_verse_from_database_and_validates_inputs(self) -> None:
+        collection = TextCollection.objects.create(
+            slug="gita-test",
+            name="Bhagavad Gita",
+            era_note="Epics",
+            description="Test collection",
+        )
+        VerseEntry.objects.create(
+            collection=collection,
+            verse_id="bg-2-47-test",
+            reference="Bhagavad Gita 2.47",
+            devanagari="कर्मण्येवाधिकारस्ते",
+            transliteration="karmaṇy evādhikāras te",
+            line_meaning="Your right is to action alone.",
+            line_meaning_hi="कर्म करने में ही तुम्हारा अधिकार है।",
+            context="Context",
+        )
+        with TemporaryDirectory() as tmp:
+            with (
+                patch("apps.traditions.tts.get_tts_cache_dir", return_value=Path(tmp)),
+                patch(
+                    "apps.traditions.tts.synthesize_tts_mp3",
+                    return_value=b"ID3-hi-line",
+                ) as mock_synth,
+            ):
+                resp_line = self.client.get(
+                    "/api/texts/audio/",
+                    {"kind": "line", "lang": "hi", "verse_id": "bg-2-47-test"},
+                )
+                self.assertEqual(resp_line.status_code, status.HTTP_200_OK)
+                self.assertEqual(resp_line["X-TTS-Voice"], "hi-IN-SwaraNeural")
+                mock_synth.assert_called_once_with(
+                    "कर्म करने में ही तुम्हारा अधिकार है।", "hi-IN-SwaraNeural", "-4%"
+                )
+
+                bad_kind = self.client.get("/api/texts/audio/", {"kind": "shloka", "text": "abc"})
+                self.assertEqual(bad_kind.status_code, status.HTTP_400_BAD_REQUEST)
+
+                empty_text = self.client.get("/api/texts/audio/", {"kind": "word", "text": "   "})
+                self.assertEqual(empty_text.status_code, status.HTTP_400_BAD_REQUEST)

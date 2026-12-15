@@ -1711,6 +1711,46 @@ html[lang='hi'] .site-header .nav-link {
   font-size: clamp(1.75rem, 2.7vw, 2.45rem);
 }
 
+.texts-audio-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 13px;
+  border-radius: 999px;
+  border: 1px solid rgba(232, 207, 160, 0.45);
+  background: rgba(250, 247, 242, 0.11);
+  color: #f7e6c4;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+}
+
+.texts-audio-btn:hover {
+  background: rgba(232, 207, 160, 0.22);
+  border-color: #e8cfa0;
+}
+
+.texts-audio-btn--sm {
+  padding: 4px 10px;
+  font-size: 0.76rem;
+}
+
+.texts-audio-btn--subtle {
+  padding: 4px 10px;
+  font-size: 0.74rem;
+  border-color: rgba(250, 247, 242, 0.24);
+  background: rgba(250, 247, 242, 0.06);
+  color: rgba(250, 247, 242, 0.84);
+}
+
+.texts-audio-btn--playing {
+  background: rgba(212, 107, 30, 0.34);
+  border-color: #f5b971;
+  color: #ffffff;
+}
+
 .traditions-detail-body {
   padding: 24px 28px 28px;
 }

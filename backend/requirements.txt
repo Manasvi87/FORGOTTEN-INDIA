@@ -7,3 +7,4 @@ PyYAML>=6.0
 gunicorn>=23.0
 whitenoise>=6.8
 dj-database-url>=2.3
+edge-tts>=7.0

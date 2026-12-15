@@ -1,0 +1,9 @@
+{
+  "version": 2,
+  "format": "wav",
+  "verses": {
+    "vr-1-1-1": "/audio/shlokas/79b1b5651b0b.wav",
+    "bg-2-47": "/audio/shlokas/1ed20d90b4d6.wav"
+  },
+  "words": {}
+}
