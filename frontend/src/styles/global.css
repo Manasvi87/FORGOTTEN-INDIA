@@ -27,8 +27,29 @@ a {
   text-decoration: none;
 }
 
+/* Compensate for Noto Serif Devanagari's smaller optical x-height so Hindi body & UI text read effortlessly */
+html[lang='hi'] {
+  font-size: 18px;
+}
+
 .devanagari-text {
   font-family: var(--font-devanagari);
+}
+
+html[lang='hi'] .display-heading {
+  line-height: 1.24;
+}
+
+html[lang='hi'] .section-heading {
+  line-height: 1.26;
+}
+
+html[lang='hi'] .site-header .brand-wordmark {
+  font-size: 1.42rem;
+}
+
+html[lang='hi'] .site-header .nav-link {
+  font-size: 0.9rem;
 }
 
 .app-shell {
@@ -1687,7 +1708,7 @@ a {
 }
 
 .texts-verse-devanagari {
-  font-size: clamp(1.45rem, 2.3vw, 2.2rem);
+  font-size: clamp(1.75rem, 2.7vw, 2.45rem);
 }
 
 .traditions-detail-body {
@@ -2402,7 +2423,7 @@ a {
   }
 
   .texts-verse-devanagari {
-    font-size: clamp(1.32rem, 5.4vw, 1.85rem);
+    font-size: clamp(1.5rem, 5.8vw, 2.05rem);
   }
 
   .claim-citation {
