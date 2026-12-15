@@ -19,7 +19,7 @@ jobs:
   sync-shlokas:
     name: Generate & Upload Missing Sanskrit Chants & Words
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 300
 
     steps:
       - name: Check Neon S3 Secrets
@@ -84,6 +84,7 @@ jobs:
         run: |
           python scripts/generate_sanskrit_audio.py \
             --device cpu \
+            --nfe 16 \
             --upload-neon \
             --word-engine cowchant \
             --skip-meanings
