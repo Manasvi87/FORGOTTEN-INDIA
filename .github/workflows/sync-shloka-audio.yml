@@ -17,9 +17,9 @@ concurrency:
 
 jobs:
   sync-shlokas:
-    name: Generate & Upload Missing Shloka Chants
+    name: Generate & Upload Missing Sanskrit Chants & Words
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
 
     steps:
       - name: Check Neon S3 Secrets
@@ -40,7 +40,7 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Check missing shlokas against Neon Storage
+      - name: Check missing shlokas & Sanskrit words against Neon Storage
         id: check
         env:
           AWS_ACCESS_KEY_ID: ${{ secrets.NEON_AWS_ACCESS_KEY_ID }}
@@ -54,11 +54,11 @@ jobs:
             --dry-run \
             --count-only \
             --shloka-engine cowchant \
-            --word-engine skip \
+            --word-engine cowchant \
             --skip-meanings \
             --format wav)
           echo "pending_count=$pending" >> "$GITHUB_OUTPUT"
-          echo "Missing verses to synthesize: $pending"
+          echo "Missing verses + words to synthesize: $pending"
 
       - name: Cache CowChant / Hugging Face weights
         if: steps.check.outputs.pending_count != '0'
@@ -74,7 +74,7 @@ jobs:
           sudo apt-get install -y -qq --no-install-recommends ffmpeg
           pip install --quiet cowchant
 
-      - name: Generate missing shlokas & upload to Neon Storage
+      - name: Generate missing shlokas + Sanskrit words & upload to Neon Storage
         if: steps.check.outputs.pending_count != '0'
         env:
           AWS_ACCESS_KEY_ID: ${{ secrets.NEON_AWS_ACCESS_KEY_ID }}
@@ -85,5 +85,5 @@ jobs:
           python scripts/generate_sanskrit_audio.py \
             --device cpu \
             --upload-neon \
-            --word-engine skip \
+            --word-engine cowchant \
             --skip-meanings

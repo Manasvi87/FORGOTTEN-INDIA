@@ -231,7 +231,7 @@ export function playWordAndMeaning(
     if (token === playbackToken) onStateChange(null);
   };
 
-  const wordText = cleanWordKey(gloss.word);
+  const wordText = cleanWordKey(gloss.wordDevanagari || gloss.word);
   const meaningText = cleanSpeechText(gloss.meaning);
 
   const wordUrls = [

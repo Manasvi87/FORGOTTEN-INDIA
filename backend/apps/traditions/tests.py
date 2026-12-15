@@ -367,14 +367,32 @@ class TextsAudioViewTests(APITestCase):
                 self.assertEqual(resp_cached.content, b"ID3-mock-mp3-bytes")
                 self.assertEqual(mock_synth.call_count, 1)
 
-                # Sanskrit word strips Devanagari dandas and uses Hindi male voice.
-                resp_word = self.client.get(
-                    "/api/texts/audio/",
-                    {"kind": "word", "lang": "en", "text": "तपः॥"},
-                )
-                self.assertEqual(resp_word.status_code, status.HTTP_200_OK)
-                self.assertEqual(resp_word["X-TTS-Voice"], "hi-IN-MadhurNeural")
-                mock_synth.assert_called_with("तपः", "hi-IN-MadhurNeural", "-6%")
+                # Sanskrit word falls back cleanly to Hindi neural voice when not yet in storage.
+                with patch(
+                    "apps.traditions.tts.fetch_public_storage_object",
+                    return_value=None,
+                ):
+                    resp_word = self.client.get(
+                        "/api/texts/audio/",
+                        {"kind": "word", "lang": "en", "text": "तपः॥"},
+                    )
+                    self.assertEqual(resp_word.status_code, status.HTTP_200_OK)
+                    self.assertEqual(resp_word["X-TTS-Voice"], "hi-IN-MadhurNeural")
+                    mock_synth.assert_called_with("तपः", "hi-IN-MadhurNeural", "-6%")
+
+                # Uploaded Vagdhenu word clip takes precedence over edge-tts.
+                with patch(
+                    "apps.traditions.tts.fetch_public_storage_object",
+                    side_effect=[b"ID3-vagdhenu-word"],
+                ) as mock_word_fetch:
+                    resp_vagdhenu_word = self.client.get(
+                        "/api/texts/audio/",
+                        {"kind": "word", "lang": "en", "text": "वाग्विदाम्"},
+                    )
+                    self.assertEqual(resp_vagdhenu_word.status_code, status.HTTP_200_OK)
+                    self.assertEqual(resp_vagdhenu_word["X-TTS-Voice"], "vagdhenu")
+                    self.assertEqual(resp_vagdhenu_word.content, b"ID3-vagdhenu-word")
+                    self.assertIn("/words/", mock_word_fetch.call_args.args[0])
 
     def test_line_audio_resolves_verse_from_database_and_validates_inputs(self) -> None:
         collection = TextCollection.objects.create(

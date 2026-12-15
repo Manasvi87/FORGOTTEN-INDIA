@@ -24,9 +24,10 @@ TtsKind = Literal["word", "meaning", "line", "shloka"]
 CACHE_VERSION = "v1"
 MAX_TEXT_LENGTH = 450
 MAX_SHLOKA_LENGTH = 1500
-DEFAULT_SHLOKA_AUDIO_BASE_URL = (
-    "https://br-divine-lab-bio28xlg.storage.c-5.ap-southeast-1.aws.neon.tech/audio/shlokas"
+DEFAULT_AUDIO_BUCKET_URL = (
+    "https://br-divine-lab-bio28xlg.storage.c-5.ap-southeast-1.aws.neon.tech/audio"
 )
+DEFAULT_SHLOKA_AUDIO_BASE_URL = f"{DEFAULT_AUDIO_BUCKET_URL}/shlokas"
 
 VOICE_SPECS: dict[tuple[str, str], tuple[str, str]] = {
     ("word", "en"): ("hi-IN-MadhurNeural", "-6%"),
@@ -61,6 +62,17 @@ def get_shloka_audio_base_url() -> str:
     """Return the public object-storage base URL for pre-generated Sanskrit shlokas."""
     configured = (os.environ.get("SHLOKA_AUDIO_BASE_URL") or "").strip().rstrip("/")
     return configured or DEFAULT_SHLOKA_AUDIO_BASE_URL
+
+
+def get_word_audio_base_url() -> str:
+    """Return the public object-storage base URL for pre-generated Vagdhenu word clips."""
+    configured = (os.environ.get("WORD_AUDIO_BASE_URL") or "").strip().rstrip("/")
+    if configured:
+        return configured
+    shloka_base = get_shloka_audio_base_url()
+    if shloka_base.endswith("/shlokas"):
+        return f"{shloka_base[:-len('/shlokas')]}/words"
+    return f"{DEFAULT_AUDIO_BUCKET_URL}/words"
 
 
 def normalize_shloka_key(text: str) -> str:
@@ -232,30 +244,52 @@ def fetch_public_storage_object(url: str) -> bytes | None:
     return None
 
 
-def get_shloka_audio_from_storage(devanagari: str) -> tuple[bytes, str]:
-    """Return `(audio_bytes, content_type)` for a pre-generated Vagdhenu shloka clip."""
-    digest = shloka_hash(devanagari)
-    shloka_cache_dir = get_tts_cache_dir() / "shlokas"
-    shloka_cache_dir.mkdir(parents=True, exist_ok=True)
+def _get_pregenerated_clip_from_storage(
+    text: str, *, subfolder: str, base_url: str
+) -> tuple[bytes, str] | None:
+    """Fetch and cache a pre-generated `.mp3` or `.wav` clip by canonical hash."""
+    digest = shloka_hash(text)
+    cache_dir = get_tts_cache_dir() / subfolder
+    cache_dir.mkdir(parents=True, exist_ok=True)
 
     candidates = (
         ("mp3", "audio/mpeg"),
         ("wav", "audio/wav"),
     )
     for ext, content_type in candidates:
-        cached = shloka_cache_dir / f"{digest}.{ext}"
+        cached = cache_dir / f"{digest}.{ext}"
         if cached.is_file() and cached.stat().st_size > 0:
             return cached.read_bytes(), content_type
 
-    base_url = get_shloka_audio_base_url()
+    root_url = base_url.rstrip("/")
     for ext, content_type in candidates:
-        remote_url = f"{base_url}/{digest}.{ext}"
+        remote_url = f"{root_url}/{digest}.{ext}"
         data = fetch_public_storage_object(remote_url)
         if data:
-            cached = shloka_cache_dir / f"{digest}.{ext}"
+            cached = cache_dir / f"{digest}.{ext}"
             tmp_path = cached.with_suffix(".tmp")
             tmp_path.write_bytes(data)
             tmp_path.replace(cached)
             return data, content_type
+    return None
 
-    raise ShlokaAudioNotFoundError(f"Shloka clip not yet uploaded for key {digest}.")
+
+def get_word_audio_from_storage(word_text: str) -> tuple[bytes, str] | None:
+    """Return `(audio_bytes, content_type)` for a pre-generated Vagdhenu Sanskrit word if uploaded."""
+    cleaned = sanitize_tts_text(word_text, "word")
+    return _get_pregenerated_clip_from_storage(
+        cleaned, subfolder="words", base_url=get_word_audio_base_url()
+    )
+
+
+def get_shloka_audio_from_storage(devanagari: str) -> tuple[bytes, str]:
+    """Return `(audio_bytes, content_type)` for a pre-generated Vagdhenu shloka clip."""
+    hit = _get_pregenerated_clip_from_storage(
+        devanagari, subfolder="shlokas", base_url=get_shloka_audio_base_url()
+    )
+    if hit is not None:
+        return hit
+
+    raise ShlokaAudioNotFoundError(
+        f"Shloka clip not yet uploaded for key {shloka_hash(devanagari)}."
+    )

@@ -20,6 +20,7 @@ from .tts import (
     TtsSynthesisError,
     get_or_create_tts_mp3,
     get_shloka_audio_from_storage,
+    get_word_audio_from_storage,
 )
 
 
@@ -140,6 +141,18 @@ class TextsAudioView(APIView):
             response["Cache-Control"] = "public, max-age=31536000, immutable"
             response["X-TTS-Voice"] = "vagdhenu"
             return response
+
+        if kind == "word":
+            try:
+                stored_word = get_word_audio_from_storage(text)
+            except TtsInputError as exc:
+                return Response({"detail": str(exc)}, status=status.HTTP_400_BAD_REQUEST)
+            if stored_word is not None:
+                audio_bytes, content_type = stored_word
+                response = HttpResponse(audio_bytes, content_type=content_type)
+                response["Cache-Control"] = "public, max-age=31536000, immutable"
+                response["X-TTS-Voice"] = "vagdhenu"
+                return response
 
         if kind == "line" and verse_id:
             verse = VerseEntry.objects.filter(verse_id=verse_id).first()

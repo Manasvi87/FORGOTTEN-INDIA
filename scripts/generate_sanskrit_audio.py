@@ -17,6 +17,7 @@ import asyncio
 import csv
 import hashlib
 import http.client
+import inspect
 import json
 import os
 import re
@@ -177,7 +178,9 @@ def collect_content_audio_items(
 
 DEFAULT_NEON_BUCKET = "audio"
 DEFAULT_NEON_S3_ENDPOINT = "https://br-divine-lab-bio28xlg.storage.c-5.ap-southeast-1.aws.neon.tech"
-DEFAULT_NEON_PUBLIC_SHLOKA_BASE = f"{DEFAULT_NEON_S3_ENDPOINT}/{DEFAULT_NEON_BUCKET}/shlokas"
+DEFAULT_NEON_PUBLIC_BASE = f"{DEFAULT_NEON_S3_ENDPOINT}/{DEFAULT_NEON_BUCKET}"
+DEFAULT_NEON_PUBLIC_SHLOKA_BASE = f"{DEFAULT_NEON_PUBLIC_BASE}/shlokas"
+DEFAULT_NEON_PUBLIC_WORD_BASE = f"{DEFAULT_NEON_PUBLIC_BASE}/words"
 
 
 def _resolve_ffmpeg() -> str | None:
@@ -269,11 +272,11 @@ def _create_neon_s3_client(endpoint: str):
     )
 
 
-def _list_neon_uploaded_stems(s3_client, bucket: str) -> set[str]:
+def _list_neon_uploaded_stems(s3_client, bucket: str, prefix: str = "shlokas/") -> set[str]:
     stems: set[str] = set()
     if s3_client is not None:
         paginator = s3_client.get_paginator("list_objects_v2")
-        for page in paginator.paginate(Bucket=bucket, Prefix="shlokas/"):
+        for page in paginator.paginate(Bucket=bucket, Prefix=prefix):
             for obj in page.get("Contents") or []:
                 key = obj.get("Key", "")
                 if "/" in key:
@@ -281,8 +284,10 @@ def _list_neon_uploaded_stems(s3_client, bucket: str) -> set[str]:
     return stems
 
 
-def _upload_shloka_to_neon(file_path: Path, bucket: str, s3_client) -> None:
-    object_key = f"shlokas/{file_path.name}"
+def _upload_audio_to_neon(
+    file_path: Path, bucket: str, s3_client, *, folder: str = "shlokas"
+) -> None:
+    object_key = f"{folder}/{file_path.name}"
     content_type = "audio/mpeg" if file_path.suffix == ".mp3" else "audio/wav"
     if s3_client is not None:
         s3_client.upload_file(
@@ -498,8 +503,14 @@ def main() -> None:
     parser.add_argument("--out-dir", type=Path, default=AUDIO_OUT_DIR)
     parser.add_argument("--device", default="cpu", choices=["cpu", "cuda", "mps"])
     parser.add_argument("--meter", default="auto", help="CowChant meter (default: auto)")
+    parser.add_argument(
+        "--nfe",
+        type=int,
+        default=16,
+        help="CowChant diffusion steps (default: 16; higher = slower).",
+    )
     parser.add_argument("--shloka-engine", default="cowchant", choices=["cowchant", "skip"])
-    parser.add_argument("--word-engine", default="edge", choices=["edge", "mms", "cowchant", "skip"])
+    parser.add_argument("--word-engine", default="cowchant", choices=["cowchant", "edge", "mms", "skip"])
     parser.add_argument(
         "--include-meanings",
         action="store_true",
@@ -551,31 +562,44 @@ def main() -> None:
     verses, words, lines_by_lang, meanings = collect_content_audio_items(args.content_dir)
     s3_client = _create_neon_s3_client(args.neon_s3_endpoint) if args.upload_neon else None
     neon_uploaded_stems: set[str] = (
-        _list_neon_uploaded_stems(s3_client, args.neon_bucket) if args.upload_neon else set()
+        _list_neon_uploaded_stems(s3_client, args.neon_bucket, "shlokas/")
+        if args.upload_neon
+        else set()
+    )
+    neon_uploaded_word_stems: set[str] = (
+        _list_neon_uploaded_stems(s3_client, args.neon_bucket, "words/")
+        if args.upload_neon
+        else set()
     )
 
     if args.upload_neon and not args.keep_local_shlokas:
         shloka_stage = Path(tempfile.gettempdir()) / "forgotten_india_shloka_stage"
         shloka_stage.mkdir(parents=True, exist_ok=True)
         shlokas_dir = shloka_stage
+        word_stage = Path(tempfile.gettempdir()) / "forgotten_india_word_stage"
+        word_stage.mkdir(parents=True, exist_ok=True)
+        words_dir = word_stage
     else:
         shlokas_dir = args.out_dir / "shlokas"
+        words_dir = args.out_dir / "words"
 
     local_shlokas_dir = args.out_dir / "shlokas"
-    words_dir = args.out_dir / "words"
+    local_words_dir = args.out_dir / "words"
 
-    def is_shloka_done(v: dict) -> bool:
-        if _find_existing_clip(local_shlokas_dir, v["hash"]) is not None:
+    def is_item_done(
+        stem: str, local_dir: Path, stage_dir: Path, uploaded_stems: set[str], public_base: str
+    ) -> bool:
+        if _find_existing_clip(local_dir, stem) is not None:
             return True
-        if _find_existing_clip(shlokas_dir, v["hash"]) is not None:
+        if _find_existing_clip(stage_dir, stem) is not None:
             return True
         if args.upload_neon:
-            if v["hash"] in neon_uploaded_stems:
+            if stem in uploaded_stems:
                 return True
             if s3_client is None:
-                base = args.neon_public_shloka_base.rstrip("/")
-                if _remote_head_exists(f"{base}/{v['hash']}.mp3") or _remote_head_exists(
-                    f"{base}/{v['hash']}.wav"
+                base = public_base.rstrip("/")
+                if _remote_head_exists(f"{base}/{stem}.mp3") or _remote_head_exists(
+                    f"{base}/{stem}.wav"
                 ):
                     return True
         return False
@@ -583,12 +607,37 @@ def main() -> None:
     pending_verses = (
         []
         if args.shloka_engine == "skip"
-        else [v for v in verses if not is_shloka_done(v)]
+        else [
+            v
+            for v in verses
+            if not is_item_done(
+                v["hash"],
+                local_shlokas_dir,
+                shlokas_dir,
+                neon_uploaded_stems,
+                args.neon_public_shloka_base,
+            )
+        ]
+    )
+    word_public_base = (
+        f"{args.neon_public_shloka_base.rstrip('/')[:-len('/shlokas')]}/words"
+        if args.neon_public_shloka_base.rstrip("/").endswith("/shlokas")
+        else DEFAULT_NEON_PUBLIC_WORD_BASE
     )
     pending_words = (
         []
         if args.word_engine == "skip"
-        else [w for w in words if _find_existing_clip(words_dir, w["hash"]) is None]
+        else [
+            w
+            for w in words
+            if not is_item_done(
+                w["hash"],
+                local_words_dir,
+                words_dir,
+                neon_uploaded_word_stems,
+                word_public_base,
+            )
+        ]
     )
 
     generate_meanings = args.include_meanings and not args.skip_meanings
@@ -617,7 +666,7 @@ def main() -> None:
                     )
 
     if args.count_only:
-        print(len(pending_verses))
+        print(len(pending_verses) + len(pending_words))
         return
 
     print(
@@ -645,28 +694,37 @@ def main() -> None:
     if args.dry_run:
         return
 
-    if pending_verses:
-        try:
-            from cowchant.engine import CowChant
-        except ImportError as exc:
-            raise SystemExit(
-                "Missing `cowchant` package. Install it in your Python/Colab env (`pip install cowchant`) "
-                "or pass `--shloka-engine skip`."
-            ) from exc
+    cowchant_engine = None
 
-        engine = CowChant(device=args.device)
+    def get_cowchant_engine():
+        nonlocal cowchant_engine
+        if cowchant_engine is None:
+            try:
+                from cowchant.engine import CowChant
+            except ImportError as exc:
+                raise SystemExit(
+                    "Missing `cowchant` package. Install it in your Python/Colab env (`pip install cowchant`) "
+                    "or pass `--shloka-engine skip`."
+                ) from exc
+            cowchant_engine = CowChant(device=args.device)
+        return cowchant_engine
+
+    if pending_verses:
+        engine = get_cowchant_engine()
+        chant_params = inspect.signature(engine.chant).parameters
         for idx, v in enumerate(pending_verses, start=1):
             out_file = shlokas_dir / f"{v['hash']}.{fmt}"
-            kwargs = {} if args.meter == "auto" else {"meter": args.meter}
+            kwargs: dict = {} if args.meter == "auto" else {"meter": args.meter}
+            if "nfe" in chant_params and args.nfe:
+                kwargs["nfe"] = args.nfe
             sr, audio = engine.chant(v["devanagari"], **kwargs)
             _save_audio_array(audio, sr, out_file, fmt=fmt, bitrate=args.bitrate)
             if args.upload_neon:
-                _upload_shloka_to_neon(out_file, args.neon_bucket, s3_client)
+                _upload_audio_to_neon(out_file, args.neon_bucket, s3_client, folder="shlokas")
             if idx % 10 == 0 or idx == len(pending_verses):
                 print(f"  Synthesized verses: {idx}/{len(pending_verses)}")
 
     if args.upload_neon:
-        # Also upload any existing local shloka clips missing from Neon Storage.
         for v in verses:
             if v["hash"] in neon_uploaded_stems:
                 continue
@@ -674,7 +732,7 @@ def main() -> None:
                 shlokas_dir, v["hash"]
             )
             if hit is not None:
-                _upload_shloka_to_neon(hit, args.neon_bucket, s3_client)
+                _upload_audio_to_neon(hit, args.neon_bucket, s3_client, folder="shlokas")
                 neon_uploaded_stems.add(v["hash"])
 
     if pending_words:
@@ -701,15 +759,28 @@ def main() -> None:
                 if idx % 25 == 0 or idx == len(pending_words):
                     print(f"  Synthesized words: {idx}/{len(pending_words)}")
         else:
-            from cowchant.engine import CowChant
-
-            engine = CowChant(device=args.device)
+            engine = get_cowchant_engine()
+            chant_params = inspect.signature(engine.chant).parameters
+            word_kwargs: dict = {"nfe": args.nfe} if ("nfe" in chant_params and args.nfe) else {}
             for idx, w in enumerate(pending_words, start=1):
                 out_file = words_dir / f"{w['hash']}.{fmt}"
-                sr, audio = engine.chant(w["tts_text"])
+                sr, audio = engine.chant(w["tts_text"], **word_kwargs)
                 _save_audio_array(audio, sr, out_file, fmt=fmt, bitrate=args.bitrate)
+                if args.upload_neon:
+                    _upload_audio_to_neon(out_file, args.neon_bucket, s3_client, folder="words")
                 if idx % 25 == 0 or idx == len(pending_words):
                     print(f"  Synthesized words: {idx}/{len(pending_words)}")
+
+    if args.upload_neon:
+        for w in words:
+            if w["hash"] in neon_uploaded_word_stems:
+                continue
+            hit = _find_existing_clip(local_words_dir, w["hash"]) or _find_existing_clip(
+                words_dir, w["hash"]
+            )
+            if hit is not None:
+                _upload_audio_to_neon(hit, args.neon_bucket, s3_client, folder="words")
+                neon_uploaded_word_stems.add(w["hash"])
 
     if edge_jobs:
         asyncio.run(_run_edge_tts_batch(edge_jobs, "EN/HI meaning clips (edge-tts)"))
@@ -718,7 +789,12 @@ def main() -> None:
         removed = prune_orphans(args.out_dir, verses, words, lines_by_lang, meanings)
         print(f"Pruned {removed} orphaned audio file(s).")
 
-    if args.upload_neon and not args.keep_local_shlokas and args.word_engine == "skip" and not generate_meanings:
+    if (
+        args.upload_neon
+        and not args.keep_local_shlokas
+        and args.word_engine in ("cowchant", "skip")
+        and not generate_meanings
+    ):
         print("Neon Object Storage sync complete (skipped local manifest.json rewrite).")
         return
 
