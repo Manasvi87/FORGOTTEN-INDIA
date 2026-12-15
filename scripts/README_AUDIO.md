@@ -1,24 +1,35 @@
-# Ancient Texts Audio Pipeline (Zero Ongoing API Cost)
+# Ancient Texts Audio Architecture (Zero Git Bloat, Server-Backed)
 
 How the audio system works:
-1. **Top Shloka Speaker:** Plays authentic Vāgdhenu Sanskrit chanting (`cowchant` / `hemanth/sanskrit-tts-web`) from `frontend/public/audio/shlokas/`.
-2. **Word-by-Word & Bottom Line Meaning Speakers:** Plays warm Indian neural MP3 clips generated via free `edge-tts` (`hi-IN-MadhurNeural` for Sanskrit words, `en-IN-NeerjaNeural` for English meanings, `hi-IN-SwaraNeural` for Hindi meanings), with automatic browser speech fallback only if a brand-new verse hasn't been generated yet.
+1. **Top Shloka Speaker (`Listen (Sanskrit)`):** Plays classical Chandas-aware **Vāgdhenu** chanting (`cowchant`) served through `GET /api/texts/audio/?kind=shloka` from **Neon Object Storage** (`audio` bucket, `public_read`, proxied via `/audio-cdn/` on Vercel and cached in temp disk on Django).
+2. **Word-by-Word & Bottom Line Meaning Speakers:** Synthesized live on demand by Django via free neural **`edge-tts`** (`hi-IN-MadhurNeural` for isolated Sanskrit words, `en-IN-NeerjaNeural` for English meanings, `hi-IN-SwaraNeural` for Hindi meanings) and cached on disk.
 
-## Daily Workflow After Appending New Shlokas
-Whenever you append new verses to `content/texts/*.yaml` (or CSV):
+## Automatic GitHub Sync (Zero Manual Work After Initial Bulk Run)
+Whenever you push changes under `content/texts/*.yaml` or `content/texts/*.csv` to `main`, `.github/workflows/sync-shloka-audio.yml` automatically synthesizes any **missing** shlokas and uploads them to Neon Object Storage.
+
+**One-time GitHub Secrets setup** (`Repository -> Settings -> Secrets and variables -> Actions`):
+- `NEON_AWS_ACCESS_KEY_ID`
+- `NEON_AWS_SECRET_ACCESS_KEY`
+
+*(Run `neon env pull` once locally to copy `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY` from `.env.local`.)*
+
+## Initial Bulk Upload on Google Colab T4 GPU (Recommended for 300+ Verses)
+Before relying on automatic daily GitHub sync, run the first large batch once on a free Google Colab T4 GPU:
 
 ```bash
-# Preview how many NEW verses, words, and EN/HI meaning clips are missing
-python scripts/generate_sanskrit_audio.py --dry-run
-
-# Fast Windows run for ALL new Sanskrit words + English & Hindi meanings (only needs edge-tts + pyyaml, ~2 MB!)
-pip install edge-tts pyyaml
-python scripts/generate_sanskrit_audio.py --shloka-engine skip --word-engine edge
-
-# Full shloka chanting generation (recommended on Google Colab T4 GPU with cowchant + ffmpeg)
-pip install cowchant edge-tts pyyaml
-python scripts/generate_sanskrit_audio.py --device cuda
+!git clone https://github.com/Manasvi87/FORGOTTEN-INDIA.git repo
+%cd repo
+!pip install cowchant pyyaml boto3 imageio-ffmpeg
 ```
 
-- Already-generated clips are skipped automatically by content hash (`sha1[:12]`), so daily appends only generate the newly added verses and new unique words.
-- Generated files stay tiny (~25 KB per shloka MP3, ~10–18 KB per EN/HI meaning MP3).
+```python
+import os
+os.environ["AWS_ACCESS_KEY_ID"] = "..."
+os.environ["AWS_SECRET_ACCESS_KEY"] = "..."
+os.environ["AWS_ENDPOINT_URL_S3"] = "https://br-divine-lab-bio28xlg.storage.c-5.ap-southeast-1.aws.neon.tech"
+os.environ["AWS_REGION"] = "ap-southeast-1"
+```
+
+```bash
+!python scripts/generate_sanskrit_audio.py --device cuda --upload-neon --word-engine skip --skip-meanings
+```

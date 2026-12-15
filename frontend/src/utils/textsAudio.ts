@@ -1,7 +1,6 @@
 import { API_BASE_URL } from '../api/client';
 import type { VerseEntry, WordGloss } from '../data/texts';
 import type { SiteLanguage } from '../i18n/LanguageContext';
-import { synthesizeVerseWavUrl, type VagdhenuProgress } from './vagdhenuBrowser';
 
 export interface AudioManifest {
   version: number;
@@ -24,12 +23,11 @@ export type AudioPlaybackTarget =
   | { kind: 'line'; id: string }
   | null;
 
-export interface PlayVerseOptions {
-  mode?: 'auto' | 'quick' | 'vagdhenu';
-  onProgress?: (status: VagdhenuProgress | null) => void;
-}
-
 const MANIFEST_URL = '/audio/manifest.json';
+
+let manifestPromise: Promise<AudioManifest | null> | null = null;
+let activeAudioEl: HTMLAudioElement | null = null;
+let playbackToken = 0;
 
 function resolveManifestAudioUrl(relPath: string | undefined): string | undefined {
   if (!relPath) return undefined;
@@ -38,20 +36,14 @@ function resolveManifestAudioUrl(relPath: string | undefined): string | undefine
     : `/audio/${relPath}`;
 }
 
-let manifestPromise: Promise<AudioManifest | null> | null = null;
-let activeAudioEl: HTMLAudioElement | null = null;
-let playbackToken = 0;
-
 function pickPreferredVoice(
   voices: SpeechSynthesisVoice[],
-  lang: SiteLanguage | 'sanskrit'
+  lang: SiteLanguage
 ): SpeechSynthesisVoice | null {
   if (!voices.length) return null;
 
   const preferredCodes =
-    lang === 'sanskrit' || lang === 'hi'
-      ? ['sa-in', 'hi-in', 'en-in']
-      : ['en-in', 'en-gb', 'en-us'];
+    lang === 'hi' ? ['hi-in', 'en-in'] : ['en-in', 'en-gb', 'en-us'];
 
   for (const code of preferredCodes) {
     const match = voices.find((v) => v.lang.toLowerCase().startsWith(code));
@@ -71,17 +63,22 @@ export function cleanSpeechText(text: string): string {
 }
 
 export function buildTextAudioUrl(
-  kind: 'word' | 'meaning' | 'line',
+  kind: 'word' | 'meaning' | 'line' | 'shloka',
   lang: SiteLanguage,
   text: string,
   verseId?: string
 ): string {
+  const limit = kind === 'shloka' ? 1400 : 450;
+  const trimmed =
+    kind === 'shloka'
+      ? text.replace(/\s+/g, ' ').trim().slice(0, limit)
+      : cleanSpeechText(text).slice(0, limit);
   const params = new URLSearchParams({
     kind,
     lang,
-    text: cleanSpeechText(text).slice(0, 450),
+    text: trimmed,
   });
-  if (kind === 'line' && verseId) {
+  if ((kind === 'line' || kind === 'shloka') && verseId) {
     params.set('verse_id', verseId);
   }
   return `${API_BASE_URL}/api/texts/audio/?${params.toString()}`;
@@ -112,7 +109,7 @@ export function stopTextsAudio(): void {
 
 function speakWithBrowserTts(
   text: string,
-  lang: SiteLanguage | 'sanskrit',
+  lang: SiteLanguage,
   token: number,
   onDone: () => void
 ): void {
@@ -134,7 +131,7 @@ function speakWithBrowserTts(
   const synth = window.speechSynthesis;
   const utterance = new SpeechSynthesisUtterance(clean);
   utterance.lang = lang === 'en' ? 'en-IN' : 'hi-IN';
-  utterance.rate = lang === 'sanskrit' ? 0.84 : 0.92;
+  utterance.rate = 0.92;
   const preferredVoice = pickPreferredVoice(synth.getVoices(), lang);
   if (preferredVoice) {
     utterance.voice = preferredVoice;
@@ -194,63 +191,28 @@ export function playVerseSanskrit(
   verse: VerseEntry,
   manifest: AudioManifest | null,
   onStateChange: (target: AudioPlaybackTarget) => void,
-  options?: PlayVerseOptions
+  onUnavailable?: () => void
 ): void {
   stopTextsAudio();
   const token = playbackToken;
   const target: AudioPlaybackTarget = { kind: 'verse', id: verse.id };
   const finish = () => {
-    options?.onProgress?.(null);
     if (token === playbackToken) onStateChange(null);
   };
 
   onStateChange(target);
 
+  const serverUrl = buildTextAudioUrl('shloka', 'hi', verse.devanagari, verse.id);
   const staticUrl = resolveManifestAudioUrl(manifest?.verses?.[verse.id]);
-  if (staticUrl) {
-    playAudioWithFallback([staticUrl], token, finish, () =>
-      speakWithBrowserTts(verse.devanagari, 'sanskrit', token, finish)
-    );
-    return;
-  }
 
-  if (options?.mode === 'quick') {
-    const quickUrl = buildTextAudioUrl('word', 'hi', verse.devanagari);
-    playAudioWithFallback([quickUrl], token, finish, () =>
-      speakWithBrowserTts(verse.devanagari, 'sanskrit', token, finish)
-    );
-    return;
-  }
-
-  options?.onProgress?.({
-    stage: 'loading',
-    message: 'Preparing Sanskrit chant...',
-    progress: 0,
-  });
-
-  synthesizeVerseWavUrl(verse.devanagari, (st) => {
+  // Play pre-generated Vagdhenu chant from server/Neon storage or local static fallback only.
+  const urls = staticUrl ? [staticUrl, serverUrl] : [serverUrl];
+  playAudioWithFallback(urls, token, finish, () => {
     if (token === playbackToken) {
-      options?.onProgress?.(st);
+      onStateChange(null);
+      onUnavailable?.();
     }
-  })
-    .then((blobUrl) => {
-      if (token !== playbackToken) return;
-      options?.onProgress?.(null);
-      playSingleAudioUrl(blobUrl, token, finish, () => {
-        const fallbackUrl = buildTextAudioUrl('word', 'hi', verse.devanagari);
-        playAudioWithFallback([fallbackUrl], token, finish, () =>
-          speakWithBrowserTts(verse.devanagari, 'sanskrit', token, finish)
-        );
-      });
-    })
-    .catch(() => {
-      if (token !== playbackToken) return;
-      options?.onProgress?.(null);
-      const fallbackUrl = buildTextAudioUrl('word', 'hi', verse.devanagari);
-      playAudioWithFallback([fallbackUrl], token, finish, () =>
-        speakWithBrowserTts(verse.devanagari, 'sanskrit', token, finish)
-      );
-    });
+  });
 }
 
 export function playWordAndMeaning(
@@ -293,7 +255,7 @@ export function playWordAndMeaning(
   };
 
   playAudioWithFallback(wordUrls, token, playMeaningPart, () =>
-    speakWithBrowserTts(wordText, 'sanskrit', token, playMeaningPart)
+    speakWithBrowserTts(wordText, 'hi', token, playMeaningPart)
   );
 }
 

@@ -1,22 +1,32 @@
-"""On-demand neural TTS synthesis and disk cache for Ancient Texts word/meaning audio."""
+"""On-demand audio resolution and disk cache for Ancient Texts shlokas, words, and meanings."""
 
 from __future__ import annotations
 
 import asyncio
 from concurrent.futures import ThreadPoolExecutor
 import hashlib
+import http.client
+import json
 import logging
+import os
 from pathlib import Path
 import re
+import socket
+import ssl
 import tempfile
 from typing import Literal
+from urllib.parse import urlparse
 
 logger = logging.getLogger(__name__)
 
-TtsKind = Literal["word", "meaning", "line"]
+TtsKind = Literal["word", "meaning", "line", "shloka"]
 
 CACHE_VERSION = "v1"
 MAX_TEXT_LENGTH = 450
+MAX_SHLOKA_LENGTH = 1500
+DEFAULT_SHLOKA_AUDIO_BASE_URL = (
+    "https://br-divine-lab-bio28xlg.storage.c-5.ap-southeast-1.aws.neon.tech/audio/shlokas"
+)
 
 VOICE_SPECS: dict[tuple[str, str], tuple[str, str]] = {
     ("word", "en"): ("hi-IN-MadhurNeural", "-6%"),
@@ -29,18 +39,45 @@ VOICE_SPECS: dict[tuple[str, str], tuple[str, str]] = {
 
 
 class TtsInputError(ValueError):
-    """Raised when the requested TTS payload is empty or exceeds limits."""
+    """Raised when the requested audio payload is empty or exceeds limits."""
 
 
 class TtsSynthesisError(RuntimeError):
     """Raised when edge-tts synthesis fails upstream."""
 
 
+class ShlokaAudioNotFoundError(FileNotFoundError):
+    """Raised when no pre-generated shloka clip exists in object storage yet."""
+
+
 def get_tts_cache_dir() -> Path:
-    """Return the writable temporary directory used for cached MP3 clips."""
+    """Return the writable temporary directory used for cached audio clips."""
     cache_dir = Path(tempfile.gettempdir()) / "forgotten_india_tts"
     cache_dir.mkdir(parents=True, exist_ok=True)
     return cache_dir
+
+
+def get_shloka_audio_base_url() -> str:
+    """Return the public object-storage base URL for pre-generated Sanskrit shlokas."""
+    configured = (os.environ.get("SHLOKA_AUDIO_BASE_URL") or "").strip().rstrip("/")
+    return configured or DEFAULT_SHLOKA_AUDIO_BASE_URL
+
+
+def normalize_shloka_key(text: str) -> str:
+    """Canonicalize Devanagari shloka text cleanly matching scripts/generate_sanskrit_audio.py."""
+    cleaned = re.sub(r"[।॥|]+", " ", (text or "").strip())
+    cleaned = re.sub(r"\s+", " ", cleaned)
+    return cleaned.strip().lower()
+
+
+def shloka_hash(text: str) -> str:
+    """Return the 12-character SHA-1 clip key for a Devanagari shloka."""
+    normalized = normalize_shloka_key(text)
+    if not normalized:
+        raise TtsInputError("Shloka text parameter is required.")
+    if len(normalized) > MAX_SHLOKA_LENGTH:
+        raise TtsInputError(f"Shloka exceeds {MAX_SHLOKA_LENGTH} character limit.")
+    return hashlib.sha1(normalized.encode("utf-8")).hexdigest()[:12]
 
 
 def sanitize_tts_text(text: str, kind: str) -> str:
@@ -121,3 +158,104 @@ def get_or_create_tts_mp3(*, kind: str, lang: str, text: str) -> tuple[bytes, st
     tmp_path.write_bytes(audio_bytes)
     tmp_path.replace(cache_path)
     return audio_bytes, voice
+
+
+def _resolve_doh_ipv4(hostname: str) -> str | None:
+    """Resolve an A record via Cloudflare DNS-over-HTTPS when local OS DNS fails."""
+    conn: http.client.HTTPSConnection | None = None
+    try:
+        conn = http.client.HTTPSConnection("1.1.1.1", 443, timeout=5)
+        conn.request(
+            "GET",
+            f"/dns-query?name={hostname}&type=A",
+            headers={"Accept": "application/dns-json"},
+        )
+        resp = conn.getresponse()
+        if resp.status != 200:
+            return None
+        payload = json.loads(resp.read().decode("utf-8"))
+        for ans in payload.get("Answer") or []:
+            if ans.get("type") == 1 and ans.get("data"):
+                return str(ans["data"])
+    except Exception:
+        return None
+    finally:
+        if conn is not None:
+            conn.close()
+    return None
+
+
+def _https_get_with_sni(url: str, *, connect_host: str | None = None, sni_host: str | None = None) -> tuple[int, bytes]:
+    parsed = urlparse(url)
+    hostname = parsed.hostname or ""
+    path = parsed.path + (f"?{parsed.query}" if parsed.query else "")
+    port = parsed.port or (443 if parsed.scheme == "https" else 80)
+
+    if parsed.scheme == "http":
+        conn = http.client.HTTPConnection(connect_host or hostname, port, timeout=12)
+    else:
+        context = ssl.create_default_context()
+        if connect_host and sni_host and connect_host != sni_host:
+            sock = socket.create_connection((connect_host, port), timeout=12)
+            ssock = context.wrap_socket(sock, server_hostname=sni_host)
+            conn = http.client.HTTPSConnection(hostname, port, timeout=12)
+            conn.sock = ssock
+        else:
+            conn = http.client.HTTPSConnection(hostname, port, timeout=12, context=context)
+
+    try:
+        conn.request("GET", path, headers={"Host": sni_host or hostname})
+        resp = conn.getresponse()
+        return resp.status, resp.read()
+    finally:
+        conn.close()
+
+
+def fetch_public_storage_object(url: str) -> bytes | None:
+    """Fetch an object from public storage with Cloudflare DoH fallback on local DNS errors."""
+    parsed = urlparse(url)
+    hostname = parsed.hostname or ""
+    if not hostname:
+        return None
+
+    try:
+        status_code, body = _https_get_with_sni(url)
+    except OSError as exc:
+        ip = _resolve_doh_ipv4(hostname)
+        if not ip:
+            logger.warning("Storage fetch failed for %s: %s", url, exc)
+            return None
+        status_code, body = _https_get_with_sni(url, connect_host=ip, sni_host=hostname)
+
+    if status_code == 200 and body:
+        return body
+    return None
+
+
+def get_shloka_audio_from_storage(devanagari: str) -> tuple[bytes, str]:
+    """Return `(audio_bytes, content_type)` for a pre-generated Vagdhenu shloka clip."""
+    digest = shloka_hash(devanagari)
+    shloka_cache_dir = get_tts_cache_dir() / "shlokas"
+    shloka_cache_dir.mkdir(parents=True, exist_ok=True)
+
+    candidates = (
+        ("mp3", "audio/mpeg"),
+        ("wav", "audio/wav"),
+    )
+    for ext, content_type in candidates:
+        cached = shloka_cache_dir / f"{digest}.{ext}"
+        if cached.is_file() and cached.stat().st_size > 0:
+            return cached.read_bytes(), content_type
+
+    base_url = get_shloka_audio_base_url()
+    for ext, content_type in candidates:
+        remote_url = f"{base_url}/{digest}.{ext}"
+        data = fetch_public_storage_object(remote_url)
+        if data:
+            cached = shloka_cache_dir / f"{digest}.{ext}"
+            tmp_path = cached.with_suffix(".tmp")
+            tmp_path.write_bytes(data)
+            tmp_path.replace(cached)
+            return data, content_type
+
+    raise ShlokaAudioNotFoundError(f"Shloka clip not yet uploaded for key {digest}.")

@@ -15,6 +15,10 @@
   ],
   "rewrites": [
     {
+      "source": "/audio-cdn/(.*)",
+      "destination": "https://br-divine-lab-bio28xlg.storage.c-5.ap-southeast-1.aws.neon.tech/audio/$1"
+    },
+    {
       "source": "/(.*)",
       "destination": "/index.html"
     }

@@ -30,10 +30,6 @@ import {
   playWordAndMeaning,
   stopTextsAudio,
 } from '../utils/textsAudio';
-import {
-  shouldPromptBeforeEngineDownload,
-  type VagdhenuProgress,
-} from '../utils/vagdhenuBrowser';
 
 function getShortVerseLabel(verse: VerseEntry): string {
   if (verse.verseNumber?.trim()) {
@@ -148,8 +144,7 @@ export const TextsPage: React.FC<TextsPageProps> = ({
   const [openSectionKey, setOpenSectionKey] = useState<string | null>(null);
   const [audioManifest, setAudioManifest] = useState<AudioManifest | null>(null);
   const [playingTarget, setPlayingTarget] = useState<AudioPlaybackTarget>(null);
-  const [verseAudioProgress, setVerseAudioProgress] = useState<VagdhenuProgress | null>(null);
-  const [showMobileAudioPrompt, setShowMobileAudioPrompt] = useState(false);
+  const [verseAudioUnavailable, setVerseAudioUnavailable] = useState(false);
   const [wordAudioEnabled, setWordAudioEnabled] = useState(true);
 
   useEffect(() => {
@@ -168,8 +163,7 @@ export const TextsPage: React.FC<TextsPageProps> = ({
   useEffect(() => {
     stopTextsAudio();
     setPlayingTarget(null);
-    setVerseAudioProgress(null);
-    setShowMobileAudioPrompt(false);
+    setVerseAudioUnavailable(false);
   }, [activeVerse?.id, lang, isReaderOpen]);
 
   const activeWordKey = (idx: number) => `${activeVerse.id}:${idx}`;
@@ -180,31 +174,16 @@ export const TextsPage: React.FC<TextsPageProps> = ({
     playingTarget?.kind === 'word' &&
     playingTarget.wordKey === activeWordKey(selectedWordIndex);
 
-  const startVerseChant = (mode: 'auto' | 'quick' | 'vagdhenu' = 'auto') => {
-    setShowMobileAudioPrompt(false);
-    playVerseSanskrit(activeVerse, audioManifest, setPlayingTarget, {
-      mode,
-      onProgress: setVerseAudioProgress,
-    });
-  };
-
-  const handleToggleVerseAudio = async () => {
+  const handleToggleVerseAudio = () => {
     if (isVersePlaying) {
       stopTextsAudio();
       setPlayingTarget(null);
-      setVerseAudioProgress(null);
       return;
     }
-    if (audioManifest?.verses?.[activeVerse.id]) {
-      startVerseChant('auto');
-      return;
-    }
-    const askFirst = await shouldPromptBeforeEngineDownload();
-    if (askFirst) {
-      setShowMobileAudioPrompt(true);
-      return;
-    }
-    startVerseChant('vagdhenu');
+    setVerseAudioUnavailable(false);
+    playVerseSanskrit(activeVerse, audioManifest, setPlayingTarget, () => {
+      setVerseAudioUnavailable(true);
+    });
   };
 
   const handleWordChipClick = (gloss: WordGloss, idx: number) => {
@@ -841,11 +820,7 @@ export const TextsPage: React.FC<TextsPageProps> = ({
               {isVersePlaying ? <Square size={12} fill="currentColor" /> : <Volume2 size={15} />}
               <span>
                 {isVersePlaying
-                  ? verseAudioProgress
-                    ? lang === 'hi'
-                      ? `तैयारी ${Math.round(verseAudioProgress.progress * 100)}% · रोकें`
-                      : `Preparing ${Math.round(verseAudioProgress.progress * 100)}% · Stop`
-                    : lang === 'hi'
+                  ? lang === 'hi'
                     ? 'रोकें'
                     : 'Stop'
                   : lang === 'hi'
@@ -855,58 +830,7 @@ export const TextsPage: React.FC<TextsPageProps> = ({
             </button>
           </div>
 
-          {showMobileAudioPrompt && !isVersePlaying && (
-            <div
-              role="status"
-              style={{
-                marginBottom: 14,
-                padding: '10px 14px',
-                borderRadius: 10,
-                background: 'rgba(232, 207, 160, 0.12)',
-                border: '1px solid rgba(232, 207, 160, 0.35)',
-                color: '#faf7f2',
-                fontSize: '0.84rem',
-                display: 'flex',
-                flexWrap: 'wrap',
-                alignItems: 'center',
-                justifyContent: 'space-between',
-                gap: 10,
-              }}
-            >
-              <span style={{ flex: '1 1 220px', lineHeight: 1.45 }}>
-                {lang === 'hi'
-                  ? 'पहली बार शास्त्रीय संस्कृत पाठ के लिए ~237 MB वॉइस इंजन डाउनलोड होगा (सिर्फ एक बार, फिर कैश रहेगा)।'
-                  : 'First-time classical Sanskrit chant downloads the Vagdhenu voice engine (~237 MB once, then offline-cached).'}
-              </span>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
-                <button
-                  type="button"
-                  className="texts-audio-btn texts-audio-btn--sm"
-                  onClick={() => startVerseChant('vagdhenu')}
-                >
-                  {lang === 'hi' ? 'डाउनलोड करके सुनें' : 'Load & Chant'}
-                </button>
-                <button
-                  type="button"
-                  className="texts-audio-btn texts-audio-btn--subtle"
-                  onClick={() => startVerseChant('quick')}
-                >
-                  {lang === 'hi' ? 'त्वरित आवाज़' : 'Quick Voice'}
-                </button>
-                <button
-                  type="button"
-                  className="texts-audio-btn texts-audio-btn--subtle"
-                  onClick={() => setShowMobileAudioPrompt(false)}
-                  aria-label={lang === 'hi' ? 'बंद करें' : 'Dismiss'}
-                  style={{ padding: '4px 6px' }}
-                >
-                  <X size={13} />
-                </button>
-              </div>
-            </div>
-          )}
-
-          {isVersePlaying && verseAudioProgress && (
+          {verseAudioUnavailable && !isVersePlaying && (
             <div
               role="status"
               style={{
@@ -916,41 +840,12 @@ export const TextsPage: React.FC<TextsPageProps> = ({
                 background: 'rgba(232, 207, 160, 0.1)',
                 border: '1px solid rgba(232, 207, 160, 0.28)',
                 color: '#f7e6c4',
-                fontSize: '0.82rem',
+                fontSize: '0.84rem',
               }}
             >
-              <div
-                style={{
-                  display: 'flex',
-                  justifyContent: 'space-between',
-                  gap: 10,
-                  marginBottom: 6,
-                }}
-              >
-                <span>
-                  {lang === 'hi'
-                    ? 'शास्त्रीय संस्कृत उच्चारण तैयार हो रहा है...'
-                    : verseAudioProgress.message || 'Preparing classical Sanskrit chant...'}
-                </span>
-                <span>{Math.round(verseAudioProgress.progress * 100)}%</span>
-              </div>
-              <div
-                style={{
-                  height: 4,
-                  borderRadius: 999,
-                  background: 'rgba(250, 247, 242, 0.14)',
-                  overflow: 'hidden',
-                }}
-              >
-                <div
-                  style={{
-                    height: '100%',
-                    width: `${Math.max(4, Math.min(100, Math.round(verseAudioProgress.progress * 100)))}%`,
-                    background: '#e8cfa0',
-                    transition: 'width 0.2s ease',
-                  }}
-                />
-              </div>
+              {lang === 'hi'
+                ? 'इस श्लोक का संस्कृत उच्चारण अभी ऑडियो संग्रह में जोड़ा जा रहा है।'
+                : 'Classical Sanskrit chant audio for this verse is not uploaded to object storage yet.'}
             </div>
           )}
 

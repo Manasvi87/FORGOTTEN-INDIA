@@ -16,12 +16,17 @@ import argparse
 import asyncio
 import csv
 import hashlib
+import http.client
 import json
+import os
 import re
 import shutil
+import socket
+import ssl
 import subprocess
 import tempfile
 from pathlib import Path
+from urllib.parse import urlparse
 
 try:
     import yaml
@@ -170,9 +175,155 @@ def collect_content_audio_items(
     return verses, words, lines_by_lang, meanings
 
 
+DEFAULT_NEON_BUCKET = "audio"
+DEFAULT_NEON_S3_ENDPOINT = "https://br-divine-lab-bio28xlg.storage.c-5.ap-southeast-1.aws.neon.tech"
+DEFAULT_NEON_PUBLIC_SHLOKA_BASE = f"{DEFAULT_NEON_S3_ENDPOINT}/{DEFAULT_NEON_BUCKET}/shlokas"
+
+
+def _resolve_ffmpeg() -> str | None:
+    path = shutil.which("ffmpeg")
+    if path:
+        return path
+    try:
+        import imageio_ffmpeg
+
+        return imageio_ffmpeg.get_ffmpeg_exe()
+    except Exception:
+        return None
+
+
+def _resolve_doh_ipv4(hostname: str) -> str | None:
+    conn = None
+    try:
+        conn = http.client.HTTPSConnection("1.1.1.1", 443, timeout=5)
+        conn.request(
+            "GET",
+            f"/dns-query?name={hostname}&type=A",
+            headers={"Accept": "application/dns-json"},
+        )
+        resp = conn.getresponse()
+        if resp.status != 200:
+            return None
+        payload = json.loads(resp.read().decode("utf-8"))
+        for ans in payload.get("Answer") or []:
+            if ans.get("type") == 1 and ans.get("data"):
+                return str(ans["data"])
+    except Exception:
+        return None
+    finally:
+        if conn is not None:
+            conn.close()
+    return None
+
+
+def _remote_head_exists(url: str) -> bool:
+    parsed = urlparse(url)
+    hostname = parsed.hostname or ""
+    if not hostname:
+        return False
+    port = parsed.port or 443
+    path = parsed.path
+
+    def head_once(connect_host: str | None = None) -> int:
+        context = ssl.create_default_context()
+        if connect_host:
+            sock = socket.create_connection((connect_host, port), timeout=8)
+            ssock = context.wrap_socket(sock, server_hostname=hostname)
+            conn = http.client.HTTPSConnection(hostname, port, timeout=8)
+            conn.sock = ssock
+        else:
+            conn = http.client.HTTPSConnection(hostname, port, timeout=8, context=context)
+        try:
+            conn.request("HEAD", path, headers={"Host": hostname})
+            resp = conn.getresponse()
+            resp.read()
+            return resp.status
+        finally:
+            conn.close()
+
+    try:
+        return head_once() == 200
+    except OSError:
+        ip = _resolve_doh_ipv4(hostname)
+        if not ip:
+            return False
+        try:
+            return head_once(connect_host=ip) == 200
+        except OSError:
+            return False
+
+
+def _create_neon_s3_client(endpoint: str):
+    if not (os.environ.get("AWS_ACCESS_KEY_ID") and os.environ.get("AWS_SECRET_ACCESS_KEY")):
+        return None
+    try:
+        import boto3
+        from botocore.config import Config
+    except ImportError:
+        return None
+    return boto3.client(
+        "s3",
+        endpoint_url=endpoint,
+        region_name=os.environ.get("AWS_REGION", "ap-southeast-1"),
+        config=Config(s3={"addressing_style": "path"}),
+    )
+
+
+def _list_neon_uploaded_stems(s3_client, bucket: str) -> set[str]:
+    stems: set[str] = set()
+    if s3_client is not None:
+        paginator = s3_client.get_paginator("list_objects_v2")
+        for page in paginator.paginate(Bucket=bucket, Prefix="shlokas/"):
+            for obj in page.get("Contents") or []:
+                key = obj.get("Key", "")
+                if "/" in key:
+                    stems.add(Path(key).stem)
+    return stems
+
+
+def _upload_shloka_to_neon(file_path: Path, bucket: str, s3_client) -> None:
+    object_key = f"shlokas/{file_path.name}"
+    content_type = "audio/mpeg" if file_path.suffix == ".mp3" else "audio/wav"
+    if s3_client is not None:
+        s3_client.upload_file(
+            str(file_path),
+            bucket,
+            object_key,
+            ExtraArgs={
+                "ContentType": content_type,
+                "CacheControl": "public, max-age=31536000, immutable",
+            },
+        )
+        return
+
+    neon_bin = shutil.which("neon")
+    if not neon_bin:
+        raise SystemExit(
+            "Cannot upload to Neon Object Storage: set AWS_ACCESS_KEY_ID + AWS_SECRET_ACCESS_KEY "
+            "with `pip install boto3`, or install the `neon` CLI."
+        )
+    subprocess.run(
+        [
+            neon_bin,
+            "bucket",
+            "object",
+            "put",
+            f"{bucket}/{object_key}",
+            "--file",
+            str(file_path),
+            "--content-type",
+            content_type,
+        ],
+        check=True,
+    )
+
+
 def compress_wav_to_mp3(wav_path: Path, mp3_path: Path, bitrate: str = "32k") -> None:
+    ffmpeg_bin = _resolve_ffmpeg()
+    if not ffmpeg_bin:
+        raise RuntimeError("ffmpeg binary not found (install ffmpeg or `pip install imageio-ffmpeg`).")
     cmd = [
-        "ffmpeg",
+        ffmpeg_bin,
         "-y",
         "-i",
         str(wav_path),
@@ -359,24 +510,80 @@ def main() -> None:
     parser.add_argument("--format", default="auto", choices=["auto", "mp3", "wav"])
     parser.add_argument("--bitrate", default="32k")
     parser.add_argument("--dry-run", action="store_true", help="Report counts without synthesizing.")
+    parser.add_argument(
+        "--count-only",
+        action="store_true",
+        help="Print only the count of pending verses (for CI checks) and exit.",
+    )
     parser.add_argument("--export-pending", type=Path, default=None, help="Write uncached verses JSON.")
     parser.add_argument("--prune", action="store_true", help="Remove orphaned audio files not in content.")
+    parser.add_argument(
+        "--upload-neon",
+        action="store_true",
+        help="Skip hashes already present in Neon Object Storage and upload newly generated shlokas.",
+    )
+    parser.add_argument("--neon-bucket", default=DEFAULT_NEON_BUCKET)
+    parser.add_argument(
+        "--neon-s3-endpoint",
+        default=os.environ.get("AWS_ENDPOINT_URL_S3", DEFAULT_NEON_S3_ENDPOINT),
+    )
+    parser.add_argument(
+        "--neon-public-shloka-base",
+        default=os.environ.get("SHLOKA_AUDIO_BASE_URL", DEFAULT_NEON_PUBLIC_SHLOKA_BASE),
+    )
+    parser.add_argument(
+        "--keep-local-shlokas",
+        action="store_true",
+        help="When --upload-neon is used, keep generated shloka files in --out-dir instead of a temp stage.",
+    )
     args = parser.parse_args()
 
+    has_ffmpeg = _resolve_ffmpeg() is not None
     fmt = args.format
     if fmt == "auto":
-        fmt = "mp3" if shutil.which("ffmpeg") else "wav"
-    if args.shloka_engine != "skip" and fmt == "mp3" and not shutil.which("ffmpeg"):
-        raise SystemExit("ffmpeg is required for CowChant --format mp3 (install ffmpeg or pass --format wav).")
+        fmt = "mp3" if has_ffmpeg else "wav"
+    if args.shloka_engine != "skip" and fmt == "mp3" and not has_ffmpeg:
+        raise SystemExit(
+            "ffmpeg is required for --format mp3 (install system ffmpeg or `pip install imageio-ffmpeg`, "
+            "or pass `--format wav`)."
+        )
 
     verses, words, lines_by_lang, meanings = collect_content_audio_items(args.content_dir)
-    shlokas_dir = args.out_dir / "shlokas"
+    s3_client = _create_neon_s3_client(args.neon_s3_endpoint) if args.upload_neon else None
+    neon_uploaded_stems: set[str] = (
+        _list_neon_uploaded_stems(s3_client, args.neon_bucket) if args.upload_neon else set()
+    )
+
+    if args.upload_neon and not args.keep_local_shlokas:
+        shloka_stage = Path(tempfile.gettempdir()) / "forgotten_india_shloka_stage"
+        shloka_stage.mkdir(parents=True, exist_ok=True)
+        shlokas_dir = shloka_stage
+    else:
+        shlokas_dir = args.out_dir / "shlokas"
+
+    local_shlokas_dir = args.out_dir / "shlokas"
     words_dir = args.out_dir / "words"
+
+    def is_shloka_done(v: dict) -> bool:
+        if _find_existing_clip(local_shlokas_dir, v["hash"]) is not None:
+            return True
+        if _find_existing_clip(shlokas_dir, v["hash"]) is not None:
+            return True
+        if args.upload_neon:
+            if v["hash"] in neon_uploaded_stems:
+                return True
+            if s3_client is None:
+                base = args.neon_public_shloka_base.rstrip("/")
+                if _remote_head_exists(f"{base}/{v['hash']}.mp3") or _remote_head_exists(
+                    f"{base}/{v['hash']}.wav"
+                ):
+                    return True
+        return False
 
     pending_verses = (
         []
         if args.shloka_engine == "skip"
-        else [v for v in verses if _find_existing_clip(shlokas_dir, v["hash"]) is None]
+        else [v for v in verses if not is_shloka_done(v)]
     )
     pending_words = (
         []
@@ -408,6 +615,10 @@ def main() -> None:
                             args.out_dir / "meanings" / lang_code / f"{m_item['hash']}.mp3",
                         )
                     )
+
+    if args.count_only:
+        print(len(pending_verses))
+        return
 
     print(
         f"Found {len(verses)} verse(s), {len(words)} unique Sanskrit word(s), "
@@ -449,8 +660,22 @@ def main() -> None:
             kwargs = {} if args.meter == "auto" else {"meter": args.meter}
             sr, audio = engine.chant(v["devanagari"], **kwargs)
             _save_audio_array(audio, sr, out_file, fmt=fmt, bitrate=args.bitrate)
+            if args.upload_neon:
+                _upload_shloka_to_neon(out_file, args.neon_bucket, s3_client)
             if idx % 10 == 0 or idx == len(pending_verses):
                 print(f"  Synthesized verses: {idx}/{len(pending_verses)}")
+
+    if args.upload_neon:
+        # Also upload any existing local shloka clips missing from Neon Storage.
+        for v in verses:
+            if v["hash"] in neon_uploaded_stems:
+                continue
+            hit = _find_existing_clip(local_shlokas_dir, v["hash"]) or _find_existing_clip(
+                shlokas_dir, v["hash"]
+            )
+            if hit is not None:
+                _upload_shloka_to_neon(hit, args.neon_bucket, s3_client)
+                neon_uploaded_stems.add(v["hash"])
 
     if pending_words:
         if args.word_engine == "edge":
@@ -492,6 +717,10 @@ def main() -> None:
     if args.prune:
         removed = prune_orphans(args.out_dir, verses, words, lines_by_lang, meanings)
         print(f"Pruned {removed} orphaned audio file(s).")
+
+    if args.upload_neon and not args.keep_local_shlokas and args.word_engine == "skip" and not generate_meanings:
+        print("Neon Object Storage sync complete (skipped local manifest.json rewrite).")
+        return
 
     manifest = build_manifest(verses, words, lines_by_lang, meanings, args.out_dir, fmt)
     args.out_dir.mkdir(parents=True, exist_ok=True)

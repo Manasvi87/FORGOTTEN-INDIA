@@ -14,7 +14,13 @@ from .serializers import (
     serialize_text_collection,
     serialize_tradition,
 )
-from .tts import TtsInputError, TtsSynthesisError, get_or_create_tts_mp3
+from .tts import (
+    ShlokaAudioNotFoundError,
+    TtsInputError,
+    TtsSynthesisError,
+    get_or_create_tts_mp3,
+    get_shloka_audio_from_storage,
+)
 
 
 class TraditionListView(APIView):
@@ -108,7 +114,7 @@ class ArchiveSearchView(APIView):
 
 
 class TextsAudioView(APIView):
-    """On-demand neural MP3 audio for Sanskrit words and English/Hindi meanings."""
+    """Audio endpoint for object-storage Sanskrit shlokas and neural EN/HI word & line meanings."""
 
     permission_classes = [permissions.AllowAny]
 
@@ -117,6 +123,23 @@ class TextsAudioView(APIView):
         lang = resolve_lang(request.query_params.get("lang"))
         verse_id = (request.query_params.get("verse_id") or "").strip()
         text = request.query_params.get("text") or ""
+
+        if kind == "shloka":
+            if verse_id:
+                verse = VerseEntry.objects.filter(verse_id=verse_id).first()
+                if verse is not None and verse.devanagari.strip():
+                    text = verse.devanagari
+            try:
+                audio_bytes, content_type = get_shloka_audio_from_storage(text)
+            except TtsInputError as exc:
+                return Response({"detail": str(exc)}, status=status.HTTP_400_BAD_REQUEST)
+            except ShlokaAudioNotFoundError as exc:
+                return Response({"detail": str(exc)}, status=status.HTTP_404_NOT_FOUND)
+
+            response = HttpResponse(audio_bytes, content_type=content_type)
+            response["Cache-Control"] = "public, max-age=31536000, immutable"
+            response["X-TTS-Voice"] = "vagdhenu"
+            return response
 
         if kind == "line" and verse_id:
             verse = VerseEntry.objects.filter(verse_id=verse_id).first()

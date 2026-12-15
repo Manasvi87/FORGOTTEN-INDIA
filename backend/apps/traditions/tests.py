@@ -411,8 +411,60 @@ class TextsAudioViewTests(APITestCase):
                     "कर्म करने में ही तुम्हारा अधिकार है।", "hi-IN-SwaraNeural", "-4%"
                 )
 
-                bad_kind = self.client.get("/api/texts/audio/", {"kind": "shloka", "text": "abc"})
+                bad_kind = self.client.get("/api/texts/audio/", {"kind": "other", "text": "abc"})
                 self.assertEqual(bad_kind.status_code, status.HTTP_400_BAD_REQUEST)
 
                 empty_text = self.client.get("/api/texts/audio/", {"kind": "word", "text": "   "})
                 self.assertEqual(empty_text.status_code, status.HTTP_400_BAD_REQUEST)
+
+    def test_shloka_audio_fetches_from_storage_caches_and_returns_404_when_missing(self) -> None:
+        collection = TextCollection.objects.create(
+            slug="ramayana-test",
+            name="Valmiki Ramayana",
+            era_note="Epics",
+            description="Test collection",
+        )
+        VerseEntry.objects.create(
+            collection=collection,
+            verse_id="vr-1-1-1-test",
+            reference="Valmiki Ramayana 1.1",
+            devanagari="तपःस्वाध्यायनिरतं तपस्वी वाग्विदां वरम् । नारदं परिपप्रच्छ वाल्मीकिर्मुनिपुंगवम् ॥",
+            transliteration="tapaḥsvādhyāyanirataṁ...",
+            line_meaning="Valmiki asked Narada...",
+            context="Context",
+        )
+        with TemporaryDirectory() as tmp:
+            with (
+                patch("apps.traditions.tts.get_tts_cache_dir", return_value=Path(tmp)),
+                patch(
+                    "apps.traditions.tts.fetch_public_storage_object",
+                    side_effect=[b"ID3-vagdhenu-mp3"],
+                ) as mock_fetch,
+            ):
+                resp_hit = self.client.get(
+                    "/api/texts/audio/",
+                    {"kind": "shloka", "verse_id": "vr-1-1-1-test"},
+                )
+                self.assertEqual(resp_hit.status_code, status.HTTP_200_OK)
+                self.assertEqual(resp_hit["Content-Type"], "audio/mpeg")
+                self.assertEqual(resp_hit["X-TTS-Voice"], "vagdhenu")
+                self.assertEqual(resp_hit.content, b"ID3-vagdhenu-mp3")
+                self.assertIn("79b1b5651b0b.mp3", mock_fetch.call_args.args[0])
+
+                # Repeat request reads from local temp disk cache without re-fetching storage.
+                resp_cached = self.client.get(
+                    "/api/texts/audio/",
+                    {"kind": "shloka", "verse_id": "vr-1-1-1-test"},
+                )
+                self.assertEqual(resp_cached.status_code, status.HTTP_200_OK)
+                self.assertEqual(mock_fetch.call_count, 1)
+
+            with (
+                patch("apps.traditions.tts.get_tts_cache_dir", return_value=Path(tmp)),
+                patch("apps.traditions.tts.fetch_public_storage_object", return_value=None),
+            ):
+                resp_miss = self.client.get(
+                    "/api/texts/audio/",
+                    {"kind": "shloka", "text": "धर्मक्षेत्रे कुरुक्षेत्रे"},
+                )
+                self.assertEqual(resp_miss.status_code, status.HTTP_404_NOT_FOUND)
