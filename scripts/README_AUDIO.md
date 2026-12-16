@@ -12,12 +12,15 @@ Whenever you push changes under `content/texts/*.yaml` or `*.csv` to `main`, `.g
 - `NEON_AWS_SECRET_ACCESS_KEY`
 
 ## Initial Bulk Upload on Google Colab T4 GPU
-Run this once on Google Colab T4 GPU for existing ślokas + unique Sanskrit words (so GitHub only handles new additions afterward):
+Upload [generate_shlokas_colab.ipynb](./generate_shlokas_colab.ipynb) to Google Colab (`File -> Upload notebook`, select **Runtime -> Change runtime type -> T4 GPU**), paste your Neon S3 keys in Cell 3, and run Cells 1–5.
 
+Or manually in Colab:
 ```bash
 !git clone https://github.com/Manasvi87/FORGOTTEN-INDIA.git repo
 %cd repo
-!pip install "cowchant[gpu]" pyyaml boto3 imageio-ffmpeg
+!pip install -q cowchant pyyaml boto3 imageio-ffmpeg
+!pip install -q --force-reinstall torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu130
+!pip install -q "numpy<2.5" "filelock<4"
 ```
 
 ```python

@@ -706,7 +706,26 @@ def main() -> None:
                     "Missing `cowchant` package. Install it in your Python/Colab env (`pip install cowchant`) "
                     "or pass `--shloka-engine skip`."
                 ) from exc
-            cowchant_engine = CowChant(device=args.device)
+
+            if args.device == "cuda":
+                try:
+                    import torch
+
+                    if not torch.cuda.is_available():
+                        raise SystemExit(
+                            "PyTorch CUDA is not enabled in this Python runtime.\n"
+                            "Fix in Colab:\n"
+                            "  !pip install -q --force-reinstall torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu126\n"
+                            "Or verify Runtime -> Change runtime type -> T4 GPU."
+                        )
+                except ImportError:
+                    pass
+
+            init_params = inspect.signature(CowChant.__init__).parameters
+            init_kwargs: dict = {"device": args.device}
+            if "nfe" in init_params and args.nfe:
+                init_kwargs["nfe"] = args.nfe
+            cowchant_engine = CowChant(**init_kwargs)
         return cowchant_engine
 
     if pending_verses:
