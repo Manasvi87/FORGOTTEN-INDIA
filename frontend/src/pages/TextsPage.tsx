@@ -28,6 +28,7 @@ import {
   playLineMeaning,
   playVerseSanskrit,
   playWordAndMeaning,
+  prefetchVerseAudio,
   stopTextsAudio,
 } from '../utils/textsAudio';
 
@@ -166,9 +167,19 @@ export const TextsPage: React.FC<TextsPageProps> = ({
     setVerseAudioUnavailable(false);
   }, [activeVerse?.id, lang, isReaderOpen]);
 
+  useEffect(() => {
+    if (!isReaderOpen || !activeVerse) return;
+    const timer = window.setTimeout(() => {
+      prefetchVerseAudio(activeVerse, lang, audioManifest);
+    }, 150);
+    return () => window.clearTimeout(timer);
+  }, [isReaderOpen, activeVerse, lang, audioManifest]);
+
   const activeWordKey = (idx: number) => `${activeVerse.id}:${idx}`;
   const isVersePlaying = playingTarget?.kind === 'verse' && playingTarget.id === activeVerse.id;
+  const isVerseLoading = Boolean(isVersePlaying && playingTarget?.loading);
   const isLinePlaying = playingTarget?.kind === 'line' && playingTarget.id === activeVerse.id;
+  const isLineLoading = Boolean(isLinePlaying && playingTarget?.loading);
   const isSelectedWordPlaying =
     selectedWordIndex !== null &&
     playingTarget?.kind === 'word' &&
@@ -820,7 +831,11 @@ export const TextsPage: React.FC<TextsPageProps> = ({
               {isVersePlaying ? <Square size={12} fill="currentColor" /> : <Volume2 size={15} />}
               <span>
                 {isVersePlaying
-                  ? lang === 'hi'
+                  ? isVerseLoading
+                    ? lang === 'hi'
+                      ? 'लोड हो रहा है...'
+                      : 'Loading...'
+                    : lang === 'hi'
                     ? 'रोकें'
                     : 'Stop'
                   : lang === 'hi'
@@ -1075,7 +1090,11 @@ export const TextsPage: React.FC<TextsPageProps> = ({
                 {isLinePlaying ? <Square size={12} fill="currentColor" /> : <Volume2 size={14} />}
                 <span>
                   {isLinePlaying
-                    ? lang === 'hi'
+                    ? isLineLoading
+                      ? lang === 'hi'
+                        ? 'लोड हो रहा है...'
+                        : 'Loading...'
+                      : lang === 'hi'
                       ? 'रोकें'
                       : 'Stop'
                     : lang === 'hi'

@@ -94,7 +94,9 @@ def shloka_hash(text: str) -> str:
 
 def sanitize_tts_text(text: str, kind: str) -> str:
     """Normalize punctuation and enforce length bounds for spoken text."""
-    cleaned = re.sub(r"\s+", " ", (text or "")).strip()
+    cleaned = re.sub(r"[—–]+", ", ", (text or ""))
+    cleaned = re.sub(r"\s*,\s*", ", ", cleaned)
+    cleaned = re.sub(r"\s+", " ", cleaned).strip()
     cleaned = re.sub(r"\s*/\s*", ", ", cleaned)
     if kind == "word":
         cleaned = cleaned.replace("॥", "").replace("।", "").strip()
