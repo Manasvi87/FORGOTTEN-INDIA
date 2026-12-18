@@ -450,9 +450,11 @@ class Command(BaseCommand):
                     )
                 claim_count += 1
 
-        # Import UTF-8 CSV verses
+        # Import UTF-8 CSV and YAML verses in batches so remote Postgres imports stay fast.
         collections_seen: dict[str, TextCollection] = {}
         imported_verse_ids_by_col: dict[int, set[str]] = {}
+        pending_verse_rows: dict[tuple[int, str], dict] = {}
+
         for idx, (_, _, row) in enumerate(csv_rows, start=1):
             c_slug = row["collection_slug"].strip()
             if c_slug not in collections_seen:
@@ -471,7 +473,7 @@ class Command(BaseCommand):
 
             raw_words = (row.get("word_meanings") or "").strip()
             word_meanings = json.loads(raw_words) if raw_words else []
-            csv_defaults = {
+            csv_defaults: dict = {
                 "reference": (row.get("reference") or "").strip(),
                 "devanagari": (row.get("devanagari") or "").strip(),
                 "transliteration": (row.get("transliteration") or "").strip(),
@@ -504,14 +506,9 @@ class Command(BaseCommand):
 
             csv_col = collections_seen[c_slug]
             csv_verse_id = row["verse_id"].strip()
-            VerseEntry.objects.update_or_create(
-                collection=csv_col,
-                verse_id=csv_verse_id,
-                defaults=csv_defaults,
-            )
+            pending_verse_rows[(csv_col.pk, csv_verse_id)] = csv_defaults
             imported_verse_ids_by_col.setdefault(csv_col.pk, set()).add(csv_verse_id)
 
-        # Import YAML verses (content/texts/*.yaml)
         for idx, (_, _, item) in enumerate(yaml_verses, start=1):
             c_slug = str(item.get("collection_slug") or "").strip()
             col_obj = None
@@ -549,36 +546,87 @@ class Command(BaseCommand):
                 if isinstance(raw_word_meanings, list)
                 else None
             )
-            VerseEntry.objects.update_or_create(
-                collection=col_obj,
-                verse_id=v_id,
-                defaults={
-                    "section": str(item.get("section") or "").strip(),
-                    "section_hi": str(item.get("section_hi") or "").strip(),
-                    "verse_number": str(item.get("verse_number") or "").strip(),
-                    "reference": str(item.get("reference") or "").strip(),
-                    "reference_hi": str(item.get("reference_hi") or "").strip(),
-                    "devanagari": str(item.get("devanagari") or "").strip(),
-                    "transliteration": str(item.get("transliteration") or "").strip(),
-                    **({"word_meanings": cleaned_word_meanings} if cleaned_word_meanings is not None else {}),
-                    "line_meaning": str(item.get("line_meaning") or item.get("line_meaning_en") or "").strip(),
-                    "line_meaning_hi": str(item.get("line_meaning_hi") or "").strip(),
-                    "context": str(item.get("context") or item.get("context_en") or "").strip(),
-                    "context_hi": str(item.get("context_hi") or "").strip(),
-                    "divergence_note": str(item.get("divergence_note") or "").strip(),
-                    "divergence_note_hi": str(item.get("divergence_note_hi") or "").strip(),
-                    "divergence_verse": str(item.get("divergence_verse") or "").strip(),
-                    "divergence_verse_hi": str(item.get("divergence_verse_hi") or "").strip(),
-                    "divergence_other_telling": str(item.get("divergence_other_telling") or "").strip(),
-                    "divergence_other_telling_hi": str(item.get("divergence_other_telling_hi") or "").strip(),
-                    "divergence_how_differs": str(item.get("divergence_how_differs") or "").strip(),
-                    "divergence_how_differs_hi": str(item.get("divergence_how_differs_hi") or "").strip(),
-                    "divergence_source": str(item.get("divergence_source") or "").strip(),
-                    "divergence_source_hi": str(item.get("divergence_source_hi") or "").strip(),
-                    "order": int(item.get("order") or idx),
-                },
-            )
+            yaml_defaults: dict = {
+                "section": str(item.get("section") or "").strip(),
+                "section_hi": str(item.get("section_hi") or "").strip(),
+                "verse_number": str(item.get("verse_number") or "").strip(),
+                "reference": str(item.get("reference") or "").strip(),
+                "reference_hi": str(item.get("reference_hi") or "").strip(),
+                "devanagari": str(item.get("devanagari") or "").strip(),
+                "transliteration": str(item.get("transliteration") or "").strip(),
+                "line_meaning": str(item.get("line_meaning") or item.get("line_meaning_en") or "").strip(),
+                "line_meaning_hi": str(item.get("line_meaning_hi") or "").strip(),
+                "context": str(item.get("context") or item.get("context_en") or "").strip(),
+                "context_hi": str(item.get("context_hi") or "").strip(),
+                "divergence_note": str(item.get("divergence_note") or "").strip(),
+                "divergence_note_hi": str(item.get("divergence_note_hi") or "").strip(),
+                "divergence_verse": str(item.get("divergence_verse") or "").strip(),
+                "divergence_verse_hi": str(item.get("divergence_verse_hi") or "").strip(),
+                "divergence_other_telling": str(item.get("divergence_other_telling") or "").strip(),
+                "divergence_other_telling_hi": str(item.get("divergence_other_telling_hi") or "").strip(),
+                "divergence_how_differs": str(item.get("divergence_how_differs") or "").strip(),
+                "divergence_how_differs_hi": str(item.get("divergence_how_differs_hi") or "").strip(),
+                "divergence_source": str(item.get("divergence_source") or "").strip(),
+                "divergence_source_hi": str(item.get("divergence_source_hi") or "").strip(),
+                "order": int(item.get("order") or idx),
+            }
+            if cleaned_word_meanings is not None:
+                yaml_defaults["word_meanings"] = cleaned_word_meanings
+
+            pending_verse_rows[(col_obj.pk, v_id)] = yaml_defaults
             imported_verse_ids_by_col.setdefault(col_obj.pk, set()).add(v_id)
+
+        if pending_verse_rows:
+            verse_update_fields = [
+                "section",
+                "section_hi",
+                "verse_number",
+                "reference",
+                "reference_hi",
+                "devanagari",
+                "transliteration",
+                "word_meanings",
+                "line_meaning",
+                "line_meaning_hi",
+                "context",
+                "context_hi",
+                "divergence_note",
+                "divergence_note_hi",
+                "divergence_verse",
+                "divergence_verse_hi",
+                "divergence_other_telling",
+                "divergence_other_telling_hi",
+                "divergence_how_differs",
+                "divergence_how_differs_hi",
+                "divergence_source",
+                "divergence_source_hi",
+                "order",
+            ]
+            existing_verses = {
+                (v.collection_id, v.verse_id): v
+                for v in VerseEntry.objects.filter(collection_id__in=list(imported_verse_ids_by_col.keys()))
+            }
+            to_create: list[VerseEntry] = []
+            to_update: list[VerseEntry] = []
+            for (col_pk, v_id), field_values in pending_verse_rows.items():
+                existing = existing_verses.get((col_pk, v_id))
+                if existing is None:
+                    to_create.append(
+                        VerseEntry(collection_id=col_pk, verse_id=v_id, **field_values)
+                    )
+                    continue
+                changed = False
+                for key, val in field_values.items():
+                    if getattr(existing, key) != val:
+                        setattr(existing, key, val)
+                        changed = True
+                if changed:
+                    to_update.append(existing)
+
+            if to_create:
+                VerseEntry.objects.bulk_create(to_create, batch_size=250)
+            if to_update:
+                VerseEntry.objects.bulk_update(to_update, fields=verse_update_fields, batch_size=250)
 
         # Remove stale verses in imported collections that were deleted or renamed in content files
         pruned_count = 0
