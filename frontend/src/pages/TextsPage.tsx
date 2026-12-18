@@ -6,6 +6,7 @@ import {
   ChevronDown,
   ChevronLeft,
   ChevronRight,
+  ChevronUp,
   Info,
   Layers,
   PanelLeft,
@@ -16,10 +17,10 @@ import {
   X,
 } from 'lucide-react';
 import { FolioCorners } from '../components/FolioCorners';
-import { TEXT_COLLECTIONS, VerseEntry, WordGloss } from '../data/texts';
+import { TEXT_COLLECTIONS, TextCollection, VerseEntry, WordGloss } from '../data/texts';
 import { localizeCollection } from '../data/translationsHi';
 import { useArchiveData } from '../i18n/ArchiveDataContext';
-import { useSiteLanguage } from '../i18n/LanguageContext';
+import { SiteLanguage, useSiteLanguage } from '../i18n/LanguageContext';
 import { UI_STRINGS } from '../i18n/uiStrings';
 import {
   AudioManifest,
@@ -91,6 +92,46 @@ function getCollectionImage(collectionId: string): string {
   return COLLECTION_IMAGE_MAP[collectionId] ?? '/images/palm-leaf-manuscript.jpg';
 }
 
+interface GroupedSection {
+  key: string;
+  section: string;
+  items: Array<{ verse: VerseEntry; index: number }>;
+}
+
+function groupCollectionSections(collection: TextCollection, lang: SiteLanguage): GroupedSection[] {
+  const groups: GroupedSection[] = [];
+  const indexMap = new Map<string, number>();
+
+  if (collection.id === 'valmiki-ramayana') {
+    for (const kanda of RAMAYANA_KANDAS) {
+      indexMap.set(kanda.key, groups.length);
+      groups.push({
+        key: kanda.key,
+        section: lang === 'hi' ? kanda.labelHi : kanda.labelEn,
+        items: [],
+      });
+    }
+  }
+
+  collection.verses.forEach((verse, index) => {
+    const rawSection = verse.section?.trim() || '';
+    const matchedKey =
+      collection.id === 'valmiki-ramayana'
+        ? matchRamayanaKandaKey(rawSection) ?? rawSection
+        : rawSection;
+
+    const existingIdx = indexMap.get(matchedKey);
+    if (existingIdx !== undefined) {
+      groups[existingIdx].items.push({ verse, index });
+    } else {
+      indexMap.set(matchedKey, groups.length);
+      groups.push({ key: matchedKey, section: rawSection, items: [{ verse, index }] });
+    }
+  });
+
+  return groups;
+}
+
 interface TextsPageProps {
   selectedCollectionId: string;
   onSelectCollection: (id: string) => void;
@@ -142,6 +183,7 @@ export const TextsPage: React.FC<TextsPageProps> = ({
   const safeVerseIdx = verseIdx < activeCollection.verses.length ? verseIdx : 0;
   const activeVerse = activeCollection.verses[safeVerseIdx];
   const [selectedWordIndex, setSelectedWordIndex] = useState<number | null>(0);
+  const [expandedCollectionId, setExpandedCollectionId] = useState<string | null>(activeCollection.id);
   const [openSectionKey, setOpenSectionKey] = useState<string | null>(null);
   const [audioManifest, setAudioManifest] = useState<AudioManifest | null>(null);
   const [playingTarget, setPlayingTarget] = useState<AudioPlaybackTarget>(null);
@@ -231,57 +273,35 @@ export const TextsPage: React.FC<TextsPageProps> = ({
     playLineMeaning(activeVerse.id, activeVerse.lineMeaning, lang, audioManifest, setPlayingTarget);
   };
 
-  const groupedSections = useMemo(() => {
-    const groups: Array<{
-      key: string;
-      section: string;
-      items: Array<{ verse: VerseEntry; index: number }>;
-    }> = [];
-    const indexMap = new Map<string, number>();
+  const expandedCollection = useMemo(
+    () => localizedCollections.find((c) => c.id === expandedCollectionId) ?? null,
+    [localizedCollections, expandedCollectionId]
+  );
 
-    if (activeCollection.id === 'valmiki-ramayana') {
-      for (const kanda of RAMAYANA_KANDAS) {
-        indexMap.set(kanda.key, groups.length);
-        groups.push({
-          key: kanda.key,
-          section: lang === 'hi' ? kanda.labelHi : kanda.labelEn,
-          items: [],
-        });
-      }
+  const expandedSections = useMemo(
+    () => (expandedCollection ? groupCollectionSections(expandedCollection, lang) : []),
+    [expandedCollection, lang]
+  );
+
+  const defaultExpandedSectionKey = useMemo(() => {
+    if (!expandedCollection) return '';
+    if (expandedCollection.id === activeCollection.id) {
+      const found = expandedSections.find((g) => g.items.some((item) => item.index === safeVerseIdx));
+      if (found) return found.key;
     }
-
-    activeCollection.verses.forEach((verse, index) => {
-      const rawSection = verse.section?.trim() || '';
-      const matchedKey =
-        activeCollection.id === 'valmiki-ramayana'
-          ? matchRamayanaKandaKey(rawSection) ?? rawSection
-          : rawSection;
-
-      const existingIdx = indexMap.get(matchedKey);
-      if (existingIdx !== undefined) {
-        groups[existingIdx].items.push({ verse, index });
-      } else {
-        indexMap.set(matchedKey, groups.length);
-        groups.push({ key: matchedKey, section: rawSection, items: [{ verse, index }] });
-      }
-    });
-
-    return groups;
-  }, [activeCollection, lang]);
-
-  const activeSectionKey = useMemo(() => {
-    const found = groupedSections.find((g) => g.items.some((item) => item.index === safeVerseIdx));
-    return found?.key ?? groupedSections[0]?.key ?? '';
-  }, [groupedSections, safeVerseIdx]);
+    const firstNonEmpty = expandedSections.find((g) => g.items.length > 0);
+    return firstNonEmpty?.key ?? expandedSections[0]?.key ?? '';
+  }, [expandedCollection, activeCollection.id, expandedSections, safeVerseIdx]);
 
   const resolvedOpenSectionKey =
     openSectionKey !== null &&
-    (openSectionKey === '' || groupedSections.some((g) => g.key === openSectionKey))
+    (openSectionKey === '' || expandedSections.some((g) => g.key === openSectionKey))
       ? openSectionKey
-      : activeSectionKey;
+      : defaultExpandedSectionKey;
 
   const openCollectionReader = (collectionId: string) => {
     onSelectCollection(collectionId);
+    setExpandedCollectionId(collectionId);
     setVerseIdx(0);
     setSelectedWordIndex(0);
     setOpenSectionKey(null);
@@ -430,10 +450,12 @@ export const TextsPage: React.FC<TextsPageProps> = ({
             <div className="texts-sidebar-header">
               <div>
                 <div style={{ fontWeight: 700, fontSize: '1rem', color: 'var(--plum)' }}>
-                  {activeCollection.name}
+                  {lang === 'hi' ? 'ग्रंथ एवं श्लोक' : 'Texts & Verses'}
                 </div>
                 <div className="muted-meta" style={{ fontSize: '0.78rem' }}>
-                  {activeCollection.eraNote}
+                  {lang === 'hi'
+                    ? 'श्लोक सूची खोलने के लिए किसी ग्रंथ पर क्लिक करें'
+                    : 'Click a text to expand its verses'}
                 </div>
               </div>
               <button
@@ -459,205 +481,40 @@ export const TextsPage: React.FC<TextsPageProps> = ({
             </div>
 
             <div className="texts-sidebar-scroll">
-              <div>
-                <div className="texts-sidebar-preview">
-                  <img
-                    src={getCollectionImage(activeCollection.id)}
-                    alt={activeCollection.name}
-                  />
-                </div>
-                <p style={{ margin: '0 0 12px', fontSize: '0.88rem', color: 'var(--muted)', lineHeight: 1.55 }}>
-                  {activeCollection.description}
-                </p>
+              <div className="texts-sidebar-col-list" aria-label="Text collections">
+                {localizedCollections.map((col) => {
+                  const isExpanded = col.id === expandedCollectionId;
+                  const isCollectionActive = col.id === activeCollection.id;
+                  const verseCountLabel =
+                    lang === 'hi'
+                      ? `${col.verses.length} श्लोक`
+                      : `${col.verses.length} ${col.verses.length === 1 ? 'verse' : 'verses'}`;
+                  const sectionsForCol = isExpanded ? expandedSections : [];
+                  const useSubAccordions = col.id === 'valmiki-ramayana';
 
-                <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-                  {groupedSections.map((group) => {
-                    const hasNamedSection = Boolean(group.section);
-                    const isOpen = !hasNamedSection || resolvedOpenSectionKey === group.key;
-
-                    const verseBoxes =
-                      group.items.length > 0 ? (
-                        <div
-                          style={{
-                            display: 'flex',
-                            flexWrap: 'wrap',
-                            gap: 8,
-                          }}
-                        >
-                          {group.items.map(({ verse, index }) => {
-                            const isSelected = index === safeVerseIdx;
-                            return (
-                              <button
-                                key={verse.id}
-                                type="button"
-                                onClick={() => {
-                                  setVerseIdx(index);
-                                  setSelectedWordIndex(0);
-                                  setOpenSectionKey(group.key);
-                                  setIsSidebarOpen(false);
-                                }}
-                                title={verse.reference}
-                                style={{
-                                  minWidth: 74,
-                                  padding: '8px 14px',
-                                  borderRadius: 10,
-                                  border: isSelected
-                                    ? '1.5px solid var(--plum)'
-                                    : '1px solid var(--line)',
-                                  background: isSelected ? 'var(--plum)' : 'var(--surface)',
-                                  color: isSelected ? '#FAF7F2' : 'var(--plum)',
-                                  fontWeight: 600,
-                                  fontSize: '0.9rem',
-                                  textAlign: 'center',
-                                  cursor: 'pointer',
-                                  transition: 'all 0.16s ease',
-                                }}
-                              >
-                                {getShortVerseLabel(verse)}
-                              </button>
-                            );
-                          })}
-                        </div>
-                      ) : (
-                        <p style={{ margin: 0, fontSize: '0.84rem', color: 'var(--muted)', lineHeight: 1.5 }}>
-                          {lang === 'hi'
-                            ? 'इस कांड के श्लोक जोड़े जाने पर यहाँ दिखाई देंगे।'
-                            : 'Verses for this Kanda will appear here once added.'}
-                        </p>
-                      );
-
-                    if (!hasNamedSection) {
-                      return <div key={group.key || 'default-section'}>{verseBoxes}</div>;
-                    }
-
-                    const countLabel =
-                      lang === 'hi'
-                        ? group.items.length === 0
-                          ? 'आगामी'
-                          : `${group.items.length} श्लोक`
-                        : group.items.length === 0
-                        ? '0'
-                        : `${group.items.length}`;
-
-                    return (
-                      <div
-                        key={group.key}
-                        style={{
-                          borderRadius: 12,
-                          border: isOpen ? '1.5px solid var(--plum)' : '1px solid var(--line)',
-                          background: isOpen ? '#FFFFFF' : 'var(--surface)',
-                          overflow: 'hidden',
-                          transition: 'border-color 0.16s ease, background 0.16s ease',
-                        }}
-                      >
-                        <button
-                          type="button"
-                          aria-expanded={isOpen}
-                          onClick={() => {
-                            if (isOpen) {
-                              setOpenSectionKey('');
-                              return;
-                            }
-                            setOpenSectionKey(group.key);
-                            if (
-                              group.items.length > 0 &&
-                              !group.items.some((item) => item.index === safeVerseIdx)
-                            ) {
-                              setVerseIdx(group.items[0].index);
-                              setSelectedWordIndex(0);
-                            }
-                          }}
-                          style={{
-                            width: '100%',
-                            display: 'flex',
-                            alignItems: 'center',
-                            justifyContent: 'space-between',
-                            gap: 10,
-                            padding: '11px 14px',
-                            background: isOpen ? 'rgba(65, 29, 58, 0.05)' : 'transparent',
-                            border: 'none',
-                            cursor: 'pointer',
-                            textAlign: 'left',
-                            color: 'var(--plum)',
-                          }}
-                        >
-                          <span
-                            style={{
-                              display: 'flex',
-                              alignItems: 'center',
-                              gap: 8,
-                              fontWeight: 700,
-                              fontSize: '0.94rem',
-                              letterSpacing: '0.01em',
-                            }}
-                          >
-                            {isOpen ? <ChevronDown size={16} /> : <ChevronRight size={16} />}
-                            {group.section}
-                          </span>
-                          <span
-                            style={{
-                              fontSize: '0.75rem',
-                              fontWeight: 600,
-                              padding: '2px 9px',
-                              borderRadius: 999,
-                              background:
-                                group.items.length > 0 ? 'rgba(65, 29, 58, 0.1)' : 'rgba(110, 96, 86, 0.1)',
-                              color: group.items.length > 0 ? 'var(--plum)' : 'var(--muted)',
-                            }}
-                          >
-                            {countLabel}
-                          </span>
-                        </button>
-
-                        {isOpen && (
-                          <div
-                            style={{
-                              padding: '12px 14px',
-                              borderTop: '1px solid var(--line)',
-                            }}
-                          >
-                            {verseBoxes}
-                          </div>
-                        )}
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
-
-              <div style={{ borderTop: '1px solid var(--line)', paddingTop: 14 }}>
-                <div
-                  style={{
-                    fontSize: '0.76rem',
-                    fontWeight: 700,
-                    textTransform: 'uppercase',
-                    letterSpacing: '0.05em',
-                    color: 'var(--muted)',
-                    marginBottom: 8,
-                  }}
-                >
-                  {lang === 'hi' ? 'अन्य प्राचीन ग्रंथ' : 'Switch ancient text'}
-                </div>
-                <div className="texts-sidebar-col-list" role="tablist" aria-label="Text collections">
-                  {localizedCollections.map((col) => {
-                    const isActive = col.id === activeCollection.id;
-                    return (
+                  return (
+                    <div
+                      key={col.id}
+                      className={`texts-accordion-card ${
+                        isExpanded ? 'texts-accordion-card--open' : ''
+                      }`}
+                    >
                       <button
-                        key={col.id}
                         type="button"
-                        role="tab"
-                        aria-selected={isActive}
+                        aria-expanded={isExpanded}
                         className={`texts-sidebar-col-btn ${
-                          isActive ? 'texts-sidebar-col-btn--active' : ''
+                          isExpanded || isCollectionActive ? 'texts-sidebar-col-btn--active' : ''
                         }`}
                         onClick={() => {
-                          onSelectCollection(col.id);
-                          setVerseIdx(0);
-                          setSelectedWordIndex(0);
-                          setOpenSectionKey(null);
+                          if (isExpanded) {
+                            setExpandedCollectionId(null);
+                          } else {
+                            setExpandedCollectionId(col.id);
+                            setOpenSectionKey(null);
+                          }
                         }}
                       >
-                        <span style={{ display: 'flex', alignItems: 'center', gap: 10, minWidth: 0, width: '100%' }}>
+                        <span style={{ display: 'flex', alignItems: 'center', gap: 10, minWidth: 0, flex: 1 }}>
                           <img
                             src={getCollectionImage(col.id)}
                             alt=""
@@ -665,24 +522,196 @@ export const TextsPage: React.FC<TextsPageProps> = ({
                             decoding="async"
                           />
                           <span style={{ display: 'flex', flexDirection: 'column', gap: 2, minWidth: 0 }}>
-                            <span style={{ fontWeight: 600, fontSize: '0.9rem', lineHeight: 1.25 }}>
+                            <span style={{ fontWeight: 600, fontSize: '0.92rem', lineHeight: 1.25 }}>
                               {col.name}
                             </span>
-                            <span
-                              style={{
-                                fontSize: '0.74rem',
-                                lineHeight: 1.3,
-                                color: isActive ? 'rgba(250, 247, 242, 0.8)' : 'var(--muted)',
-                              }}
-                            >
-                              {col.eraNote}
+                            <span className="texts-sidebar-col-sub">
+                              {col.eraNote} • {verseCountLabel}
                             </span>
                           </span>
                         </span>
+                        <span style={{ flexShrink: 0, display: 'inline-flex', alignItems: 'center' }}>
+                          {isExpanded ? <ChevronUp size={18} /> : <ChevronDown size={18} />}
+                        </span>
                       </button>
-                    );
-                  })}
-                </div>
+
+                      {isExpanded && (
+                        <div className="texts-accordion-body">
+                          {useSubAccordions ? (
+                            sectionsForCol.map((group) => {
+                              const hasNamedSection = Boolean(group.section);
+                              const isSectionOpen =
+                                !hasNamedSection || resolvedOpenSectionKey === group.key;
+
+                              const verseBoxes =
+                                group.items.length > 0 ? (
+                                  <div className="texts-verse-grid">
+                                    {group.items.map(({ verse, index }) => {
+                                      const isSelected = isCollectionActive && index === safeVerseIdx;
+                                      return (
+                                        <button
+                                          key={verse.id}
+                                          type="button"
+                                          onClick={() => {
+                                            if (col.id !== activeCollection.id) {
+                                              onSelectCollection(col.id);
+                                            }
+                                            setVerseIdx(index);
+                                            setSelectedWordIndex(0);
+                                            setOpenSectionKey(group.key);
+                                            setIsSidebarOpen(false);
+                                          }}
+                                          title={verse.reference}
+                                          className={`texts-verse-pill ${
+                                            isSelected ? 'texts-verse-pill--active' : ''
+                                          }`}
+                                        >
+                                          {getShortVerseLabel(verse)}
+                                        </button>
+                                      );
+                                    })}
+                                  </div>
+                                ) : (
+                                  <p
+                                    style={{
+                                      margin: 0,
+                                      fontSize: '0.82rem',
+                                      color: 'var(--muted)',
+                                      lineHeight: 1.5,
+                                    }}
+                                  >
+                                    {lang === 'hi'
+                                      ? 'इस कांड के श्लोक जोड़े जाने पर यहाँ दिखाई देंगे।'
+                                      : 'Verses for this Kanda will appear here once added.'}
+                                  </p>
+                                );
+
+                              if (!hasNamedSection) {
+                                return <div key={group.key || 'default-section'}>{verseBoxes}</div>;
+                              }
+
+                              const countLabel =
+                                lang === 'hi'
+                                  ? group.items.length === 0
+                                    ? 'आगामी'
+                                    : `${group.items.length} श्लोक`
+                                  : group.items.length === 0
+                                  ? '0'
+                                  : `${group.items.length}`;
+
+                              return (
+                                <div
+                                  key={group.key}
+                                  style={{
+                                    borderRadius: 10,
+                                    border: isSectionOpen
+                                      ? '1px solid var(--plum)'
+                                      : '1px solid var(--line)',
+                                    background: isSectionOpen ? '#FFFFFF' : 'var(--surface)',
+                                    overflow: 'hidden',
+                                  }}
+                                >
+                                  <button
+                                    type="button"
+                                    aria-expanded={isSectionOpen}
+                                    onClick={() =>
+                                      setOpenSectionKey(isSectionOpen ? '' : group.key)
+                                    }
+                                    style={{
+                                      width: '100%',
+                                      display: 'flex',
+                                      alignItems: 'center',
+                                      justifyContent: 'space-between',
+                                      gap: 10,
+                                      padding: '9px 12px',
+                                      background: isSectionOpen
+                                        ? 'rgba(65, 29, 58, 0.05)'
+                                        : 'transparent',
+                                      border: 'none',
+                                      cursor: 'pointer',
+                                      textAlign: 'left',
+                                      color: 'var(--plum)',
+                                    }}
+                                  >
+                                    <span
+                                      style={{
+                                        display: 'flex',
+                                        alignItems: 'center',
+                                        gap: 7,
+                                        fontWeight: 700,
+                                        fontSize: '0.88rem',
+                                      }}
+                                    >
+                                      {isSectionOpen ? (
+                                        <ChevronUp size={15} />
+                                      ) : (
+                                        <ChevronDown size={15} />
+                                      )}
+                                      {group.section}
+                                    </span>
+                                    <span
+                                      style={{
+                                        fontSize: '0.73rem',
+                                        fontWeight: 600,
+                                        padding: '2px 8px',
+                                        borderRadius: 999,
+                                        background:
+                                          group.items.length > 0
+                                            ? 'rgba(65, 29, 58, 0.1)'
+                                            : 'rgba(110, 96, 86, 0.1)',
+                                        color: group.items.length > 0 ? 'var(--plum)' : 'var(--muted)',
+                                      }}
+                                    >
+                                      {countLabel}
+                                    </span>
+                                  </button>
+
+                                  {isSectionOpen && (
+                                    <div
+                                      style={{
+                                        padding: '10px 12px',
+                                        borderTop: '1px solid var(--line)',
+                                      }}
+                                    >
+                                      {verseBoxes}
+                                    </div>
+                                  )}
+                                </div>
+                              );
+                            })
+                          ) : (
+                            <div className="texts-verse-grid">
+                              {col.verses.map((verse, index) => {
+                                const isSelected = isCollectionActive && index === safeVerseIdx;
+                                return (
+                                  <button
+                                    key={verse.id}
+                                    type="button"
+                                    onClick={() => {
+                                      if (col.id !== activeCollection.id) {
+                                        onSelectCollection(col.id);
+                                      }
+                                      setVerseIdx(index);
+                                      setSelectedWordIndex(0);
+                                      setOpenSectionKey(null);
+                                      setIsSidebarOpen(false);
+                                    }}
+                                    title={verse.reference}
+                                    className={`texts-verse-pill ${
+                                      isSelected ? 'texts-verse-pill--active' : ''
+                                    }`}
+                                  >
+                                    {getShortVerseLabel(verse)}
+                                  </button>
+                                );
+                              })}
+                            </div>
+                          )}
+                        </div>
+                      )}
+                    </div>
+                  );
+                })}
               </div>
             </div>
           </aside>
@@ -723,7 +752,11 @@ export const TextsPage: React.FC<TextsPageProps> = ({
             <button
               type="button"
               className="btn-secondary"
-              onClick={() => setIsSidebarOpen(true)}
+              onClick={() => {
+                setExpandedCollectionId(activeCollection.id);
+                setOpenSectionKey(null);
+                setIsSidebarOpen(true);
+              }}
               aria-expanded={isSidebarOpen}
             >
               <PanelLeft size={16} />

@@ -1664,32 +1664,97 @@ html[lang='hi'] .site-header .nav-link {
 .texts-sidebar-col-list {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 6px;
+  gap: 8px;
+}
+
+.texts-accordion-card {
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  overflow: hidden;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.texts-accordion-card--open {
+  border-color: var(--plum);
+  background: #ffffff;
+  box-shadow: 0 6px 18px rgba(48, 22, 43, 0.08);
 }
 
 .texts-sidebar-col-btn {
-  padding: 9px 12px;
-  border-radius: 10px;
-  border: 1px solid var(--line);
-  background: var(--surface);
+  width: 100%;
+  padding: 10px 12px;
+  border: none;
+  background: transparent;
   color: var(--ink);
   text-align: left;
   cursor: pointer;
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: 10px;
-  transition: border-color 0.15s ease, background-color 0.15s ease;
 }
 
 .texts-sidebar-col-btn:hover {
-  border-color: var(--teal);
+  background: rgba(65, 29, 58, 0.05);
 }
 
 .texts-sidebar-col-btn--active,
-.texts-sidebar-col-btn--active:hover {
+.texts-sidebar-col-btn--active:hover,
+.texts-accordion-card--open > .texts-sidebar-col-btn,
+.texts-accordion-card--open > .texts-sidebar-col-btn:hover {
   background: var(--plum);
   color: var(--paper);
+}
+
+.texts-sidebar-col-sub {
+  font-size: 0.74rem;
+  line-height: 1.3;
+  color: var(--muted);
+}
+
+.texts-sidebar-col-btn--active .texts-sidebar-col-sub,
+.texts-accordion-card--open > .texts-sidebar-col-btn .texts-sidebar-col-sub {
+  color: rgba(250, 247, 242, 0.85);
+}
+
+.texts-accordion-body {
+  padding: 12px;
+  border-top: 1px solid var(--line);
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.texts-verse-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.texts-verse-pill {
+  min-width: 68px;
+  padding: 7px 12px;
+  border-radius: 9px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--plum);
+  font-weight: 600;
+  font-size: 0.86rem;
+  text-align: center;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.texts-verse-pill:hover {
   border-color: var(--plum);
+}
+
+.texts-verse-pill--active {
+  border: 1.5px solid var(--plum);
+  background: var(--plum);
+  color: #faf7f2;
 }
 
 .texts-reader-grid {

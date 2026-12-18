@@ -433,28 +433,11 @@ export class EclipseToggleElement extends ToggleBase {
     g.clearRect(0, 0, hw, hh);
     g.translate(-ox, -oy);
 
-    // Subtle warm corona / sun aura spilling outside the rounded pill onto the plum header
-    {
-      g.save();
-      g.globalCompositeOperation = 'lighter';
-      const lv = Math.pow(vis, 0.6);
-      const lc = smooth(0, 1, dk) * 0.4 + tot * 0.6;
-      const lg = g.createRadialGradient(SX, CY, 35, SX, CY, 210);
-      lg.addColorStop(
-        0,
-        `rgba(${Math.round(lerp(232, 255, lv))},${Math.round(lerp(207, 178, lv))},${Math.round(lerp(160, 96, lv))},${0.16 * lv + 0.16 * lc})`
-      );
-      lg.addColorStop(1, 'rgba(0,0,0,0)');
-      g.fillStyle = lg;
-      g.fillRect(ox, oy, hw, hh);
-      g.restore();
-    }
-
     // Antique brass & deep plum bezel frame matching Forgotten India header
     g.save();
-    g.shadowColor = 'rgba(20, 6, 18, 0.65)';
-    g.shadowBlur = 24;
-    g.shadowOffsetY = 8;
+    g.shadowColor = 'rgba(20, 6, 18, 0.55)';
+    g.shadowBlur = 12;
+    g.shadowOffsetY = 3;
     this.pill(g, WX - BZ, WY - BZ, TW + BZ * 2, TH + BZ * 2);
     g.fillStyle = '#2B1024';
     g.fill();
@@ -811,18 +794,19 @@ export class EclipseToggleElement extends ToggleBase {
 
     g.restore();
 
-    // Corona spilling over bezel rim at totality
+    // Corona shimmer clipped strictly to the brass bezel rim at totality
     if (tot > 0.01) {
       g.save();
       g.globalCompositeOperation = 'lighter';
-      const OR = RS + 66;
+      const OR = RS + 42;
       const og = g.createRadialGradient(SX, CY, 0, SX, CY, OR);
       og.addColorStop(0, 'rgba(232,207,160,0)');
       og.addColorStop((RS + 2) / OR, 'rgba(232,207,160,0)');
-      og.addColorStop((RS + 10) / OR, `rgba(255,238,204,${0.34 * tot})`);
+      og.addColorStop((RS + 10) / OR, `rgba(255,238,204,${0.32 * tot})`);
       og.addColorStop(1, 'rgba(232,207,160,0)');
+      this.pill(g, WX - BZ, WY - BZ, TW + BZ * 2, TH + BZ * 2);
       g.fillStyle = og;
-      g.fillRect(SX - 130, CY - 130, 260, 260);
+      g.fill();
       g.restore();
     }
 
