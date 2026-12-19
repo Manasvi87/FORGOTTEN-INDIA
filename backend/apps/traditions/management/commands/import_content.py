@@ -8,6 +8,7 @@ import yaml
 from django.core.management.base import BaseCommand, CommandError
 from django.db import transaction
 
+from apps.accounts.notifications import notify_new_verses_batch
 from apps.traditions.models import Claim, ClaimSource, Source, TextCollection, Tradition, VerseEntry
 
 CATEGORY_MAP = {
@@ -625,6 +626,14 @@ class Command(BaseCommand):
 
             if to_create:
                 VerseEntry.objects.bulk_create(to_create, batch_size=250)
+                collections_by_id = {col.pk: col for col in collections_seen.values()}
+                missing_col_ids = {
+                    v.collection_id for v in to_create if v.collection_id not in collections_by_id
+                }
+                if missing_col_ids:
+                    for col in TextCollection.objects.filter(pk__in=missing_col_ids):
+                        collections_by_id[col.pk] = col
+                notify_new_verses_batch(to_create, collections_by_id=collections_by_id)
             if to_update:
                 VerseEntry.objects.bulk_update(to_update, fields=verse_update_fields, batch_size=250)
 

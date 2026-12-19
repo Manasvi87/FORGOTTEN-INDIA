@@ -289,6 +289,95 @@ class ContentYAMLImportTests(TestCase):
         call_command("import_content", str(settings.PROJECT_ROOT / "content"), stdout=out)
         self.assertEqual(Tradition.objects.filter(slug="lighting-a-lamp").count(), 1)
 
+    def test_import_content_emits_grouped_notifications_for_new_verses(self) -> None:
+        from apps.accounts.models import User, UserNotification
+
+        active_user = User.objects.create_user(
+            full_name="Active Reader",
+            email="reader@example.com",
+            password="Password123!",
+        )
+        TextCollection.objects.create(
+            slug="test-gita",
+            name="Bhagavad Gita",
+            name_hi="भगवद्गीता",
+            era_note="Mahabharata",
+            description="Test scripture",
+        )
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "sources.yaml").write_text(
+                "sources:\n  - id: src-1\n    title: Valid Source\n    licence: Public Domain\n",
+                encoding="utf-8",
+            )
+            texts_dir = root / "texts"
+            texts_dir.mkdir()
+            sample_yaml = texts_dir / "sample.yaml"
+            sample_yaml.write_text(
+                "\n".join(
+                    [
+                        "collection_slug: test-gita",
+                        "verses:",
+                        "  - verse_id: tg-1-1",
+                        "    reference: Bhagavad Gita 1.1",
+                        "    reference_hi: भगवद्गीता 1.1",
+                        "    devanagari: धर्मक्षेत्रे कुरुक्षेत्रे",
+                        "    transliteration: dharmakshetre kurukshetre",
+                        "    line_meaning_en: On the field of dharma.",
+                        "    context_en: Opening line.",
+                        "  - verse_id: tg-1-2",
+                        "    reference: Bhagavad Gita 1.2",
+                        "    reference_hi: भगवद्गीता 1.2",
+                        "    devanagari: दृष्ट्वा तु पाण्डवानीकम्",
+                        "    transliteration: drishtva tu pandavanikam",
+                        "    line_meaning_en: Seeing the Pandava army.",
+                        "    context_en: Second line.",
+                    ]
+                ),
+                encoding="utf-8",
+            )
+
+            out = StringIO()
+            call_command("import_content", str(root), stdout=out)
+
+            notifs = UserNotification.objects.filter(
+                user=active_user, category=UserNotification.Category.TEXT
+            )
+            self.assertEqual(notifs.count(), 1)
+            notif = notifs.first()
+            assert notif is not None
+            self.assertEqual(notif.title, "2 New Verses in Bhagavad Gita")
+            self.assertIn("Bhagavad Gita 1.1 to Bhagavad Gita 1.2", notif.message)
+            self.assertEqual(notif.target_page, "texts")
+
+            # Re-running without changes does not emit duplicate notifications
+            call_command("import_content", str(root), stdout=out)
+            self.assertEqual(notifs.count(), 1)
+
+            # Adding 1 more verse emits a single-verse notification
+            sample_yaml.write_text(
+                sample_yaml.read_text(encoding="utf-8")
+                + "\n"
+                + "\n".join(
+                    [
+                        "  - verse_id: tg-1-3",
+                        "    reference: Bhagavad Gita 1.3",
+                        "    reference_hi: भगवद्गीता 1.3",
+                        "    devanagari: पश्यैतां पाण्डुपुत्राणाम्",
+                        "    transliteration: pasyaitam panduputranam",
+                        "    line_meaning_en: Behold this mighty army.",
+                        "    context_en: Third line.",
+                    ]
+                ),
+                encoding="utf-8",
+            )
+            call_command("import_content", str(root), stdout=out)
+            self.assertEqual(notifs.count(), 2)
+            latest = notifs.order_by("-id").first()
+            assert latest is not None
+            self.assertEqual(latest.title, "New Verse in Bhagavad Gita")
+            self.assertIn("Bhagavad Gita 1.3", latest.message)
+
     def test_import_content_rejects_missing_source_id_with_file_and_line(self) -> None:
         with TemporaryDirectory() as tmp:
             root = Path(tmp)

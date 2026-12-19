@@ -65,6 +65,58 @@ def notify_all_account_users(
     return len(rows)
 
 
+def notify_new_verses_batch(verses, *, collections_by_id: dict[int, object] | None = None) -> int:
+    """Emit per-collection notifications after bulk-inserting new VerseEntry rows."""
+    if is_notifications_suppressed() or not verses:
+        return 0
+
+    grouped: dict[int, list] = {}
+    for verse in verses:
+        grouped.setdefault(verse.collection_id, []).append(verse)
+
+    if collections_by_id is None:
+        from apps.traditions.models import TextCollection
+
+        collections_by_id = {
+            c.pk: c for c in TextCollection.objects.filter(pk__in=list(grouped.keys()))
+        }
+
+    total_created = 0
+    for col_id, col_verses in grouped.items():
+        col = collections_by_id.get(col_id)
+        col_name = getattr(col, "name", "") or "Ancient Texts"
+        col_name_hi = getattr(col, "name_hi", "") or col_name
+        count = len(col_verses)
+        first = col_verses[0]
+        last = col_verses[-1]
+        first_ref = first.reference or first.verse_id
+        first_ref_hi = first.reference_hi or first_ref
+        last_ref = last.reference or last.verse_id
+        last_ref_hi = last.reference_hi or last_ref
+
+        if count == 1:
+            total_created += notify_all_account_users(
+                category=UserNotification.Category.TEXT,
+                title=f"New Verse in {col_name}",
+                title_hi=f"{col_name_hi} में नया श्लोक",
+                message=f"Added {first_ref} with word-by-word meanings and context.",
+                message_hi=f"शब्दार्थ और संदर्भ सहित {first_ref_hi} जोड़ा गया।",
+                target_page="texts",
+            )
+        else:
+            range_en = first_ref if first_ref == last_ref else f"{first_ref} to {last_ref}"
+            range_hi = first_ref_hi if first_ref_hi == last_ref_hi else f"{first_ref_hi} से {last_ref_hi}"
+            total_created += notify_all_account_users(
+                category=UserNotification.Category.TEXT,
+                title=f"{count} New Verses in {col_name}",
+                title_hi=f"{col_name_hi} में {count} नए श्लोक",
+                message=f"Added {range_en} ({count} shlokas) with word-by-word meanings and context.",
+                message_hi=f"शब्दार्थ और संदर्भ सहित {range_hi} ({count} नए श्लोक) जोड़े गए।",
+                target_page="texts",
+            )
+    return total_created
+
+
 def notify_submitter_of_story_decision(story, *, approved: bool) -> int:
     """Notify the author of a submitted elder story when it is approved or rejected."""
     author = getattr(story, "submitted_by", None)
