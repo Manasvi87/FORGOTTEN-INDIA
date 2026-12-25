@@ -112,18 +112,48 @@ def answer_api(question: str, history=None, lang: str = "en", visitor_language: 
         msgs += [{"role": "user", "content": uq}, {"role": "assistant", "content": ba}]
     msgs.append({"role": "user", "content": user_prompt})
 
-    r = ollama.chat(model="llama3.1:8b", messages=msgs, options={"temperature": 0.2})  # noqa: F821
+    r = ollama.chat(  # noqa: F821
+        model="llama3.1:8b",
+        messages=msgs,
+        options={"temperature": 0.2},
+        keep_alive=-1,
+    )
     reply = _safe_clean(r["message"]["content"])
     sources = [chunks[i]["source"] for i in idx]  # noqa: F821
     return reply, sources, (label, round(float(p), 2))
 
 
+# Pre-warm Llama 3.1 8B in VRAM and pin with keep_alive=-1 so it stays ~3-6s fast during demos
+try:
+    import gc, torch
+
+    gc.collect()
+    if torch.cuda.is_available():
+        torch.cuda.empty_cache()
+    ollama.chat(  # noqa: F821
+        model="llama3.1:8b",
+        messages=[{"role": "user", "content": "hi"}],
+        options={"num_predict": 1},
+        keep_alive=-1,
+    )
+except Exception as warm_exc:
+    print("Warm-up note:", warm_exc)
+
+
 # 2. FastAPI app
 from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 import uvicorn
 
 app = FastAPI(title="Forgotten India Guide API")
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=False,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 
 class ChatRequest(BaseModel):

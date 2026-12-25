@@ -697,6 +697,8 @@ export interface GuideAskResponse {
   intent?: string;
   confidence?: number | null;
   sources: string[];
+  colab_url?: string;
+  fallback_reason?: string;
   tradition?: string;
   today?: string;
   claims?: Array<{
@@ -707,16 +709,64 @@ export interface GuideAskResponse {
   }>;
 }
 
+function formatColabSourceLabel(src: string): string {
+  const cleaned = src.replace(/\\/g, '/').trim();
+  if (!cleaned) return '';
+  const stem = (cleaned.split('/').pop() || '').replace(/\.md$/i, '');
+  return stem.replace(/_/g, ' ').replace(/\b\w/g, (ch) => ch.toUpperCase()).trim();
+}
+
 export const guideApi = {
-  ask(input: {
+  async ask(input: {
     question: string;
     history?: GuideChatTurn[];
     lang: 'en' | 'hi';
     visitor_language: string;
   }): Promise<GuideAskResponse> {
-    return apiRequest<GuideAskResponse>('/api/guide/ask/', {
+    const res = await apiRequest<GuideAskResponse>('/api/guide/ask/', {
       method: 'POST',
       body: input,
     });
+    if (res.mode === 'archive_fallback' && res.colab_url) {
+      const controller = new AbortController();
+      const timer = window.setTimeout(() => controller.abort(), 32000);
+      try {
+        const directResp = await fetch(`${res.colab_url.replace(/\/+$/, '')}/chat`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify(input),
+          signal: controller.signal,
+        });
+        if (directResp.ok) {
+          const directJson = (await directResp.json()) as {
+            answer?: string;
+            sources?: string[];
+            intent?: string;
+            confidence?: number | null;
+          };
+          if (directJson.answer && directJson.answer.trim()) {
+            const labels = Array.from(
+              new Set((directJson.sources || []).map((s) => formatColabSourceLabel(String(s))).filter(Boolean))
+            );
+            return {
+              question: input.question,
+              answer: directJson.answer.trim(),
+              mode: 'colab',
+              intent: directJson.intent || '',
+              confidence: directJson.confidence ?? null,
+              sources: labels,
+              tradition: '',
+              today: '',
+              claims: [],
+            };
+          }
+        }
+      } catch {
+        // Ignore direct CORS/timeout error and preserve Render archive fallback
+      } finally {
+        window.clearTimeout(timer);
+      }
+    }
+    return res;
   },
 };

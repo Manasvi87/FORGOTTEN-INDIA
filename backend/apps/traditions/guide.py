@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import http.client
 import json
 import logging
 import urllib.error
@@ -69,10 +70,10 @@ def _call_colab_chat(
         headers={
             "Content-Type": "application/json",
             "Accept": "application/json",
-            "User-Agent": "ForgottenIndia-GuideProxy/1.0",
+            "User-Agent": "curl/8.5.0",
         },
     )
-    timeout = int(getattr(settings, "CHATBOT_TIMEOUT_SECONDS", 28) or 28)
+    timeout = int(getattr(settings, "CHATBOT_TIMEOUT_SECONDS", 45) or 45)
     with urllib.request.urlopen(req, timeout=timeout) as resp:  # noqa: S310
         raw = json.loads(resp.read().decode("utf-8"))
 
@@ -231,6 +232,7 @@ def ask_guide(
             normalized_history.append({"role": role, "content": content})
 
     endpoint = resolve_guide_endpoint()
+    fallback_reason = ""
     if endpoint:
         try:
             return _call_colab_chat(
@@ -240,7 +242,19 @@ def ask_guide(
                 lang=lang,
                 visitor_language=visitor_language,
             )
-        except (urllib.error.URLError, TimeoutError, ValueError, json.JSONDecodeError) as exc:
+        except (
+            urllib.error.URLError,
+            http.client.HTTPException,
+            TimeoutError,
+            OSError,
+            ValueError,
+            json.JSONDecodeError,
+        ) as exc:
+            fallback_reason = f"{type(exc).__name__}: {exc}"[:160]
             logger.warning("Colab Guide endpoint %s failed (%s); falling back to archive.", endpoint, exc)
 
-    return _build_archive_fallback(question, lang)
+    fallback = _build_archive_fallback(question, lang)
+    if endpoint:
+        fallback["colab_url"] = endpoint
+        fallback["fallback_reason"] = fallback_reason
+    return fallback

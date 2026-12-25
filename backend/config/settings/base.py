@@ -151,7 +151,7 @@ TWILIO_FROM_NUMBER = os.environ.get("TWILIO_FROM_NUMBER", "")
 GOOGLE_OAUTH_CLIENT_ID = os.environ.get("GOOGLE_OAUTH_CLIENT_ID", "").strip()
 CHATBOT_API_URL = os.environ.get("CHATBOT_API_URL", "").strip().rstrip("/")
 CHATBOT_REGISTER_SECRET = os.environ.get("CHATBOT_REGISTER_SECRET", "").strip()
-CHATBOT_TIMEOUT_SECONDS = int(os.environ.get("CHATBOT_TIMEOUT_SECONDS", "28"))
+CHATBOT_TIMEOUT_SECONDS = int(os.environ.get("CHATBOT_TIMEOUT_SECONDS", "45"))
 
 
 def postgres_db_config() -> dict:
