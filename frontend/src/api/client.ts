@@ -182,17 +182,11 @@ export async function apiRequest<T>(
 ): Promise<T> {
   const { method = 'GET', body, token, retryOnWake = false } = options;
 
-  if (method !== 'GET' || !retryOnWake) {
+  if (!retryOnWake) {
     return performApiFetch<T>(path, { method, body, token });
   }
 
-  const key = `${path}::${token ?? ''}`;
-  const existing = inFlightWakeGets.get(key) as Promise<T> | undefined;
-  if (existing) {
-    return existing;
-  }
-
-  const runWithRetries = (async (): Promise<T> => {
+  const executeWithRetries = async (): Promise<T> => {
     let lastError: unknown;
     for (let attempt = 0; attempt <= WAKE_RETRY_DELAYS_MS.length; attempt += 1) {
       try {
@@ -208,7 +202,19 @@ export async function apiRequest<T>(
       }
     }
     throw lastError;
-  })().finally(() => {
+  };
+
+  if (method !== 'GET') {
+    return executeWithRetries();
+  }
+
+  const key = `${path}::${token ?? ''}`;
+  const existing = inFlightWakeGets.get(key) as Promise<T> | undefined;
+  if (existing) {
+    return existing;
+  }
+
+  const runWithRetries = executeWithRetries().finally(() => {
     inFlightWakeGets.delete(key);
   });
 
@@ -726,6 +732,7 @@ export const guideApi = {
     const res = await apiRequest<GuideAskResponse>('/api/guide/ask/', {
       method: 'POST',
       body: input,
+      retryOnWake: true,
     });
     if (res.mode === 'archive_fallback' && res.colab_url) {
       const controller = new AbortController();

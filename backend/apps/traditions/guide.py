@@ -5,15 +5,19 @@ from __future__ import annotations
 import http.client
 import json
 import logging
+import re
 import urllib.error
 import urllib.request
+from functools import reduce
+from operator import or_
 from typing import Any
 
 from django.conf import settings
 from django.db import DatabaseError
+from django.db.models import Q
 
-from .models import GuideEndpointConfig
-from .search import search_archive
+from .models import GuideEndpointConfig, ShlokaOfDay, Tradition, VerseEntry
+from .serializers import serialize_tradition
 
 logger = logging.getLogger(__name__)
 
@@ -101,52 +105,128 @@ def _call_colab_chat(
     }
 
 
+_STOPWORDS = frozenset(
+    {
+        "a", "an", "and", "are", "as", "at", "be", "by", "can", "do", "does",
+        "for", "from", "how", "i", "in", "is", "it", "me", "my", "of", "on",
+        "or", "should", "tell", "that", "the", "this", "to", "what", "when",
+        "where", "which", "who", "why", "will", "with", "you", "your", "most",
+        "famous", "about", "indian", "tradition", "traditions", "website", "site",
+    }
+)
+
+
+def _extract_query_terms(question: str) -> list[str]:
+    tokens = re.findall(r"[a-z0-9\u0900-\u097f]+", (question or "").lower())
+    meaningful = [t for t in tokens if len(t) >= 2 and t not in _STOPWORDS]
+    return (meaningful or tokens)[:5]
+
+
 def _build_archive_fallback(question: str, lang: str) -> dict[str, Any]:
-    """Ground answers in live Postgres Tradition / Verse / Shloka records when Colab is offline."""
-    results = search_archive(question, "hi" if lang == "hi" else "en")
+    """Lightweight single-row DB fallback when Colab is offline (safe on 512MB Render)."""
+    resolved_lang = "hi" if lang == "hi" else "en"
+    terms = _extract_query_terms(question)
 
-    traditions = results.get("traditions") or []
-    if traditions:
-        item = traditions[0]
-        claims = [
-            {
-                "claim": c["claim"],
-                "level": c["level"],
-                "labelOverride": c.get("labelOverride") or "",
-                "citation": c.get("citation") or "",
+    if terms:
+        tradition_q = reduce(
+            or_,
+            [
+                Q(title__icontains=t)
+                | Q(title_hi__icontains=t)
+                | Q(sanskrit_or_local_term__icontains=t)
+                | Q(short_summary__icontains=t)
+                | Q(short_summary_hi__icontains=t)
+                for t in terms
+            ],
+        )
+        matched_tradition = (
+            Tradition.objects.filter(status=Tradition.Status.PUBLISHED)
+            .filter(tradition_q)
+            .prefetch_related("claims")
+            .first()
+        )
+        if matched_tradition is not None:
+            item = serialize_tradition(matched_tradition, resolved_lang)
+            claims = [
+                {
+                    "claim": c["claim"],
+                    "level": c["level"],
+                    "labelOverride": c.get("labelOverride") or "",
+                    "citation": c.get("citation") or "",
+                }
+                for c in (item.get("claims") or [])[:2]
+            ]
+            summary_parts = [p for p in (item.get("shortSummary"), item.get("thenSummary")) if p]
+            return {
+                "question": question,
+                "answer": " ".join(summary_parts).strip(),
+                "mode": "archive_fallback",
+                "intent": "tradition_question",
+                "confidence": None,
+                "sources": [item.get("title") or "Traditions Archive"],
+                "tradition": item.get("thenSummary") or "",
+                "today": item.get("nowSummary") or "",
+                "claims": claims,
             }
-            for c in (item.get("claims") or [])[:2]
-        ]
-        summary_parts = [p for p in (item.get("shortSummary"), item.get("thenSummary")) if p]
-        return {
-            "question": question,
-            "answer": " ".join(summary_parts).strip(),
-            "mode": "archive_fallback",
-            "intent": "tradition_question",
-            "confidence": None,
-            "sources": [item.get("title") or "Traditions Archive"],
-            "tradition": item.get("thenSummary") or "",
-            "today": item.get("nowSummary") or "",
-            "claims": claims,
-        }
 
-    texts = results.get("texts") or []
-    if texts:
-        col = texts[0]
-        verses = col.get("verses") or []
-        if verses:
-            v = verses[0]
-            ref = v.get("reference") or col.get("name") or "Ancient Texts"
-            meaning = v.get("lineMeaning") or ""
-            ctx = v.get("context") or ""
+        verse_q = reduce(
+            or_,
+            [
+                Q(collection__name__icontains=t)
+                | Q(collection__name_hi__icontains=t)
+                | Q(reference__icontains=t)
+                | Q(line_meaning__icontains=t)
+                | Q(line_meaning_hi__icontains=t)
+                | Q(context__icontains=t)
+                for t in terms
+            ],
+        )
+        verse = (
+            VerseEntry.objects.select_related("collection")
+            .only(
+                "verse_id",
+                "reference",
+                "reference_hi",
+                "devanagari",
+                "line_meaning",
+                "line_meaning_hi",
+                "context",
+                "context_hi",
+                "collection__name",
+                "collection__name_hi",
+            )
+            .filter(verse_q)
+            .first()
+        )
+        if verse is not None:
+            col_name = (
+                verse.collection.name_hi
+                if resolved_lang == "hi" and verse.collection.name_hi
+                else verse.collection.name
+            )
+            ref = (
+                verse.reference_hi
+                if resolved_lang == "hi" and verse.reference_hi
+                else verse.reference
+            ) or col_name
+            meaning = (
+                verse.line_meaning_hi
+                if resolved_lang == "hi" and verse.line_meaning_hi
+                else verse.line_meaning
+            )
+            ctx = (
+                verse.context_hi
+                if resolved_lang == "hi" and verse.context_hi
+                else verse.context
+            )
             return {
                 "question": question,
                 "answer": f"{ref}: {meaning}".strip(),
                 "mode": "archive_fallback",
                 "intent": "tradition_question",
                 "confidence": None,
-                "sources": [col.get("name") or "Ancient Texts"],
-                "tradition": f"{v.get('devanagari', '')} — {meaning}".strip(" —"),
+                "sources": [col_name or "Ancient Texts"],
+                "tradition": f"{verse.devanagari} — {meaning}".strip(" —"),
                 "today": ctx,
                 "claims": [
                     {
@@ -158,27 +238,43 @@ def _build_archive_fallback(question: str, lang: str) -> dict[str, Any]:
                 ],
             }
 
-    shlokas = results.get("shlokas") or []
-    if shlokas:
-        s = shlokas[0]
-        return {
-            "question": question,
-            "answer": f"{s.get('source', '')}: {s.get('meaning', '')}".strip(": "),
-            "mode": "archive_fallback",
-            "intent": "tradition_question",
-            "confidence": None,
-            "sources": [s.get("source") or "Today's Shloka"],
-            "tradition": s.get("meaning") or "",
-            "today": s.get("context") or "",
-            "claims": [
-                {
-                    "claim": s.get("didYouKnow") or s.get("meaning") or "",
-                    "level": "Supported",
-                    "labelOverride": "",
-                    "citation": s.get("source") or "Primary Scripture",
-                }
+        shloka_q = reduce(
+            or_,
+            [
+                Q(source__icontains=t)
+                | Q(meaning__icontains=t)
+                | Q(meaning_hi__icontains=t)
+                | Q(did_you_know__icontains=t)
+                for t in terms
             ],
-        }
+        )
+        shloka = ShlokaOfDay.objects.filter(shloka_q).first()
+        if shloka is not None:
+            meaning = shloka.meaning_hi if resolved_lang == "hi" and shloka.meaning_hi else shloka.meaning
+            ctx = shloka.context_hi if resolved_lang == "hi" and shloka.context_hi else shloka.context
+            did_you_know = (
+                shloka.did_you_know_hi
+                if resolved_lang == "hi" and shloka.did_you_know_hi
+                else shloka.did_you_know
+            )
+            return {
+                "question": question,
+                "answer": f"{shloka.source}: {meaning}".strip(": "),
+                "mode": "archive_fallback",
+                "intent": "tradition_question",
+                "confidence": None,
+                "sources": [shloka.source or "Today's Shloka"],
+                "tradition": meaning,
+                "today": ctx,
+                "claims": [
+                    {
+                        "claim": did_you_know or meaning,
+                        "level": "Supported",
+                        "labelOverride": "",
+                        "citation": shloka.source or "Primary Scripture",
+                    }
+                ],
+            }
 
     if lang == "hi":
         answer_hi = (
