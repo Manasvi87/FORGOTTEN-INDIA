@@ -479,7 +479,21 @@ export const TextsPage: React.FC<TextsPageProps> = ({
   }
 
   return (
-    <div className={lang === 'hi' ? 'devanagari-text' : ''}>
+    <div className={`${lang === 'hi' ? 'devanagari-text ' : ''}texts-reader-view`}>
+      <div className="texts-reader-backdrop" aria-hidden="true">
+        <img
+          src="/images/palm-leaf-manuscript.jpg"
+          alt=""
+          className="texts-reader-backdrop-img texts-reader-backdrop-img--left"
+          decoding="async"
+        />
+        <img
+          src={getCollectionImage(activeCollection.id)}
+          alt=""
+          className="texts-reader-backdrop-img texts-reader-backdrop-img--right"
+          decoding="async"
+        />
+      </div>
       {/* Collapsible Sidebar Drawer containing collections, Kandas, and verse buttons */}
       {isSidebarOpen && (
         <>
