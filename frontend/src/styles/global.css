@@ -57,7 +57,7 @@ html[lang='hi'] .site-header .nav-link {
   display: flex;
   flex-direction: column;
   background-color: var(--paper);
-  overflow-x: hidden;
+  overflow-x: clip;
   position: relative;
 }
 
@@ -1617,11 +1617,12 @@ html[lang='hi'] .site-header .nav-link {
   display: flex;
   flex-direction: column;
   align-items: center;
+  padding: 8px 0;
 }
 
 .texts-side-nav-btn {
   position: sticky;
-  top: calc(50vh - 23px);
+  top: clamp(92px, calc(50vh - 23px), 520px);
   width: 46px;
   height: 46px;
   border-radius: 999px;
