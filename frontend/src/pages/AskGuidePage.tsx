@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Globe2, RefreshCw, Send } from 'lucide-react';
+import { Globe2, RefreshCw, RotateCcw, Send, Sparkles } from 'lucide-react';
 import { GuideChatTurn, guideApi } from '../api/client';
 import { EvidenceBadge } from '../components/EvidenceBadge';
 import {
@@ -94,9 +94,7 @@ export const AskGuidePage: React.FC = () => {
   const [visitorLanguage, setVisitorLanguage] = useState<GuideLanguage>('English');
   const [inputValue, setInputValue] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [history, setHistory] = useState<GuideThreadItem[]>([
-    { ...GUIDE_KNOWLEDGE_BASE[0], id: 'starter-0' },
-  ]);
+  const [history, setHistory] = useState<GuideThreadItem[]>([]);
   const chatStreamRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -265,6 +263,87 @@ export const AskGuidePage: React.FC = () => {
         {/* Conversation panel */}
         <section className="paper-card" style={{ padding: '22px 24px' }}>
           <div className="chat-stream" ref={chatStreamRef}>
+            {history.length === 0 && (
+              <div className="chat-bubble-guide">
+                <div
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: 8,
+                    marginBottom: 10,
+                  }}
+                >
+                  <Sparkles size={16} color="var(--plum)" />
+                  <span
+                    className={visitorLanguage.includes('हिन्दी') ? 'devanagari-text' : ''}
+                    style={{ fontWeight: 700, color: 'var(--plum)', fontSize: '0.92rem' }}
+                  >
+                    {t.guide.guideLabel} • {visitorLanguage}
+                  </span>
+                </div>
+
+                <p
+                  className={lang === 'hi' || visitorLanguage.includes('हिन्दी') ? 'devanagari-text' : ''}
+                  style={{
+                    margin: '0 0 8px',
+                    fontSize: '0.98rem',
+                    fontWeight: 600,
+                    color: 'var(--ink)',
+                    lineHeight: 1.55,
+                  }}
+                >
+                  {lang === 'hi' || visitorLanguage === 'हिन्दी (Hindi)'
+                    ? 'नमस्ते — किसी भी भारतीय परंपरा, पर्व, क्षेत्रीय भोजन, पारंपरिक वेशभूषा या संस्कृत श्लोक के पीछे का वास्तविक इतिहास पूछें।'
+                    : visitorLanguage === 'தமிழ் (Tamil)'
+                    ? 'வணக்கம் — இந்திய மரபுகள், திருவிழாக்கள், பிராந்திய உணவுகள், உடைகள் மற்றும் பண்டைய நூல்களின் பின்னணியை என்னிடம் கேளுங்கள்.'
+                    : visitorLanguage === 'Français (Visitor)'
+                    ? 'Namaste — posez-moi vos questions sur les rituels indiens, les cuisines et tenues régionales, les fêtes ou les textes anciens.'
+                    : 'Namaste — ask me the story behind any Indian ritual, festival, regional dish, traditional attire, or sacred verse.'}
+                </p>
+
+                <p
+                  className={lang === 'hi' ? 'devanagari-text' : ''}
+                  style={{
+                    margin: '0 0 14px',
+                    fontSize: '0.9rem',
+                    color: 'var(--muted)',
+                    lineHeight: 1.55,
+                  }}
+                >
+                  {lang === 'hi'
+                    ? 'उत्तर हमारे 15+ प्रमाणित मिथक-तथ्य अभिलेखों, सभी 36 राज्यों व केंद्र शासित प्रदेशों की सामग्री और मूल ग्रंथों पर आधारित होते हैं।'
+                    : 'Grounded in our audited traditions archive, heritage records across all 36 States & Union Territories, and primary Sanskrit & regional texts.'}
+                </p>
+
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+                  {(lang === 'hi'
+                    ? [
+                        'तुलसी विवाह क्यों मनाया जाता है?',
+                        'केरल का पारंपरिक भोजन क्या है?',
+                        'राजस्थान की पारंपरिक वेशभूषा और बांधनी क्या है?',
+                        'मुण्डकोपनिषद् में सत्यमेव जयते का क्या अर्थ है?',
+                      ]
+                    : [
+                        'Why do we celebrate Tulsi Vivah?',
+                        'What is the traditional cuisine of Kerala?',
+                        'Tell me about traditional attire of Rajasthan',
+                        'What does Satyameva Jayate mean in Mundaka Upanishad?',
+                      ]
+                  ).map((prompt) => (
+                    <button
+                      key={prompt}
+                      type="button"
+                      className={`filter-chip ${lang === 'hi' ? 'devanagari-text' : ''}`}
+                      style={{ fontSize: '0.83rem', padding: '7px 12px' }}
+                      onClick={() => handleAsk(prompt)}
+                    >
+                      {prompt}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+
             {history.map((rawExchange) => {
               const exchange = rawExchange.answerText
                 ? rawExchange
@@ -449,6 +528,19 @@ export const AskGuidePage: React.FC = () => {
             <button type="submit" className="btn-primary" disabled={isSubmitting}>
               {t.guide.askBtn} <Send size={15} />
             </button>
+            {history.length > 0 && (
+              <button
+                type="button"
+                className="btn-ghost"
+                disabled={isSubmitting}
+                onClick={() => setHistory([])}
+                title={lang === 'hi' ? 'नई बातचीत शुरू करें' : 'Clear conversation'}
+                aria-label={lang === 'hi' ? 'नई बातचीत शुरू करें' : 'Clear conversation'}
+                style={{ padding: '10px 12px', borderRadius: 999 }}
+              >
+                <RotateCcw size={15} />
+              </button>
+            )}
           </form>
         </section>
       </div>
