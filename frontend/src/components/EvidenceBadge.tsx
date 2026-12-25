@@ -18,7 +18,7 @@ export const EvidenceBadge: React.FC<EvidenceBadgeProps> = ({ level, labelOverri
     return (
       <span className="ev-badge ev-badge--supported">
         <CheckCircle2 size={12} />
-        {labelOverride ?? ev.supported}
+        {labelOverride || ev.supported}
       </span>
     );
   }
@@ -26,14 +26,14 @@ export const EvidenceBadge: React.FC<EvidenceBadgeProps> = ({ level, labelOverri
     return (
       <span className="ev-badge ev-badge--uncertain">
         <HelpCircle size={12} />
-        {labelOverride ?? ev.uncertain}
+        {labelOverride || ev.uncertain}
       </span>
     );
   }
   return (
     <span className="ev-badge ev-badge--unsupported">
       <XCircle size={12} />
-      {labelOverride ?? ev.unsupported}
+      {labelOverride || ev.unsupported}
     </span>
   );
 };

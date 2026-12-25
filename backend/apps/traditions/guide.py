@@ -1,0 +1,246 @@
+"""Ask the Guide orchestration: live Colab RAG bridge with verified archive fallback."""
+
+from __future__ import annotations
+
+import json
+import logging
+import urllib.error
+import urllib.request
+from typing import Any
+
+from django.conf import settings
+from django.db import DatabaseError
+
+from .models import GuideEndpointConfig
+from .search import search_archive
+
+logger = logging.getLogger(__name__)
+
+
+def resolve_guide_endpoint() -> str:
+    """Return active DB-configured Colab/LLM endpoint URL, falling back to env setting."""
+    try:
+        db_url = (
+            GuideEndpointConfig.objects.filter(is_active=True)
+            .exclude(api_url="")
+            .order_by("-updated_at")
+            .values_list("api_url", flat=True)
+            .first()
+        )
+        if db_url:
+            return db_url.strip().rstrip("/")
+    except DatabaseError:
+        pass
+    return (getattr(settings, "CHATBOT_API_URL", "") or "").strip().rstrip("/")
+
+
+def _format_source_label(source_path: str) -> str:
+    """Convert internal markdown path into a concise human-readable section label."""
+    cleaned = (source_path or "").replace("\\", "/").strip()
+    if not cleaned:
+        return ""
+    stem = cleaned.rsplit("/", 1)[-1]
+    if stem.endswith(".md"):
+        stem = stem[:-3]
+    return stem.replace("_", " ").strip().title()
+
+
+def _call_colab_chat(
+    endpoint: str,
+    *,
+    question: str,
+    history: list[dict[str, str]],
+    lang: str,
+    visitor_language: str,
+) -> dict[str, Any]:
+    """Send chat query + recent turns to the Colab FastAPI endpoint."""
+    payload = json.dumps(
+        {
+            "question": question,
+            "history": history[-6:],
+            "lang": lang,
+            "visitor_language": visitor_language,
+        }
+    ).encode("utf-8")
+    req = urllib.request.Request(
+        f"{endpoint}/chat",
+        data=payload,
+        method="POST",
+        headers={
+            "Content-Type": "application/json",
+            "Accept": "application/json",
+            "User-Agent": "ForgottenIndia-GuideProxy/1.0",
+        },
+    )
+    timeout = int(getattr(settings, "CHATBOT_TIMEOUT_SECONDS", 28) or 28)
+    with urllib.request.urlopen(req, timeout=timeout) as resp:  # noqa: S310
+        raw = json.loads(resp.read().decode("utf-8"))
+
+    answer_text = str(raw.get("answer") or "").strip()
+    if not answer_text:
+        raise ValueError("Colab endpoint returned an empty answer.")
+
+    raw_sources = raw.get("sources") or []
+    sources: list[str] = []
+    for s in raw_sources:
+        label = _format_source_label(str(s))
+        if label and label not in sources:
+            sources.append(label)
+
+    return {
+        "question": question,
+        "answer": answer_text,
+        "mode": "colab",
+        "intent": str(raw.get("intent") or ""),
+        "confidence": raw.get("confidence"),
+        "sources": sources,
+        "tradition": "",
+        "today": "",
+        "claims": [],
+    }
+
+
+def _build_archive_fallback(question: str, lang: str) -> dict[str, Any]:
+    """Ground answers in live Postgres Tradition / Verse / Shloka records when Colab is offline."""
+    results = search_archive(question, "hi" if lang == "hi" else "en")
+
+    traditions = results.get("traditions") or []
+    if traditions:
+        item = traditions[0]
+        claims = [
+            {
+                "claim": c["claim"],
+                "level": c["level"],
+                "labelOverride": c.get("labelOverride") or "",
+                "citation": c.get("citation") or "",
+            }
+            for c in (item.get("claims") or [])[:2]
+        ]
+        summary_parts = [p for p in (item.get("shortSummary"), item.get("thenSummary")) if p]
+        return {
+            "question": question,
+            "answer": " ".join(summary_parts).strip(),
+            "mode": "archive_fallback",
+            "intent": "tradition_question",
+            "confidence": None,
+            "sources": [item.get("title") or "Traditions Archive"],
+            "tradition": item.get("thenSummary") or "",
+            "today": item.get("nowSummary") or "",
+            "claims": claims,
+        }
+
+    texts = results.get("texts") or []
+    if texts:
+        col = texts[0]
+        verses = col.get("verses") or []
+        if verses:
+            v = verses[0]
+            ref = v.get("reference") or col.get("name") or "Ancient Texts"
+            meaning = v.get("lineMeaning") or ""
+            ctx = v.get("context") or ""
+            return {
+                "question": question,
+                "answer": f"{ref}: {meaning}".strip(),
+                "mode": "archive_fallback",
+                "intent": "tradition_question",
+                "confidence": None,
+                "sources": [col.get("name") or "Ancient Texts"],
+                "tradition": f"{v.get('devanagari', '')} — {meaning}".strip(" —"),
+                "today": ctx,
+                "claims": [
+                    {
+                        "claim": meaning or ref,
+                        "level": "Supported",
+                        "labelOverride": "",
+                        "citation": ref,
+                    }
+                ],
+            }
+
+    shlokas = results.get("shlokas") or []
+    if shlokas:
+        s = shlokas[0]
+        return {
+            "question": question,
+            "answer": f"{s.get('source', '')}: {s.get('meaning', '')}".strip(": "),
+            "mode": "archive_fallback",
+            "intent": "tradition_question",
+            "confidence": None,
+            "sources": [s.get("source") or "Today's Shloka"],
+            "tradition": s.get("meaning") or "",
+            "today": s.get("context") or "",
+            "claims": [
+                {
+                    "claim": s.get("didYouKnow") or s.get("meaning") or "",
+                    "level": "Supported",
+                    "labelOverride": "",
+                    "citation": s.get("source") or "Primary Scripture",
+                }
+            ],
+        }
+
+    if lang == "hi":
+        answer_hi = (
+            "अभी लाइव AI गाइड सर्वर जुड़ा नहीं है और इस प्रश्न के लिए अभिलेख में सीधा प्रविष्टि मिलान नहीं मिला। "
+            "आप ऊपर खोज बार, 'परंपराएँ', या 'प्राचीन ग्रंथ' में विषय देख सकते हैं, या सामान्य परंपरा प्रश्न पूछ सकते हैं।"
+        )
+        return {
+            "question": question,
+            "answer": answer_hi,
+            "mode": "archive_fallback",
+            "intent": "unclear",
+            "confidence": None,
+            "sources": [],
+            "tradition": "",
+            "today": "",
+            "claims": [],
+        }
+
+    return {
+        "question": question,
+        "answer": (
+            "I don't have a verified archive entry matching that exact question right now while the live AI Guide notebook is offline. "
+            "Try asking about everyday Indian customs (like temple footwear, lighting a diya, touching elders' feet, or kalava), "
+            "festivals, or explore Traditions and Ancient Texts in the navigation bar."
+        ),
+        "mode": "archive_fallback",
+        "intent": "unclear",
+        "confidence": None,
+        "sources": [],
+        "tradition": "",
+        "today": "",
+        "claims": [],
+    }
+
+
+def ask_guide(
+    question: str,
+    *,
+    history: list[dict[str, str]] | None = None,
+    lang: str = "en",
+    visitor_language: str = "English",
+) -> dict[str, Any]:
+    """Query the live Colab chatbot first and fall back to verified DB search on failure."""
+    normalized_history: list[dict[str, str]] = []
+    for item in history or []:
+        if not isinstance(item, dict):
+            continue
+        role = str(item.get("role") or "").strip().lower()
+        content = str(item.get("content") or "").strip()
+        if role in ("user", "assistant") and content:
+            normalized_history.append({"role": role, "content": content})
+
+    endpoint = resolve_guide_endpoint()
+    if endpoint:
+        try:
+            return _call_colab_chat(
+                endpoint,
+                question=question,
+                history=normalized_history,
+                lang=lang,
+                visitor_language=visitor_language,
+            )
+        except (urllib.error.URLError, TimeoutError, ValueError, json.JSONDecodeError) as exc:
+            logger.warning("Colab Guide endpoint %s failed (%s); falling back to archive.", endpoint, exc)
+
+    return _build_archive_fallback(question, lang)

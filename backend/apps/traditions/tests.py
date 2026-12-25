@@ -575,3 +575,93 @@ class TextsAudioViewTests(APITestCase):
                     {"kind": "shloka", "text": "धर्मक्षेत्रे कुरुक्षेत्रे"},
                 )
                 self.assertEqual(resp_miss.status_code, status.HTTP_404_NOT_FOUND)
+
+
+class GuideEndpointTests(APITestCase):
+    def test_guide_ask_proxies_colab_endpoint_and_falls_back_to_archive(self) -> None:
+        from apps.accounts.models import User
+        from apps.traditions.models import GuideEndpointConfig
+
+        tradition = Tradition.objects.create(
+            slug="diya-lighting",
+            title="Lighting a Lamp",
+            sanskrit_or_local_term="Deepa Prajwalana",
+            category=Tradition.Category.DAILY_RITUAL,
+            short_summary="Oil or ghee lamps mark the shift into focused prayer.",
+            then_summary="Historically lit before dusk in household shrines.",
+            now_summary="Lit at home altars and school openings.",
+            status=Tradition.Status.PUBLISHED,
+        )
+        Claim.objects.create(
+            tradition=tradition,
+            claim_id="diya-1",
+            claim_text="Agni serves as a traditional witness for domestic rituals.",
+            evidence_level=Claim.EvidenceLevel.SUPPORTED,
+            explanation="Vedic and Grhya sources open rites with sacred fire.",
+            citation="Ashvalayana Grhyasutra 1.9",
+            verification_status=Claim.VerificationStatus.VERIFIED,
+        )
+
+        # Unauthenticated registration fails, staff succeeds
+        unauth = self.client.post(
+            "/api/guide/register/",
+            {"api_url": "https://demo-colab.trycloudflare.com"},
+            format="json",
+        )
+        self.assertEqual(unauth.status_code, status.HTTP_403_FORBIDDEN)
+
+        staff = User.objects.create_user(
+            full_name="Staff Admin",
+            email="staff@example.com",
+            password="Password123!",
+            is_staff=True,
+        )
+        self.client.force_authenticate(user=staff)
+        reg = self.client.post(
+            "/api/guide/register/",
+            {"api_url": "https://demo-colab.trycloudflare.com"},
+            format="json",
+        )
+        self.assertEqual(reg.status_code, status.HTTP_200_OK)
+        self.assertEqual(
+            GuideEndpointConfig.objects.get(name="default").api_url,
+            "https://demo-colab.trycloudflare.com",
+        )
+        self.client.force_authenticate(user=None)
+
+        # Successful Colab forwarding
+        with patch(
+            "apps.traditions.guide._call_colab_chat",
+            return_value={
+                "question": "Why light a lamp?",
+                "answer": "Lighting a diya marks sacred attentiveness before study or prayer.",
+                "mode": "colab",
+                "intent": "tradition_question",
+                "confidence": 0.95,
+                "sources": ["Everyday Practices"],
+                "tradition": "",
+                "today": "",
+                "claims": [],
+            },
+        ) as mock_colab:
+            resp = self.client.post(
+                "/api/guide/ask/",
+                {"question": "Why light a lamp?", "lang": "en"},
+                format="json",
+            )
+            self.assertEqual(resp.status_code, status.HTTP_200_OK)
+            self.assertEqual(resp.data["mode"], "colab")
+            self.assertEqual(resp.data["intent"], "tradition_question")
+            mock_colab.assert_called_once()
+
+        # Automatic fallback to live DB archive if Colab fails/times out
+        with patch("apps.traditions.guide._call_colab_chat", side_effect=TimeoutError("timed out")):
+            fallback = self.client.post(
+                "/api/guide/ask/",
+                {"question": "Lighting a Lamp", "lang": "en"},
+                format="json",
+            )
+            self.assertEqual(fallback.status_code, status.HTTP_200_OK)
+            self.assertEqual(fallback.data["mode"], "archive_fallback")
+            self.assertIn("Lighting a Lamp", fallback.data["sources"])
+            self.assertEqual(len(fallback.data["claims"]), 1)

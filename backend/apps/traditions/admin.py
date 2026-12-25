@@ -3,7 +3,16 @@
 from django.contrib import admin, messages
 from django.forms.models import BaseInlineFormSet
 
-from .models import Claim, ClaimSource, ShlokaOfDay, Source, TextCollection, Tradition, VerseEntry
+from .models import (
+    Claim,
+    ClaimSource,
+    GuideEndpointConfig,
+    ShlokaOfDay,
+    Source,
+    TextCollection,
+    Tradition,
+    VerseEntry,
+)
 from .services import TraditionPublishError, publish_tradition
 
 
@@ -197,3 +206,9 @@ class SourceAdmin(admin.ModelAdmin):
 class ClaimSourceAdmin(admin.ModelAdmin):
     list_display = ("claim", "source", "locator")
     search_fields = ("claim__claim_id", "source__source_id", "locator")
+
+
+@admin.register(GuideEndpointConfig)
+class GuideEndpointConfigAdmin(admin.ModelAdmin):
+    list_display = ("name", "api_url", "is_active", "updated_at")
+    list_filter = ("is_active",)

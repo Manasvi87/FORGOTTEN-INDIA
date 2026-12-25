@@ -5,6 +5,8 @@ from django.urls import path
 from .views import (
     ArchiveSearchView,
     DailyShlokaView,
+    GuideAskView,
+    GuideRegisterView,
     ShlokaListView,
     TextCollectionDetailView,
     TextCollectionListView,
@@ -22,4 +24,6 @@ urlpatterns = [
     path("shlokas/", ShlokaListView.as_view(), name="shloka-list"),
     path("shlokas/daily/", DailyShlokaView.as_view(), name="shloka-daily"),
     path("search/", ArchiveSearchView.as_view(), name="archive-search"),
+    path("guide/ask/", GuideAskView.as_view(), name="guide-ask"),
+    path("guide/register/", GuideRegisterView.as_view(), name="guide-register"),
 ]

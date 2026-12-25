@@ -270,3 +270,20 @@ class ClaimSource(models.Model):
 
     def __str__(self) -> str:
         return f"{self.source.source_id} ({self.locator})"
+
+
+class GuideEndpointConfig(models.Model):
+    """Stores the live external Ask the Guide Colab/LLM endpoint URL without redeploying."""
+
+    name = models.CharField(max_length=80, default="default", unique=True)
+    api_url = models.URLField(max_length=400, blank=True)
+    is_active = models.BooleanField(default=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        verbose_name = "Guide Endpoint Config"
+        verbose_name_plural = "Guide Endpoint Config"
+
+    def __str__(self) -> str:
+        status_label = "active" if self.is_active else "inactive"
+        return f"{self.name} ({status_label}): {self.api_url or 'unset'}"

@@ -684,3 +684,39 @@ export const communityApi = {
     );
   },
 };
+
+export interface GuideChatTurn {
+  role: 'user' | 'assistant';
+  content: string;
+}
+
+export interface GuideAskResponse {
+  question: string;
+  answer: string;
+  mode: 'colab' | 'archive_fallback';
+  intent?: string;
+  confidence?: number | null;
+  sources: string[];
+  tradition?: string;
+  today?: string;
+  claims?: Array<{
+    claim: string;
+    level: 'Supported' | 'Uncertain' | 'Unsupported';
+    labelOverride?: string;
+    citation: string;
+  }>;
+}
+
+export const guideApi = {
+  ask(input: {
+    question: string;
+    history?: GuideChatTurn[];
+    lang: 'en' | 'hi';
+    visitor_language: string;
+  }): Promise<GuideAskResponse> {
+    return apiRequest<GuideAskResponse>('/api/guide/ask/', {
+      method: 'POST',
+      body: input,
+    });
+  },
+};

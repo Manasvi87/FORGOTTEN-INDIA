@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Globe2, Send } from 'lucide-react';
+import { Globe2, RefreshCw, Send } from 'lucide-react';
+import { GuideChatTurn, guideApi } from '../api/client';
 import { EvidenceBadge } from '../components/EvidenceBadge';
 import {
   GUIDE_KNOWLEDGE_BASE,
@@ -62,12 +63,40 @@ function findGuideAnswer(query: string, siteLang: SiteLanguage): GuideExchange {
   };
 }
 
+interface GuideThreadItem extends GuideExchange {
+  id: string;
+  answerText?: string;
+  sources?: string[];
+  mode?: 'colab' | 'archive_fallback' | 'preview';
+  isLoading?: boolean;
+}
+
+function matchCuratedFallback(query: string): GuideExchange | null {
+  const q = query.toLowerCase();
+  if (q.includes('shoe') || q.includes('temple') || q.includes('footwear') || q.includes('जूते')) {
+    return GUIDE_KNOWLEDGE_BASE[0];
+  }
+  if (q.includes('lamp') || q.includes('diya') || q.includes('light') || q.includes('दीपक')) {
+    return GUIDE_KNOWLEDGE_BASE[1];
+  }
+  if (q.includes('feet') || q.includes('elder') || q.includes('touch') || q.includes('पैर')) {
+    return GUIDE_KNOWLEDGE_BASE[2];
+  }
+  if (q.includes('thread') || q.includes('kalava') || q.includes('mauli') || q.includes('कलावा')) {
+    return GUIDE_KNOWLEDGE_BASE[3];
+  }
+  return null;
+}
+
 export const AskGuidePage: React.FC = () => {
   const { lang } = useSiteLanguage();
   const t = UI_STRINGS[lang];
   const [visitorLanguage, setVisitorLanguage] = useState<GuideLanguage>('English');
   const [inputValue, setInputValue] = useState('');
-  const [history, setHistory] = useState<GuideExchange[]>([GUIDE_KNOWLEDGE_BASE[0]]);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [history, setHistory] = useState<GuideThreadItem[]>([
+    { ...GUIDE_KNOWLEDGE_BASE[0], id: 'starter-0' },
+  ]);
   const chatStreamRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -75,14 +104,93 @@ export const AskGuidePage: React.FC = () => {
     if (el) {
       el.scrollTo({ top: el.scrollHeight, behavior: 'smooth' });
     }
-  }, [history.length]);
+  }, [history]);
 
-  const handleAsk = (questionText: string) => {
+  const handleAsk = async (questionText: string) => {
     const trimmed = questionText.trim();
-    if (!trimmed) return;
-    const matched = findGuideAnswer(trimmed, lang);
-    setHistory((prev) => [...prev, { ...matched, question: trimmed }]);
+    if (!trimmed || isSubmitting) return;
+
+    const entryId = `msg-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
+    const recentTurns: GuideChatTurn[] = [];
+    for (const item of history.slice(-3)) {
+      if (item.isLoading) continue;
+      const localized = localizeGuideExchange(item, lang);
+      recentTurns.push({ role: 'user', content: localized.question });
+      const assistantText =
+        item.answerText || [localized.tradition, localized.today].filter(Boolean).join(' ');
+      if (assistantText) {
+        recentTurns.push({ role: 'assistant', content: assistantText });
+      }
+    }
+
+    setHistory((prev) => [
+      ...prev,
+      {
+        id: entryId,
+        question: trimmed,
+        tradition: '',
+        today: '',
+        claims: [],
+        isLoading: true,
+      },
+    ]);
     setInputValue('');
+    setIsSubmitting(true);
+
+    try {
+      const res = await guideApi.ask({
+        question: trimmed,
+        history: recentTurns,
+        lang,
+        visitor_language: visitorLanguage,
+      });
+      const curated = matchCuratedFallback(trimmed);
+      const hasArchivePayload =
+        Boolean(res.sources && res.sources.length > 0) ||
+        Boolean(res.claims && res.claims.length > 0) ||
+        Boolean(res.tradition);
+      const useCuratedInstead =
+        res.mode === 'archive_fallback' && !hasArchivePayload && Boolean(curated);
+
+      setHistory((prev) =>
+        prev.map((item) =>
+          item.id === entryId
+            ? {
+                id: entryId,
+                question: trimmed,
+                answerText: useCuratedInstead ? undefined : res.answer || undefined,
+                sources: useCuratedInstead ? [] : res.sources || [],
+                mode: res.mode,
+                tradition: useCuratedInstead && curated ? curated.tradition : res.tradition || '',
+                today: useCuratedInstead && curated ? curated.today : res.today || '',
+                claims:
+                  useCuratedInstead && curated
+                    ? curated.claims
+                    : res.claims || [],
+                localizedNote: useCuratedInstead ? curated?.localizedNote : undefined,
+                isLoading: false,
+              }
+            : item
+        )
+      );
+    } catch {
+      const matched = findGuideAnswer(trimmed, lang);
+      setHistory((prev) =>
+        prev.map((item) =>
+          item.id === entryId
+            ? {
+                ...matched,
+                id: entryId,
+                question: trimmed,
+                mode: 'preview',
+                isLoading: false,
+              }
+            : item
+        )
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -157,10 +265,12 @@ export const AskGuidePage: React.FC = () => {
         {/* Conversation panel */}
         <section className="paper-card" style={{ padding: '22px 24px' }}>
           <div className="chat-stream" ref={chatStreamRef}>
-            {history.map((rawExchange, idx) => {
-              const exchange = localizeGuideExchange(rawExchange, lang);
+            {history.map((rawExchange) => {
+              const exchange = rawExchange.answerText
+                ? rawExchange
+                : { ...rawExchange, ...localizeGuideExchange(rawExchange, lang) };
               return (
-                <React.Fragment key={`${rawExchange.question}-${idx}`}>
+                <React.Fragment key={rawExchange.id}>
                   <div className="chat-bubble-user">{exchange.question}</div>
 
                   <div className="chat-bubble-guide">
@@ -181,56 +291,125 @@ export const AskGuidePage: React.FC = () => {
                       </span>
                     </div>
 
-                    {visitorLanguage !== 'English' && exchange.localizedNote?.[visitorLanguage] && (
+                    {rawExchange.isLoading ? (
                       <div
-                        className={visitorLanguage.includes('हिन्दी') ? 'devanagari-text' : ''}
                         style={{
-                          padding: '10px 13px',
-                          borderRadius: 10,
-                          background: 'var(--surface)',
-                          border: '1px solid var(--line)',
-                          marginBottom: 12,
-                          fontSize: '0.95rem',
-                          color: 'var(--ink)',
-                          lineHeight: 1.55,
+                          display: 'flex',
+                          alignItems: 'center',
+                          gap: 9,
+                          fontSize: '0.92rem',
+                          color: 'var(--muted)',
                         }}
                       >
-                        {exchange.localizedNote[visitorLanguage]}
+                        <RefreshCw size={15} className="archive-sync-spinner" />
+                        <span>
+                          {lang === 'hi'
+                            ? 'ग्रंथों और परंपराओं में उत्तर खोजा जा रहा है...'
+                            : 'Searching primary texts and traditions...'}
+                        </span>
                       </div>
+                    ) : (
+                      <>
+                        {visitorLanguage !== 'English' && exchange.localizedNote?.[visitorLanguage] && (
+                          <div
+                            className={visitorLanguage.includes('हिन्दी') ? 'devanagari-text' : ''}
+                            style={{
+                              padding: '10px 13px',
+                              borderRadius: 10,
+                              background: 'var(--surface)',
+                              border: '1px solid var(--line)',
+                              marginBottom: 12,
+                              fontSize: '0.95rem',
+                              color: 'var(--ink)',
+                              lineHeight: 1.55,
+                            }}
+                          >
+                            {exchange.localizedNote[visitorLanguage]}
+                          </div>
+                        )}
+
+                        {rawExchange.answerText && (!rawExchange.claims || rawExchange.claims.length === 0) && (
+                          <div
+                            style={{
+                              display: 'flex',
+                              flexDirection: 'column',
+                              gap: 10,
+                              marginBottom: rawExchange.sources?.length ? 12 : 0,
+                              lineHeight: 1.6,
+                              fontSize: '0.95rem',
+                              color: 'var(--ink)',
+                            }}
+                          >
+                            {rawExchange.answerText
+                              .split(/\n{2,}/)
+                              .filter((p) => p.trim())
+                              .map((paragraph, pIdx) => (
+                                <p key={pIdx} style={{ margin: 0 }}>
+                                  {paragraph}
+                                </p>
+                              ))}
+                          </div>
+                        )}
+
+                        {exchange.tradition && (
+                          <p style={{ margin: '0 0 8px', lineHeight: 1.55, fontSize: '0.94rem' }}>
+                            <strong>{t.guide.traditionLabel}</strong> {exchange.tradition}
+                          </p>
+                        )}
+                        {exchange.today && (
+                          <p style={{ margin: '0 0 12px', lineHeight: 1.55, fontSize: '0.94rem' }}>
+                            <strong>{t.guide.todayLabel}</strong> {exchange.today}
+                          </p>
+                        )}
+
+                        {exchange.claims.length > 0 && (
+                          <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+                            {exchange.claims.map((c) => (
+                              <div
+                                key={c.claim}
+                                style={{
+                                  padding: '10px 12px',
+                                  borderRadius: 10,
+                                  background: 'var(--surface)',
+                                  border: '1px solid var(--line)',
+                                  display: 'flex',
+                                  flexDirection: 'column',
+                                  gap: 6,
+                                }}
+                              >
+                                <div className="claim-header">
+                                  <span style={{ fontSize: '0.88rem', fontWeight: 600 }}>{c.claim}</span>
+                                  <EvidenceBadge level={c.level} labelOverride={c.labelOverride} />
+                                </div>
+                                <div className="claim-citation" style={{ borderTop: 'none', paddingTop: 0 }}>
+                                  <strong>{t.guide.citationLabel}</strong>
+                                  <span>{c.citation}</span>
+                                </div>
+                              </div>
+                            ))}
+                          </div>
+                        )}
+
+                        {rawExchange.sources && rawExchange.sources.length > 0 && (
+                          <div
+                            style={{
+                              display: 'flex',
+                              flexWrap: 'wrap',
+                              gap: 6,
+                              marginTop: 10,
+                              paddingTop: 10,
+                              borderTop: '1px solid var(--line)',
+                            }}
+                          >
+                            {rawExchange.sources.map((src) => (
+                              <span key={src} className="ev-badge ev-badge--neutral">
+                                {src}
+                              </span>
+                            ))}
+                          </div>
+                        )}
+                      </>
                     )}
-
-                    <p style={{ margin: '0 0 8px', lineHeight: 1.55, fontSize: '0.94rem' }}>
-                      <strong>{t.guide.traditionLabel}</strong> {exchange.tradition}
-                    </p>
-                    <p style={{ margin: '0 0 12px', lineHeight: 1.55, fontSize: '0.94rem' }}>
-                      <strong>{t.guide.todayLabel}</strong> {exchange.today}
-                    </p>
-
-                    <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-                      {exchange.claims.map((c) => (
-                        <div
-                          key={c.claim}
-                          style={{
-                            padding: '10px 12px',
-                            borderRadius: 10,
-                            background: 'var(--surface)',
-                            border: '1px solid var(--line)',
-                            display: 'flex',
-                            flexDirection: 'column',
-                            gap: 6,
-                          }}
-                        >
-                          <div className="claim-header">
-                            <span style={{ fontSize: '0.88rem', fontWeight: 600 }}>{c.claim}</span>
-                            <EvidenceBadge level={c.level} labelOverride={c.labelOverride} />
-                          </div>
-                          <div className="claim-citation" style={{ borderTop: 'none', paddingTop: 0 }}>
-                            <strong>{t.guide.citationLabel}</strong>
-                            <span>{c.citation}</span>
-                          </div>
-                        </div>
-                      ))}
-                    </div>
                   </div>
                 </React.Fragment>
               );
@@ -240,7 +419,7 @@ export const AskGuidePage: React.FC = () => {
           <form
             onSubmit={(e) => {
               e.preventDefault();
-              handleAsk(inputValue);
+              void handleAsk(inputValue);
             }}
             style={{
               display: 'flex',
@@ -267,7 +446,7 @@ export const AskGuidePage: React.FC = () => {
                 outline: 'none',
               }}
             />
-            <button type="submit" className="btn-primary">
+            <button type="submit" className="btn-primary" disabled={isSubmitting}>
               {t.guide.askBtn} <Send size={15} />
             </button>
           </form>

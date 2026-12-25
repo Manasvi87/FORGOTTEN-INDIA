@@ -1,12 +1,18 @@
 """Read-only Phase D API views for traditions, texts/verses, daily shloka, and search."""
 
+import hmac
+
+from django.conf import settings
+from django.core.exceptions import ValidationError
+from django.core.validators import URLValidator
 from django.http import HttpResponse
 from django.shortcuts import get_object_or_404
 from rest_framework import permissions, status
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
-from .models import ShlokaOfDay, TextCollection, Tradition, VerseEntry
+from .guide import ask_guide
+from .models import GuideEndpointConfig, ShlokaOfDay, TextCollection, Tradition, VerseEntry
 from .search import search_archive
 from .serializers import (
     resolve_lang,
@@ -174,3 +180,82 @@ class TextsAudioView(APIView):
         response["Cache-Control"] = "public, max-age=31536000, immutable"
         response["X-TTS-Voice"] = voice
         return response
+
+
+class GuideAskView(APIView):
+    """Answer cultural & platform questions via live Colab LLM/RAG with archive fallback."""
+
+    permission_classes = [permissions.AllowAny]
+
+    def post(self, request):
+        question = str(request.data.get("question") or "").strip()
+        if not question:
+            return Response(
+                {"detail": "Please enter a question for the Guide."},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+
+        lang = resolve_lang(request.data.get("lang") or request.query_params.get("lang"))
+        visitor_language = str(request.data.get("visitor_language") or "English").strip()[:60]
+        raw_history = request.data.get("history")
+        history = raw_history if isinstance(raw_history, list) else []
+
+        payload = ask_guide(
+            question,
+            history=history,
+            lang=lang,
+            visitor_language=visitor_language,
+        )
+        return Response(payload, status=status.HTTP_200_OK)
+
+
+class GuideRegisterView(APIView):
+    """Update the active Colab endpoint URL via staff session or CHATBOT_REGISTER_SECRET."""
+
+    permission_classes = [permissions.AllowAny]
+
+    def post(self, request):
+        configured_secret = (getattr(settings, "CHATBOT_REGISTER_SECRET", "") or "").strip()
+        provided_secret = str(
+            request.headers.get("X-Guide-Secret") or request.data.get("secret") or ""
+        ).strip()
+        is_staff = bool(
+            request.user
+            and request.user.is_authenticated
+            and (request.user.is_staff or request.user.is_superuser)
+        )
+        secret_ok = bool(
+            configured_secret
+            and provided_secret
+            and hmac.compare_digest(configured_secret, provided_secret)
+        )
+        if not (is_staff or secret_ok):
+            return Response(
+                {"detail": "Staff sign-in or valid X-Guide-Secret header required."},
+                status=status.HTTP_403_FORBIDDEN,
+            )
+
+        api_url = str(request.data.get("api_url") or "").strip().rstrip("/")
+        if api_url:
+            validator = URLValidator(schemes=["http", "https"])
+            try:
+                validator(api_url)
+            except ValidationError:
+                return Response(
+                    {"detail": "Invalid api_url; expected an http(s) URL."},
+                    status=status.HTTP_400_BAD_REQUEST,
+                )
+
+        is_active = bool(request.data.get("is_active", bool(api_url)))
+        config, _ = GuideEndpointConfig.objects.update_or_create(
+            name="default",
+            defaults={"api_url": api_url, "is_active": is_active},
+        )
+        return Response(
+            {
+                "name": config.name,
+                "api_url": config.api_url,
+                "is_active": config.is_active,
+            },
+            status=status.HTTP_200_OK,
+        )
