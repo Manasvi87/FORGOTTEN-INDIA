@@ -1,9 +1,7 @@
-import React, { useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
   ArrowRight,
   Check,
-  ChevronLeft,
-  ChevronRight,
   Share2,
 } from 'lucide-react';
 import { AddOwnStorySection } from '../components/AddOwnStorySection';
@@ -17,7 +15,7 @@ import { EvidenceBadge } from '../components/EvidenceBadge';
 import { FolioCorners } from '../components/FolioCorners';
 import { FriezeBorder } from '../components/FriezeBorder';
 import { PageId } from '../components/Navbar';
-import { SHLOKAS_OF_THE_DAY } from '../data/guideAndDebates';
+import { SHLOKAS_OF_THE_DAY, ShlokaOfDay } from '../data/guideAndDebates';
 import { TRADITIONS } from '../data/traditions';
 import {
   localizeCategory,
@@ -33,26 +31,98 @@ interface HomePageProps {
   onSelectTradition: (traditionId: string) => void;
 }
 
+function getLocalDayIndex(date: Date): number {
+  return Math.floor(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) / 86_400_000);
+}
+
+function formatSpotlightDate(date: Date, lang: 'en' | 'hi'): string {
+  try {
+    return new Intl.DateTimeFormat(lang === 'hi' ? 'hi-IN' : 'en-IN', {
+      day: 'numeric',
+      month: 'short',
+    }).format(date);
+  } catch {
+    return date.toDateString();
+  }
+}
+
 export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectTradition }) => {
   const { lang } = useSiteLanguage();
   const t = UI_STRINGS[lang];
-  const { shlokas: apiShlokas, traditions: apiTraditions, didYouKnow: apiDidYouKnow } =
-    useArchiveData();
-  const [spotlightMode, setSpotlightMode] = useState<'shloka' | 'dyk'>('shloka');
-  const [shlokaIndex, setShlokaIndex] = useState(0);
-  const [dykIndex, setDykIndex] = useState(0);
+  const {
+    texts: apiTexts,
+    shlokas: apiShlokas,
+    traditions: apiTraditions,
+    didYouKnow: apiDidYouKnow,
+  } = useArchiveData();
+  const [today, setToday] = useState<Date>(() => new Date());
   const [demoIndex, setDemoIndex] = useState(0);
   const [copied, setCopied] = useState(false);
 
-  const shlokaList = apiShlokas ?? SHLOKAS_OF_THE_DAY.map((s) => localizeShloka(s, lang));
-  const safeShlokaIdx = shlokaIndex < shlokaList.length ? shlokaIndex : 0;
-  const activeShloka = shlokaList[safeShlokaIdx];
+  // Roll over automatically if a tab stays open past local midnight.
+  useEffect(() => {
+    const now = new Date();
+    const nextMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 0, 0, 2);
+    const delay = Math.max(1000, nextMidnight.getTime() - now.getTime());
+    const timer = window.setTimeout(() => setToday(new Date()), delay);
+    return () => window.clearTimeout(timer);
+  }, [today]);
+
+  const dayIndex = getLocalDayIndex(today);
+  const formattedToday = formatSpotlightDate(today, lang);
+
+  const shlokaPool = useMemo<ShlokaOfDay[]>(() => {
+    const base = apiShlokas ?? SHLOKAS_OF_THE_DAY.map((s) => localizeShloka(s, lang));
+    const seen = new Set(base.map((s) => s.devanagariLine.trim()));
+    const merged: ShlokaOfDay[] = [...base];
+
+    if (apiTexts && apiTexts.length > 0) {
+      const maxVerses = Math.max(...apiTexts.map((c) => c.verses.length));
+      for (let vIdx = 0; vIdx < maxVerses && merged.length < 180; vIdx += 1) {
+        for (const col of apiTexts) {
+          const v = col.verses[vIdx];
+          if (!v) continue;
+          const dev = (v.devanagari || '').trim();
+          if (!dev || seen.has(dev)) continue;
+          seen.add(dev);
+          merged.push({
+            id: v.id,
+            dateLabel: formattedToday,
+            didYouKnow: v.versionNote || '',
+            source: v.reference,
+            devanagariLine: dev,
+            sanskritLine: v.transliteration,
+            meaning: v.lineMeaning,
+            context: v.context,
+          });
+        }
+      }
+    }
+    return merged;
+  }, [apiShlokas, apiTexts, formattedToday, lang]);
 
   const dykList = apiDidYouKnow ?? [];
-  const safeDykIdx = dykList.length > 0 && dykIndex < dykList.length ? dykIndex : 0;
-  const activeDyk = dykList[safeDykIdx] ?? null;
-
   const sourceTraditions = apiTraditions ?? TRADITIONS.map((item) => localizeTradition(item, lang));
+
+  const cycleNumber = Math.floor(dayIndex / 3);
+  const rawSlot = dayIndex % 3;
+  const activeKind: 'shloka' | 'fact' | 'tradition' =
+    rawSlot === 1 && dykList.length === 0
+      ? dayIndex % 2 === 0
+        ? 'shloka'
+        : 'tradition'
+      : rawSlot === 0
+      ? 'shloka'
+      : rawSlot === 1
+      ? 'fact'
+      : 'tradition';
+
+  const activeShloka = shlokaPool[cycleNumber % shlokaPool.length];
+  const activeDyk =
+    dykList.length > 0 ? dykList[cycleNumber % dykList.length] : null;
+  const activeSpotlightTradition =
+    sourceTraditions[(cycleNumber + 3) % sourceTraditions.length];
+
   const heroTraditions = sourceTraditions.slice(0, 3);
   const safeDemoIdx = demoIndex < heroTraditions.length ? demoIndex : 0;
   const demoTradition = heroTraditions[safeDemoIdx];
@@ -69,10 +139,34 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectTraditio
     ? activeShloka.devanagariLine
     : `${activeShloka.devanagariLine} ॥`;
 
+  const spotlightTraditionSource =
+    activeSpotlightTradition.claims[0]?.citation || activeSpotlightTradition.then.citation;
+  const spotlightSourceText =
+    activeKind === 'fact' && activeDyk
+      ? activeDyk.source
+      : activeKind === 'tradition'
+      ? spotlightTraditionSource
+      : activeShloka.source;
+
+  const spotlightBadgeLabel =
+    activeKind === 'fact'
+      ? lang === 'hi'
+        ? 'दैनिक तथ्य'
+        : 'Daily Fact'
+      : activeKind === 'tradition'
+      ? lang === 'hi'
+        ? 'दैनिक परंपरा'
+        : 'Daily Tradition'
+      : lang === 'hi'
+      ? 'दैनिक श्लोक'
+      : 'Daily Shloka';
+
   const handleCopyShareCard = async () => {
     const text =
-      spotlightMode === 'dyk' && activeDyk
+      activeKind === 'fact' && activeDyk
         ? `${activeDyk.title}\n${activeDyk.fact}\n${activeDyk.detail} — ${activeDyk.source}\nvia Forgotten India`
+        : activeKind === 'tradition'
+        ? `${activeSpotlightTradition.title} (${activeSpotlightTradition.sanskritOrLocalTerm})\n${activeSpotlightTradition.shortSummary}\n${activeSpotlightTradition.then.summary} — ${spotlightTraditionSource}\nvia Forgotten India`
         : `${activeShloka.devanagariLine}\n${activeShloka.sanskritLine}\n"${activeShloka.meaning}" — ${activeShloka.source}\nvia Forgotten India`;
     try {
       await navigator.clipboard.writeText(text);
@@ -257,8 +351,11 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectTraditio
               </div>
             </article>
 
-            {/* RIGHT: Adaptive-height Did You Know / Shloka Centrepiece */}
-            <aside className="plum-panel shloka-spotlight" aria-label={activeShloka.dateLabel}>
+            {/* RIGHT: Adaptive-height Daily Rotating Spotlight (Shloka / Did You Know / Tradition) */}
+            <aside
+              className="plum-panel shloka-spotlight"
+              aria-label={`${t.home.didYouKnow} — ${spotlightBadgeLabel}`}
+            >
               <FolioCorners />
               <div className="plum-archive-layer">
                 <img
@@ -287,112 +384,22 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectTraditio
                       border: '1px solid rgba(212, 107, 30, 0.45)',
                     }}
                   >
-                    {t.home.didYouKnow} • {activeShloka.dateLabel}
+                    {t.home.didYouKnow} • {formattedToday}
                   </span>
 
-                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, alignItems: 'center' }}>
-                    {dykList.length > 0 && (
-                      <div
-                        style={{
-                          display: 'inline-flex',
-                          borderRadius: 999,
-                          padding: 2,
-                          background: 'rgba(250,247,242,0.08)',
-                          border: '1px solid rgba(184,137,59,0.45)',
-                        }}
-                      >
-                        <button
-                          type="button"
-                          onClick={() => setSpotlightMode('shloka')}
-                          style={{
-                            border: 'none',
-                            borderRadius: 999,
-                            padding: '4px 10px',
-                            fontSize: '0.73rem',
-                            fontWeight: 600,
-                            cursor: 'pointer',
-                            background:
-                              spotlightMode === 'shloka' ? 'rgba(250,247,242,0.94)' : 'transparent',
-                            color: spotlightMode === 'shloka' ? '#4A1D3F' : 'rgba(250,247,242,0.88)',
-                          }}
-                        >
-                          {lang === 'hi' ? 'श्लोक' : 'Shloka'}
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => setSpotlightMode('dyk')}
-                          style={{
-                            border: 'none',
-                            borderRadius: 999,
-                            padding: '4px 10px',
-                            fontSize: '0.73rem',
-                            fontWeight: 600,
-                            cursor: 'pointer',
-                            background:
-                              spotlightMode === 'dyk' ? 'rgba(250,247,242,0.94)' : 'transparent',
-                            color: spotlightMode === 'dyk' ? '#4A1D3F' : 'rgba(250,247,242,0.88)',
-                          }}
-                        >
-                          {lang === 'hi'
-                            ? `तथ्य (${dykList.length})`
-                            : `Facts (${dykList.length})`}
-                        </button>
-                      </div>
-                    )}
-                    <button
-                      type="button"
-                      aria-label={spotlightMode === 'dyk' ? 'Previous fact' : 'Previous shloka'}
-                      onClick={() => {
-                        if (spotlightMode === 'dyk' && dykList.length > 0) {
-                          setDykIndex((i) => (i - 1 + dykList.length) % dykList.length);
-                        } else {
-                          setShlokaIndex((i) => (i - 1 + shlokaList.length) % shlokaList.length);
-                        }
-                      }}
-                      style={{
-                        background: 'rgba(250,247,242,0.1)',
-                        border: '1px solid rgba(184,137,59,0.45)',
-                        color: 'var(--paper)',
-                        borderRadius: 999,
-                        width: 30,
-                        height: 30,
-                        display: 'inline-flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        cursor: 'pointer',
-                      }}
-                    >
-                      <ChevronLeft size={16} />
-                    </button>
-                    <button
-                      type="button"
-                      aria-label={spotlightMode === 'dyk' ? 'Next fact' : 'Next shloka'}
-                      onClick={() => {
-                        if (spotlightMode === 'dyk' && dykList.length > 0) {
-                          setDykIndex((i) => (i + 1) % dykList.length);
-                        } else {
-                          setShlokaIndex((i) => (i + 1) % shlokaList.length);
-                        }
-                      }}
-                      style={{
-                        background: 'rgba(250,247,242,0.1)',
-                        border: '1px solid rgba(184,137,59,0.45)',
-                        color: 'var(--paper)',
-                        borderRadius: 999,
-                        width: 30,
-                        height: 30,
-                        display: 'inline-flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        cursor: 'pointer',
-                      }}
-                    >
-                      <ChevronRight size={16} />
-                    </button>
-                  </div>
+                  <span
+                    className="ev-badge"
+                    style={{
+                      background: 'rgba(250, 247, 242, 0.1)',
+                      color: '#E8CFA0',
+                      border: '1px solid rgba(184, 137, 59, 0.4)',
+                    }}
+                  >
+                    {spotlightBadgeLabel}
+                  </span>
                 </div>
 
-                {spotlightMode === 'dyk' && activeDyk ? (
+                {activeKind === 'fact' && activeDyk ? (
                   <div style={{ marginTop: 14 }}>
                     <div
                       style={{
@@ -408,10 +415,6 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectTraditio
                       <span>{activeDyk.category}</span>
                       <span>•</span>
                       <span>{activeDyk.region}</span>
-                      <span>•</span>
-                      <span>
-                        {safeDykIdx + 1} / {dykList.length}
-                      </span>
                     </div>
                     <h2
                       className="section-heading"
@@ -448,10 +451,97 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectTraditio
                       </p>
                     )}
                   </div>
+                ) : activeKind === 'tradition' ? (
+                  <div style={{ marginTop: 14 }}>
+                    <div
+                      style={{
+                        display: 'flex',
+                        flexWrap: 'wrap',
+                        gap: 8,
+                        marginBottom: 10,
+                        fontSize: '0.78rem',
+                        color: '#E8CFA0',
+                        fontWeight: 600,
+                      }}
+                    >
+                      <span>{localizeCategory(activeSpotlightTradition.category, lang)}</span>
+                      <span>•</span>
+                      <span>
+                        {lang === 'en'
+                          ? activeSpotlightTradition.sanskritOrLocalTerm
+                          : activeSpotlightTradition.hindiTitle}
+                      </span>
+                    </div>
+                    <h2
+                      className="section-heading"
+                      style={{
+                        color: '#FFFFFF',
+                        fontSize: 'clamp(1.45rem, 2.3vw, 1.88rem)',
+                        margin: '0 0 10px',
+                        lineHeight: 1.25,
+                      }}
+                    >
+                      {activeSpotlightTradition.title}
+                    </h2>
+                    <p
+                      style={{
+                        margin: '0 0 12px',
+                        fontWeight: 600,
+                        fontSize: '1.02rem',
+                        color: '#FFFFFF',
+                        lineHeight: 1.5,
+                      }}
+                    >
+                      {activeSpotlightTradition.shortSummary}
+                    </p>
+                    <p
+                      style={{
+                        margin: '0 0 8px',
+                        fontSize: '0.88rem',
+                        color: 'rgba(250,247,242,0.86)',
+                        lineHeight: 1.55,
+                      }}
+                    >
+                      <strong style={{ color: '#E8CFA0' }}>{t.home.thenLabel}</strong>{' '}
+                      {activeSpotlightTradition.then.summary}
+                    </p>
+                    <p
+                      style={{
+                        margin: '0 0 12px',
+                        fontSize: '0.88rem',
+                        color: 'rgba(250,247,242,0.86)',
+                        lineHeight: 1.55,
+                      }}
+                    >
+                      <strong style={{ color: '#FAD7B4' }}>{t.home.nowLabel}</strong>{' '}
+                      {activeSpotlightTradition.now.summary}
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        onSelectTradition(activeSpotlightTradition.id);
+                        onNavigate('traditions');
+                      }}
+                      style={{
+                        background: 'none',
+                        border: 'none',
+                        padding: 0,
+                        color: '#E8CFA0',
+                        fontWeight: 600,
+                        fontSize: '0.86rem',
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: 6,
+                        cursor: 'pointer',
+                      }}
+                    >
+                      {t.home.openBreakdown} <ArrowRight size={14} />
+                    </button>
+                  </div>
                 ) : (
                   <>
                     {/* Big 40px+ Devanagari Visual Anchor with Manuscript Margin Rule */}
-                    <div className="verse-margin-rule">
+                    <div className="verse-margin-rule notranslate" translate="no">
                       <div className="shloka-devanagari-hero" style={{ margin: '0 0 6px' }}>
                         {shlokaDevanagariDisplay}
                       </div>
@@ -471,7 +561,8 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectTraditio
                         lineHeight: 1.5,
                       }}
                     >
-                      {activeShloka.didYouKnow} {activeShloka.context}
+                      {activeShloka.didYouKnow ? `${activeShloka.didYouKnow} ` : ''}
+                      {activeShloka.context}
                     </p>
                   </>
                 )}
@@ -489,8 +580,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectTraditio
                 }}
               >
                 <span style={{ fontSize: '0.84rem', color: '#E8CFA0', fontWeight: 600 }}>
-                  {t.home.sourceLabel}{' '}
-                  {spotlightMode === 'dyk' && activeDyk ? activeDyk.source : activeShloka.source}
+                  {t.home.sourceLabel} {spotlightSourceText}
                 </span>
                 <button
                   type="button"

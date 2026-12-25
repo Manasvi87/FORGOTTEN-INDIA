@@ -89,9 +89,21 @@ function matchCuratedFallback(query: string): GuideExchange | null {
 }
 
 export const AskGuidePage: React.FC = () => {
-  const { lang } = useSiteLanguage();
+  const { lang, translateLang } = useSiteLanguage();
   const t = UI_STRINGS[lang];
   const [visitorLanguage, setVisitorLanguage] = useState<GuideLanguage>('English');
+
+  useEffect(() => {
+    if (translateLang === 'hi') {
+      setVisitorLanguage('हिन्दी (Hindi)');
+    } else if (translateLang === 'ta') {
+      setVisitorLanguage('தமிழ் (Tamil)');
+    } else if (translateLang === 'fr') {
+      setVisitorLanguage('Français (Visitor)');
+    } else if (translateLang === 'en') {
+      setVisitorLanguage('English');
+    }
+  }, [translateLang]);
   const [inputValue, setInputValue] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [history, setHistory] = useState<GuideThreadItem[]>([]);

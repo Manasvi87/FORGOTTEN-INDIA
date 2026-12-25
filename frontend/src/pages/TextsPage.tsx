@@ -1097,7 +1097,7 @@ export const TextsPage: React.FC<TextsPageProps> = ({
             </div>
           )}
 
-          <div className="verse-margin-rule">
+          <div className="verse-margin-rule notranslate" translate="no">
             <p
               className="devanagari-text texts-verse-devanagari"
               style={{
@@ -1194,6 +1194,8 @@ export const TextsPage: React.FC<TextsPageProps> = ({
                   <button
                     key={`${item.word}-${idx}`}
                     type="button"
+                    className="notranslate"
+                    translate="no"
                     onClick={() => handleWordChipClick(item, idx)}
                     style={{
                       padding: '5px 12px',
@@ -1232,7 +1234,7 @@ export const TextsPage: React.FC<TextsPageProps> = ({
                 }}
               >
                 <div>
-                  <strong style={{ color: '#E8CFA0' }}>
+                  <strong className="notranslate" translate="no" style={{ color: '#E8CFA0' }}>
                     {activeVerse.wordMeanings[selectedWordIndex].word}:
                   </strong>{' '}
                   {activeVerse.wordMeanings[selectedWordIndex].meaning}
