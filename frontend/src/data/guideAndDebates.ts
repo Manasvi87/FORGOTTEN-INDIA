@@ -110,6 +110,50 @@ export const INITIAL_DEBATE_THREADS: DebateThread[] = [
       },
     ],
   },
+  {
+    id: 'thread-ayurveda-festive-food',
+    mainHeading: 'Are traditional festive sweets and ghee dishes actually “un-Ayurvedic”?',
+    critique: {
+      id: 'c-3',
+      author: 'Dr. Siddharth Rao',
+      body: 'Modern wellness posts blame festive foods like laddoos or kheer for poor health, ignoring that Charaka Samhita evaluates food by region (Desha), season (Kala), and digestion (Agni)—using ghee, jaggery, cardamom, and ginger specifically during cool autumn and winter transitions.',
+      citation: 'Charaka Samhita, Sutrasthana Ch. 6 (Ritucharya)',
+      votes: 35,
+      createdAt: '8h ago',
+    },
+    counters: [
+      {
+        id: 'ctr-3',
+        author: 'Nandini Verma',
+        body: 'Classical texts did endorse seasonal fats in moderation, yet today’s store-bought sweets often swap whole jaggery and sesame for refined white sugar and industrial oils eaten alongside sedentary desk routines—so nutritional caution still matters.',
+        citation: 'ICMR Dietary Guidelines for Indians (2024)',
+        votes: 29,
+        createdAt: '6h ago',
+      },
+    ],
+  },
+  {
+    id: 'thread-caste-colonial-census',
+    mainHeading: 'Did colonial censuses invent caste rigidity, or harden older jati boundaries?',
+    critique: {
+      id: 'c-4',
+      author: 'Prof. Raghav Menon',
+      body: 'Blaming British censuses alone overlooks centuries of pre-colonial evidence: Dharmaśāstras, Manusmriti, and medieval inscriptions already codified hereditary jati endogamy and occupational hierarchy long before European administration.',
+      citation: 'P.V. Kane, History of Dharmaśāstra Vol. II; Manusmriti',
+      votes: 38,
+      createdAt: '1d ago',
+    },
+    counters: [
+      {
+        id: 'ctr-4',
+        author: 'Ananya Chatterjee',
+        body: 'Pre-colonial hierarchies certainly existed, yet before 1871 fluid local jatis often shifted rank through patronage and migration; colonial enumeration froze fluid regional communities into rigid nationwide administrative boxes.',
+        citation: 'Nicholas Dirks, Castes of Mind (Princeton Univ. Press, 2001)',
+        votes: 33,
+        createdAt: '19h ago',
+      },
+    ],
+  },
 ];
 
 export type GuideLanguage = 'English' | 'हिन्दी (Hindi)' | 'தமிழ் (Tamil)' | 'Français (Visitor)';

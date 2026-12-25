@@ -9,7 +9,9 @@ from django.core.management.base import BaseCommand, CommandError
 from django.db import transaction
 
 from apps.accounts.notifications import notify_new_verses_batch
+from apps.traditions.audit import audit_citation
 from apps.traditions.models import Claim, ClaimSource, Source, TextCollection, Tradition, VerseEntry
+from apps.traditions.services import TraditionPublishError, publish_tradition
 
 CATEGORY_MAP = {
     "daily ritual": Tradition.Category.DAILY_RITUAL,
@@ -72,12 +74,18 @@ def _load_yaml_with_lines(path: Path) -> tuple[dict | None, str | None]:
         return None, f"{path}:{line}: Invalid YAML syntax ({exc})."
 
 
-def _format_sources_citation(source_refs: list[dict], source_index: dict[str, dict]) -> str:
+def _format_sources_citation(
+    source_refs: list[dict],
+    source_index: dict[str, dict],
+    *,
+    hindi: bool = False,
+) -> str:
     parts: list[str] = []
     for ref in source_refs:
         src = source_index[ref["id"]]
-        locator = str(ref.get("locator", "")).strip()
-        parts.append(f"{src['title']}, {locator}" if locator else src["title"])
+        title = str((src.get("title_hi") if hindi else src.get("title")) or src["title"]).strip()
+        locator = str((ref.get("locator_hi") if hindi else ref.get("locator")) or ref.get("locator") or "").strip()
+        parts.append(f"{title}, {locator}" if locator else title)
     return "; ".join(parts)
 
 
@@ -95,6 +103,11 @@ class Command(BaseCommand):
             "--check",
             action="store_true",
             help="Validate all files and report errors without writing to the database.",
+        )
+        parser.add_argument(
+            "--publish-traditions",
+            action="store_true",
+            help="Audit claims on imported YAML traditions and publish every tradition that passes.",
         )
 
     def handle(self, *args, **options) -> None:
@@ -307,7 +320,13 @@ class Command(BaseCommand):
             )
             return
 
-        self._apply_import(source_index, tradition_docs, csv_rows, yaml_verses)
+        self._apply_import(
+            source_index,
+            tradition_docs,
+            csv_rows,
+            yaml_verses,
+            publish_traditions=bool(options.get("publish_traditions")),
+        )
 
     def _validate_source_refs(
         self,
@@ -345,6 +364,8 @@ class Command(BaseCommand):
         tradition_docs: list[tuple[Path, dict]],
         csv_rows: list[tuple[Path, int, dict]],
         yaml_verses: list[tuple[Path, int, dict]],
+        *,
+        publish_traditions: bool = False,
     ) -> None:
         sources_by_id: dict[str, Source] = {}
         for src_id, data in source_index.items():
@@ -362,6 +383,7 @@ class Command(BaseCommand):
             sources_by_id[src_id] = src_obj
 
         claim_count = 0
+        published_count = 0
         for _, doc in tradition_docs:
             slug = str(doc["slug"]).strip()
             then_b = doc["then"]
@@ -370,13 +392,19 @@ class Command(BaseCommand):
             living_b = doc.get("living_story") or {}
 
             then_citation = _format_sources_citation(then_b["sources"], source_index)
+            then_citation_hi = _format_sources_citation(then_b["sources"], source_index, hindi=True)
             myth_citation = (
                 _format_sources_citation(myth_b["sources"], source_index)
                 if myth_b.get("sources")
                 else ""
             )
+            myth_citation_hi = (
+                _format_sources_citation(myth_b["sources"], source_index, hindi=True)
+                if myth_b.get("sources")
+                else ""
+            )
 
-            # Notice we do NOT overwrite existing Tradition.status (workflow belongs in Admin)
+            # Notice we do NOT overwrite existing Tradition.status unless --publish-traditions passes audit
             tradition, _ = Tradition.objects.update_or_create(
                 slug=slug,
                 defaults={
@@ -390,6 +418,7 @@ class Command(BaseCommand):
                     "then_summary": str(then_b["summary_en"]).strip(),
                     "then_summary_hi": str(then_b.get("summary_hi") or "").strip(),
                     "then_citation": then_citation,
+                    "then_citation_hi": then_citation_hi,
                     "now_summary": str(now_b["summary_en"]).strip(),
                     "now_summary_hi": str(now_b.get("summary_hi") or "").strip(),
                     "now_shift_note": str(now_b.get("shift_note_en") or "").strip(),
@@ -399,6 +428,7 @@ class Command(BaseCommand):
                     "myth_reality": str(myth_b.get("reality_en") or "").strip(),
                     "myth_reality_hi": str(myth_b.get("reality_hi") or "").strip(),
                     "myth_citation": myth_citation,
+                    "myth_citation_hi": myth_citation_hi,
                     "living_story_quote": str(living_b.get("quote_en") or "").strip(),
                     "living_story_quote_hi": str(living_b.get("quote_hi") or "").strip(),
                     "living_story_elder": str(living_b.get("elder_en") or "").strip(),
@@ -408,19 +438,37 @@ class Command(BaseCommand):
                 },
             )
 
+            seen_claim_ids: list[str] = []
             for idx, c_item in enumerate(doc["claims"], start=1):
                 cid = str(c_item["id"]).strip()
+                seen_claim_ids.append(cid)
                 new_text = str(c_item.get("claim_en") or c_item.get("text_en")).strip()
                 new_citation = _format_sources_citation(c_item["sources"], source_index)
+                new_citation_hi = _format_sources_citation(c_item["sources"], source_index, hindi=True)
                 existing_claim = Claim.objects.filter(tradition=tradition, claim_id=cid).first()
 
-                # Reset claim to draft only if new or content/citation changed
-                keep_verified = (
-                    existing_claim is not None
-                    and existing_claim.verification_status == Claim.VerificationStatus.VERIFIED
-                    and existing_claim.claim_text == new_text
-                    and existing_claim.citation == new_citation
-                )
+                if publish_traditions:
+                    audit = audit_citation(new_citation)
+                    verification_status = (
+                        Claim.VerificationStatus.VERIFIED
+                        if audit.is_real_source
+                        else Claim.VerificationStatus.DRAFT
+                    )
+                    audit_notes = audit.reason
+                else:
+                    # Reset claim to draft only if new or content/citation changed
+                    keep_verified = (
+                        existing_claim is not None
+                        and existing_claim.verification_status == Claim.VerificationStatus.VERIFIED
+                        and existing_claim.claim_text == new_text
+                        and existing_claim.citation == new_citation
+                    )
+                    verification_status = (
+                        Claim.VerificationStatus.VERIFIED
+                        if keep_verified
+                        else Claim.VerificationStatus.DRAFT
+                    )
+                    audit_notes = existing_claim.audit_notes if existing_claim is not None else ""
 
                 claim, _ = Claim.objects.update_or_create(
                     tradition=tradition,
@@ -434,11 +482,9 @@ class Command(BaseCommand):
                         "explanation": str(c_item["explanation_en"]).strip(),
                         "explanation_hi": str(c_item.get("explanation_hi") or "").strip(),
                         "citation": new_citation,
-                        "verification_status": (
-                            Claim.VerificationStatus.VERIFIED
-                            if keep_verified
-                            else Claim.VerificationStatus.DRAFT
-                        ),
+                        "citation_hi": new_citation_hi,
+                        "verification_status": verification_status,
+                        "audit_notes": audit_notes,
                         "order": idx,
                     },
                 )
@@ -450,6 +496,18 @@ class Command(BaseCommand):
                         locator=str(ref["locator"]).strip(),
                     )
                 claim_count += 1
+
+            tradition.claims.exclude(claim_id__in=seen_claim_ids).delete()
+            if publish_traditions:
+                try:
+                    publish_tradition(tradition)
+                    published_count += 1
+                except TraditionPublishError as exc:
+                    self.stderr.write(
+                        self.style.WARNING(
+                            f"Kept '{slug}' as draft: {'; '.join(exc.messages)}"
+                        )
+                    )
 
         # Import UTF-8 CSV and YAML verses in batches so remote Postgres imports stay fast.
         collections_seen: dict[str, TextCollection] = {}
@@ -647,10 +705,11 @@ class Command(BaseCommand):
             )
             pruned_count += deleted_count
 
+        pub_note = f" ({published_count} published)" if publish_traditions else ""
         prune_note = f" (pruned {pruned_count} stale verse(s))" if pruned_count else ""
         self.stdout.write(
             self.style.SUCCESS(
-                f"Imported {len(sources_by_id)} source(s), {len(tradition_docs)} tradition(s), "
+                f"Imported {len(sources_by_id)} source(s), {len(tradition_docs)} tradition(s){pub_note}, "
                 f"{claim_count} claim(s), and {len(csv_rows) + len(yaml_verses)} text verse(s) cleanly{prune_note}."
             )
         )

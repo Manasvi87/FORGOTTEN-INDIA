@@ -1,0 +1,71 @@
+slug: atithi-devo-bhava-hospitality
+title_en: "Atithi Devo Bhava & Sacred Hospitality"
+title_hi: "अतिथि देवो भव और आतिथ्य परंपरा"
+hindi_title: "अतिथि सत्कार"
+sanskrit_or_local_term: "Atithi Devo Bhava (Taittiriya Upanishad 1.11.2)"
+category: social-etiquette
+short_summary_en: "Welcoming an unannounced traveler or visitor with fresh water, a clean seat, and warm food before asking their business."
+short_summary_hi: "बिना पूर्व सूचना के आए अतिथि को भी कारण पूछे बिना सर्वप्रथम स्वच्छ जल, आसन और प्रेमपूर्वक भोजन कराना।"
+
+then:
+  summary_en: "Preserved in the Taittiriya Upanishad's graduation address (1.11.2), placing 'honour the unexpected guest' alongside honouring mother, father, and teacher as a civic duty of every householder."
+  summary_hi: "तैत्तिरीय उपनिषद के दीक्षांत उपदेश (1.11.2) में माता, पिता और आचार्य के समकक्ष 'अतिथि को देवतुल्य मानने' को प्रत्येक गृहस्थ का धर्म बताया गया है।"
+  sources:
+    - id: src-taittiriya-up
+      locator: "1.11.2"
+    - id: src-kane-vol2
+      locator: "Vol. II"
+
+now:
+  summary_en: "Lived daily across Indian rural homes, langars, temple annakshetras, and family visits—where offering water and tea comes before any conversation."
+  summary_hi: "आज भी गाँवों, लंगरों, मंदिर अन्नक्षेत्रों और भारतीय परिवारों में बातचीत शुरू होने से पहले पानी, चाय और जलपान परोसना स्वाभाविक संस्कार है।"
+  shift_note_en: "Adapted from pre-modern foot-pilgrimage shelter into contemporary household hospitality and massive community kitchens."
+  shift_note_hi: "प्राचीन पदयात्री आश्रय से विकसित होकर आज सामुदायिक लंगर और पारिवारिक आतिथ्य सत्कार में जीवित है।"
+
+myth_check:
+  popular_en: "\"Ancient Indian hospitality was meant only for wealthy royal patrons or narrow caste equals.\""
+  popular_hi: "“प्राचीन भारतीय आतिथ्य केवल राजाओं या अपने ही वर्ग के धनी मेहमानों तक सीमित था।”"
+  reality_en: "The very Sanskrit word 'atithi' means 'one with no fixed date' (a-tithi)—an unannounced traveler—and Apastamba Dharmasutra and Upanishads explicitly urge welcoming strangers with water and food within one's means."
+  reality_hi: "'अतिथि' शब्द का अर्थ ही 'जिसके आने की तिथि निश्चित न हो' है; धर्मसूत्र और उपनिषद किसी भी अपरिचित यात्री को सामर्थ्य अनुसार जल व भोजन देने का निर्देश देते हैं।"
+  sources:
+    - id: src-taittiriya-up
+      locator: "1.11.2"
+
+living_story:
+  quote_en: "A copper lota of cool water and a spoon of jaggery arrived at our door before my uncle ever asked a visitor which village they walked from."
+  quote_hi: "चाचाजी कभी किसी आगंतुक से उसके गाँव का नाम पूछने से पहले ही ताँबे के लोटे में शीतल जल और गुड़ की डली आगे कर देते थे।"
+  elder_en: "Devendra Singh Rathore"
+  elder_hi: "देवेंद्र सिंह राठौड़"
+  region_en: "Udaipur, Rajasthan"
+  region_hi: "उदयपुर, राजस्थान"
+
+claims:
+  - id: atithi-upanishad-source
+    evidence: supported
+    claim_en: "Atithi Devo Bhava appears verbatim in the Taittiriya Upanishad beside reverence for parents and teachers."
+    claim_hi: "तैत्तिरीय उपनिषद में माता-पिता व आचार्य के साथ 'अतिथि देवो भव' का स्पष्ट उल्लेख मिलता है।"
+    explanation_en: "Taittiriya Upanishad 1.11.2 instructs departing students to carry ethical duty into household life through generosity and hospitality."
+    explanation_hi: "तैत्तिरीय उपनिषद 1.11.2 में गुरुकुल से विदा होते विद्यार्थी को गृहस्थ जीवन में आतिथ्य और उदारता का उपदेश दिया गया है।"
+    sources:
+      - id: src-taittiriya-up
+        locator: "1.11.2"
+
+  - id: atithi-pancha-yajna
+    evidence: supported
+    claim_en: "Dharmaśāstras list Nri-yajna (hospitality to guests) among a householder's five daily duties."
+    claim_hi: "धर्मशास्त्रों में गृहस्थ के पाँच दैनिक कर्तव्यों (पंच महायज्ञ) में 'नृयज्ञ' अर्थात अतिथि सत्कार शामिल है।"
+    explanation_en: "Historical digests record daily set-aside portions of cooked grain for travelers, elders, and neighbors."
+    explanation_hi: "ऐतिहासिक ग्रंथों में यात्रियों और अभ्यागतों के लिए घर के भोजन से प्रतिदिन हिस्सा निकालने की परंपरा दर्ज है।"
+    sources:
+      - id: src-kane-vol2
+        locator: "Vol. II (1941)"
+
+  - id: atithi-elite-only-myth
+    evidence: unsupported
+    claim_en: "\"Atithi Devo Bhava was strictly restricted to royal or wealthy visitors.\""
+    claim_hi: "“अतिथि देवो भव का नियम केवल राजसी या धनी मेहमानों के लिए था।”"
+    explanation_en: "Textual etymology ('a-tithi' = arriving without prior appointment) specifically emphasizes unexpected guests rather than invited dignitaries."
+    explanation_hi: "संस्कृत व्युत्पत्ति ('अ-तिथि' = बिना पूर्व तिथि के आया यात्री) स्पष्ट रूप से आम आगंतुक के सम्मान को दर्शाती है।"
+    sources:
+      - id: src-manusmriti-bori
+        locator: "3.102–105"

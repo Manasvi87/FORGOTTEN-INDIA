@@ -1,0 +1,75 @@
+slug: touching-elders-feet
+title_en: "Touching the Feet of Elders"
+title_hi: "बड़ों के चरण स्पर्श करना"
+hindi_title: "चरण स्पर्श / प्रणाम"
+sanskrit_or_local_term: "Charan Sparsh (Abhivādana)"
+category: social-etiquette
+short_summary_en: "Bending to touch the feet of parents, teachers, and elders while seeking their blessing (ashirvad)."
+short_summary_hi: "माता-पिता, गुरुजनों और बड़ों का आशीर्वाद लेने हेतु झुककर उनके चरण स्पर्श करने की विनम्र परंपरा।"
+
+then:
+  summary_en: "Documented in Dharmasutras and Dharmaśāstras as 'abhivādana': greeting an elder or scholar humbly, stating one's name, and receiving a reciprocal blessing for wisdom, health, and longevity."
+  summary_hi: "धर्मसूत्रों और धर्मशास्त्रों में इसे 'अभिवादन' कहा गया है — बड़ों या विद्वानों के समक्ष विनम्रता से अपना परिचय देकर दीर्घायु और विद्या का आशीर्वाद प्राप्त करना।"
+  sources:
+    - id: src-manusmriti-bori
+      locator: "2.121–122"
+    - id: src-kane-vol2
+      locator: "Vol. II, Ch. 7"
+
+now:
+  summary_en: "Practised daily before leaving home, at weddings, and during festivals like Guru Purnima alongside verbal namaste."
+  summary_hi: "आज भी यात्रा पर निकलने से पहले, विवाह, तीज-त्योहार और गुरुपूर्णिमा जैसे अवसरों पर चरण स्पर्श और नमस्ते साथ-साथ प्रचलित हैं।"
+  shift_note_en: "Shifted from formal guru-shishya greeting recitation to an intimate family gesture of gratitude and respect."
+  shift_note_hi: "औपचारिक गुरु-शिष्य अभिवादन से विकसित होकर पारिवारिक कृतज्ञता और स्नेह का जीवंत प्रतीक बना।"
+
+myth_check:
+  popular_en: "\"Touching elders' feet closes a cosmic electrical circuit transferring bio-magnetic positive energy through fingertips.\""
+  popular_hi: "“बड़ों के पैर छूने से शरीर में एक विद्युत सर्किट पूरा होता है जिससे उंगलियों के माध्यम से जैव-चुंबकीय ऊर्जा प्रवाहित होती है।”"
+  reality_en: "Human bodies do not conduct therapeutic electric circuits through footwear-free skin contact; the custom's real value lies in embodied humility, bowing ego, and strengthening family warmth."
+  reality_hi: "मानव शरीर इस प्रकार किसी चिकित्सकीय विद्युत परिपथ का निर्माण नहीं करता; इस परंपरा का वास्तविक महत्व अहंकार के त्याग, विनम्रता और पारिवारिक आत्मीयता में है।"
+  sources:
+    - id: src-kandel-neuro-2013
+      locator: "Ch. 4 (Neural Signaling)"
+
+living_story:
+  quote_en: "Whenever my grandfather blessed us with 'Ayushman bhava,' he rested both hands gently on our heads — you left the doorway feeling steadier."
+  quote_hi: "जब भी दादाजी सिर पर दोनों हाथ रखकर 'आयुष्मान भव' कहते थे, तो घर से बाहर कदम रखते समय मन में एक अद्भुत संबल अनुभव होता था।"
+  elder_en: "Raghavendra Shastri"
+  elder_hi: "राघवेंद्र शास्त्री"
+  region_en: "Jaipur, Rajasthan"
+  region_hi: "जयपुर, राजस्थान"
+
+claims:
+  - id: feet-etiquette
+    evidence: supported
+    claim_en: "Abhivādana (bowing to touch elders' feet) is explicitly codified in classical Dharmaśāstra texts."
+    claim_hi: "शास्त्रों में बड़ों को झुककर प्रणाम (अभिवादन) करने का स्पष्ट विधान मिलता है।"
+    explanation_en: "Manusmriti and Apastamba Dharmasutra detail greeting elders respectfully to honor learning, age, and kinship."
+    explanation_hi: "मनुस्मृति और आपस्तम्ब धर्मसूत्र में आयु, विद्या और संबंधों के सम्मान में अभिवादन की विधि वर्णित है।"
+    sources:
+      - id: src-manusmriti-bori
+        locator: "2.121"
+      - id: src-kane-vol2
+        locator: "Vol. II"
+
+  - id: feet-psychological
+    evidence: uncertain
+    label_override_en: "Culturally Meaningful / Interpretive"
+    label_override_hi: "सांस्कृतिक अर्थ / व्याख्यात्मक"
+    claim_en: "Physical bowing fosters mutual emotional bonding and intentional humility across generations."
+    claim_hi: "झुककर प्रणाम करने का शारीरिक भाव पीढ़ियों के बीच आदर और भावनात्मक जुड़ाव बढ़ाता है।"
+    explanation_en: "Cultural scholarship highlights reciprocal touch and blessing as social cohesion rituals, though individual comfort varies."
+    explanation_hi: "सांस्कृतिक अध्ययन इस परस्पर स्पर्श और आशीर्वाद को सामाजिक सद्भाव से जोड़ते हैं, यद्यपि व्यक्तिगत अनुभव भिन्न हो सकते हैं।"
+    sources:
+      - id: src-ochs-ritual-2012
+        locator: "Journal of Hindu Studies 2012"
+
+  - id: feet-electric-circuit
+    evidence: unsupported
+    claim_en: "\"Touching feet creates a measurable bio-electric circuit between two nervous systems.\""
+    claim_hi: "“पैर छूने से दो तंत्रिका तंत्रों के बीच विद्युत सर्किट बनता है।”"
+    explanation_en: "Clinical neurophysiology confirms synaptic signaling operates inside neurons via ion channels, not inter-body fingertip circuits."
+    explanation_hi: "तंत्रिका विज्ञान के अनुसार संकेत आयन चैनलों से कोशिकाओं के भीतर चलते हैं, दो व्यक्तियों के बीच बाहरी सर्किट नहीं बनता।"
+    sources:
+      - id: src-kandel-neuro-2013
+        locator: "Ch. 4 (2013)"

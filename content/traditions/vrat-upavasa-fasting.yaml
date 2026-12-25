@@ -1,0 +1,73 @@
+slug: vrat-upavasa-fasting
+title_en: "Vrat & Upavasa Lunar Fasting"
+title_hi: "व्रत एवं उपवास परंपरा"
+hindi_title: "व्रत / उपवास (एकादशी)"
+sanskrit_or_local_term: "Vrata / Upavasa (Ekadashi)"
+category: festival-and-vow
+short_summary_en: "Periodic lunar-cycle vows such as Ekadashi and Pradosha combining simple seasonal meals with quiet reflection."
+short_summary_hi: "एकादशी, प्रदोष और शिवरात्रि जैसे चंद्र-तिथि व्रतों में सात्विक फलाहार, संयम और आत्म-चिंतन का संगम।"
+
+then:
+  summary_en: "Classical Sanskrit literally defines 'upavasa' as 'dwelling close' to higher values, pairing lunar calendar observances (Ekadashi, Chaturthi) with moderation and charity."
+  summary_hi: "संस्कृत में 'उपवास' का अर्थ ही उच्च मूल्यों के 'समीप निवास' है — जिसमें चंद्र-तिथियों पर संयम, सरल आहार और दान का विधान रहा है।"
+  sources:
+    - id: src-kane-vol5
+      locator: "Vol. V, Ch. 1 (1958)"
+    - id: src-padma-skanda-purana
+      locator: "Ekadashi Vrata"
+
+now:
+  summary_en: "Practised fortnightly or seasonally with fruit, milk, and non-grain flours like buckwheat (kuttu) and water chestnut (singhara)."
+  summary_hi: "आज अनेक परिवारों में फल, दूध, कुट्टू और सिंघाड़े के हल्के फलाहार के साथ एकादशी, प्रदोष व नवरात्रि में निभाया जाता है।"
+  shift_note_en: "Shifted from strict temple vows into balanced household digestive rest paired with shared evening storytelling."
+  shift_note_hi: "कठोर नियम से आगे बढ़कर पारिवारिक सादगी, हल्के पाचन-विराम और सामुदायिक कथा-परंपरा का रूप लिया।"
+
+myth_check:
+  popular_en: "\"Skipping one meal on Ekadashi flushes out every body toxin and guarantees total cellular cancer immunity.\""
+  popular_hi: "“एकादशी पर एक दिन भोजन छोड़ने से शरीर के सारे विषैले तत्व एक बार में बाहर निकल जाते हैं और गंभीर रोग हमेशा के लिए दूर रहते हैं।”"
+  reality_en: "Liver and kidneys continuously clear metabolic waste; while gentle periodic caloric rest can support metabolic markers in healthy adults, exaggerated 'miracle detox' claims mislead people with medical needs (especially diabetics)."
+  reality_hi: "शरीर के अपशिष्ट की सफाई यकृत और गुर्दे निरंतर करते हैं; हल्का संयम स्वस्थ वयस्कों के चयापचय में सहायक हो सकता है, पर अतिरंजित 'चमत्कारी डिटॉक्स' दावे मधुमेह जैसे रोगियों के लिए जोखिमपूर्ण हो सकते हैं।"
+  sources:
+    - id: src-fasting-metabolism-2019
+      locator: "NEJM 2019"
+
+living_story:
+  quote_en: "Ekadashi evening in our house never meant hunger — grandmother roasted sweet potatoes and told stories while everyone slowed down."
+  quote_hi: "हमारे घर में एकादशी की शाम कभी भूख की शिकायत नहीं होती थी — दादी शकरकंद भूनतीं और सब साथ बैठकर कहानियाँ सुनते थे।"
+  elder_en: "Kamala Mishra"
+  elder_hi: "कमला मिश्रा"
+  region_en: "Lucknow, Uttar Pradesh"
+  region_hi: "लखनऊ, उत्तर प्रदेश"
+
+claims:
+  - id: vrat-literary-meaning
+    evidence: supported
+    claim_en: "Upavasa originally emphasizes ethical restraint, mindfulness, and community charity alongside dietary simplicity."
+    claim_hi: "शास्त्रों में उपवास का मूल अर्थ आहार-सादगी के साथ मानसिक संयम, सत्य और दान-सेवा से जुड़ा है।"
+    explanation_en: "P.V. Kane's survey of Vrata literature notes compassion, truthfulness, and non-injury as essential pillars of every vow."
+    explanation_hi: "पी.वी. काणे के व्रत-विमर्श में करुणा, सत्य और अहिंसा को किसी भी व्रत का अनिवार्य आधार बताया गया है।"
+    sources:
+      - id: src-kane-vol5
+        locator: "Vol. V (1958)"
+
+  - id: vrat-metabolic-rest
+    evidence: uncertain
+    label_override_en: "Context-Dependent / Medical Caution"
+    label_override_hi: "परिस्थिति पर निर्भर / चिकित्सकीय सावधानी"
+    claim_en: "Intermittent digestive rest can support insulin sensitivity in healthy adults when hydration is maintained."
+    claim_hi: "स्वस्थ वयस्कों में पर्याप्त जल के साथ हल्का आवधिक उपवास चयापचय संतुलन में सहायक हो सकता है।"
+    explanation_en: "Clinical reviews show metabolic benefits for healthy individuals, though children, pregnant women, and medicated patients require medical advice."
+    explanation_hi: "चिकित्सीय समीक्षाएँ स्वस्थ लोगों में लाभ दर्शाती हैं, किंतु बच्चों, गर्भवती महिलाओं और रोगियों को चिकित्सक की सलाह आवश्यक है।"
+    sources:
+      - id: src-fasting-metabolism-2019
+        locator: "de Cabo & Mattson 2019"
+
+  - id: vrat-miracle-detox-myth
+    evidence: unsupported
+    claim_en: "\"A single monthly fast removes all toxins and permanently immunizes against chronic disease.\""
+    claim_hi: "“महीने के एक उपवास से शरीर के सभी विषैले तत्व निकल जाते हैं और स्थायी रोग-प्रतिरोधक क्षमता मिल जाती है।”"
+    explanation_en: "Physiology confirms hepatic and renal filtration perform continuous clearance rather than one-day 'toxin flushing'."
+    explanation_hi: "शरीर विज्ञान स्पष्ट करता है कि अपशिष्ट निष्कासन यकृत व गुर्दों द्वारा निरंतर होता है, न कि किसी एक दिन के चमत्कारी 'फ्लश' से।"
+    sources:
+      - id: src-fasting-metabolism-2019
+        locator: "NEJM Review 2019"

@@ -1,0 +1,73 @@
+slug: tulsi-vrindavan-courtyard
+title_en: "Courtyard Tulsi Vrindavan & Care"
+title_hi: "आँगन में तुलसी वृंदावन परंपरा"
+hindi_title: "तुलसी वृंदावन / पूजन"
+sanskrit_or_local_term: "Tulsi Vrindavan / Tulsi Vivah"
+category: sacred-space
+short_summary_en: "Nurturing holy basil (Ocimum tenuiflorum) on a central courtyard masonry pedestal with morning water and twilight lamps."
+short_summary_hi: "घर के आँगन में ईंट या पत्थर के चबूतरे (तुलसी वृंदावन) पर तुलसी रोपकर प्रातः जल व संध्या दीप अर्पित करना।"
+
+then:
+  summary_en: "Puranic texts revere Tulsi in household courtyards as an emblem of domestic care, purity, and seasonal transitions marked annually at Tulsi Vivah."
+  summary_hi: "पुराणों में तुलसी को गृहस्थ जीवन की शुद्धता, सेवा और ऋतु-संधि का प्रतीक माना गया है, जिसका वार्षिक उत्सव तुलसी विवाह के रूप में मनाया जाता है।"
+  sources:
+    - id: src-padma-skanda-purana
+      locator: "Kartika Mahatmya"
+    - id: src-charaka-samhita
+      locator: "Sutrasthana 27"
+
+now:
+  summary_en: "Kept in village courtyards and apartment balconies alike, paired with herbal tulsi tea during winter and Kartika evening lamps."
+  summary_hi: "आज गाँव के आँगन से लेकर शहर की बालकनी तक तुलसी का पौधा स्वास्थ्य, हर्बल काढ़े और कार्तिक संध्या दीप से जुड़ा है।"
+  shift_note_en: "Carried over from traditional courtyard architecture into compact urban balconies while retaining both botanical and devotional value."
+  shift_note_hi: "पारंपरिक बड़े आँगनों से निकलकर शहरी बालकनी में भी औषधीय और आध्यात्मिक महत्व के साथ सुरक्षित रही।"
+
+myth_check:
+  popular_en: "\"Unlike other plants, Tulsi releases oxygen 24 hours a day and neutralizes all toxic indoor radiation.\""
+  popular_hi: "“अन्य पौधों के विपरीत तुलसी 24 घंटे ऑक्सीजन छोड़ती है और घर के सभी हानिकारक विकिरण समाप्त कर देती है।”"
+  reality_en: "Plant physiology confirms Tulsi is a standard C3/C4-type broadleaf herb that photosynthesizes in daylight and respires CO2 at night; its real value is essential-oil eugenol aroma, herbal tea, and mindful daily stewardship."
+  reality_hi: "वनस्पति विज्ञान के अनुसार तुलसी दिन में प्रकाश-संश्लेषण व रात में सामान्य श्वसन करती है; इसका वास्तविक महत्व इसके औषधीय गुणों (यूजेनॉल) और दैनिक प्रकृति-सेवा में है।"
+  sources:
+    - id: src-tulsi-photosynth-2018
+      locator: "Plant Physiology 2018"
+
+living_story:
+  quote_en: "Every balcony flat my sister moved into across three cities, the terracotta Tulsi pot was always the first box unpacked before even the kitchen stove."
+  quote_hi: "मेरी बहन ने तीन अलग-अलग शहरों में घर बदले, लेकिन रसोई का चूल्हा रखने से पहले हर बार मिट्टी का तुलसी गमला सबसे पहले बालकनी में रखा जाता था।"
+  elder_en: "Anandibai Patwardhan"
+  elder_hi: "आनंदीबाई पटवर्धन"
+  region_en: "Nagpur, Maharashtra"
+  region_hi: "नागपुर, महाराष्ट्र"
+
+claims:
+  - id: tulsi-household-text
+    evidence: supported
+    claim_en: "Classical Puranic and Ayurvedic texts document both sacred courtyard veneration and culinary/herbal uses of Tulsi."
+    claim_hi: "पुराणों और आयुर्वेद संहिताओं में तुलसी की आँगन-सेवा और औषधीय उपयोग दोनों का प्रमाणिक उल्लेख मिलता है।"
+    explanation_en: "Padma Purana celebrates Tulsi Vrindavan and Kartika observances, while Charaka Samhita lists aromatic herbs used in digestive infusions."
+    explanation_hi: "पद्म पुराण में तुलसी वृंदावन व कार्तिक पूजन का वर्णन है और चरक संहिता में इसके सुगंधित व पाचक गुण उल्लिखित हैं।"
+    sources:
+      - id: src-padma-skanda-purana
+        locator: "Kartika Mahatmya"
+      - id: src-charaka-samhita
+        locator: "Sutrasthana 27"
+
+  - id: tulsi-aroma-herbal
+    evidence: supported
+    claim_en: "Tulsi leaves contain aromatic essential oils (such as eugenol) widely used in traditional decoctions."
+    claim_hi: "तुलसी की पत्तियों में यूजेनॉल जैसे सुगंधित तत्व होते हैं जो पारंपरिक काढ़े और चाय में उपयोगी हैं।"
+    explanation_en: "Phytochemical profiling confirms active volatile oils giving Ocimum tenuiflorum its distinct clove-like fragrance and soothing warmth."
+    explanation_hi: "पादप रसायन अध्ययन तुलसी की पत्तियों में सक्रिय सुगंधित तेलों की पुष्टि करते हैं जो मौसमी काढ़े में लाभकारी हैं।"
+    sources:
+      - id: src-tulsi-photosynth-2018
+        locator: "Indian J. Plant Physiol. 2018"
+
+  - id: tulsi-24h-oxygen
+    evidence: unsupported
+    claim_en: "\"Tulsi performs photosynthesis without sunlight and emits oxygen continuously for 24 hours.\""
+    claim_hi: "“तुलसी बिना धूप के भी 24 घंटे लगातार ऑक्सीजन उत्सर्जित करती है।”"
+    explanation_en: "Botanical research shows Ocimum tenuiflorum fixes carbon via light-dependent C3 photosynthesis rather than nocturnal CAM cycling."
+    explanation_hi: "वनस्पति शोध स्पष्ट करता है कि तुलसी सामान्य C3 पौधे की भाँति केवल दिन के प्रकाश में प्रकाश-संश्लेषण करती है।"
+    sources:
+      - id: src-tulsi-photosynth-2018
+        locator: "2018 Study"

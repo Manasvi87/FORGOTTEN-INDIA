@@ -66,12 +66,12 @@ class PhaseECommunityTests(APITestCase):
     def test_seed_debates_and_create_counter_and_vote_flow(self) -> None:
         out = StringIO()
         call_command("seed_debates", frontend_dir=str(settings.FRONTEND_DIR), stdout=out)
-        self.assertEqual(DebateThread.objects.count(), 2)
+        self.assertEqual(DebateThread.objects.count(), 4)
 
         # Public GET returns seeded sourced debates
         listed = self.client.get("/api/debates/?lang=hi")
         self.assertEqual(listed.status_code, status.HTTP_200_OK)
-        self.assertEqual(listed.data["count"], 2)
+        self.assertEqual(listed.data["count"], 4)
 
         # Authenticated user creates a sourced debate thread
         self.client.force_authenticate(user=self.user)

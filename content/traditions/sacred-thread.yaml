@@ -1,0 +1,73 @@
+slug: sacred-thread
+title_en: "Tying a Sacred Thread on the Wrist"
+title_hi: "कलाई पर कलावा या मौली बाँधना"
+hindi_title: "रक्षासूत्र / मौली (कलावा)"
+sanskrit_or_local_term: "Kautuka / Mauli / Kalava"
+category: festival-and-vow
+short_summary_en: "Tying a dyed cotton thread around the right wrist during pujas, housewarmings, and family vows."
+short_summary_hi: "पूजा, गृह-प्रवेश और शुभ संकल्पों के समय कलाई पर लाल-पीले सूत का पवित्र धागा बाँधना।"
+
+then:
+  summary_en: "Vedic domestic manuals describe tying a 'kautuka' or protective cotton cord around the wrist at ceremonies and auspicious vows to mark shared commitment."
+  summary_hi: "वैदिक गृह्यसूत्रों में अनुष्ठान और शुभ संकल्प की स्मृति के रूप में कलाई पर 'कौतुक' या रक्षासूत्र बाँधने का उल्लेख मिलता है।"
+  sources:
+    - id: src-jan-gonda-1980
+      locator: "Ch. 10 (1980)"
+    - id: src-kane-vol2
+      locator: "Vol. II"
+
+now:
+  summary_en: "Widely tied after domestic havan, Raksha Bandhan, temple visits, and community celebrations across India."
+  summary_hi: "आज भारत भर में हवन, मंदिर दर्शन, रक्षाबंधन और पारिवारिक उत्सवों में कलाई पर मौली बाँधी जाती है।"
+  shift_note_en: "Moved from ceremony-specific vow cords (kautuka-bandha) into an everyday reminder of blessing and kinship."
+  shift_note_hi: "विशेष अनुष्ठानिक संकल्प-सूत्र से विकसित होकर स्नेह, संरक्षण और पारिवारिक बंधन का साझा प्रतीक बना।"
+
+myth_check:
+  popular_en: "\"Tying kalava presses wrist nerves to regulate blood pressure, diabetes, and heart ailments automatically.\""
+  popular_hi: "“कलाई पर कलावा बाँधने से नसें दबती हैं और रक्तचाप, मधुमेह तथा हृदय रोग अपने आप ठीक हो जाते हैं।”"
+  reality_en: "No clinical trial supports a cotton wrist cord regulating blood pressure or diabetes; its purpose is symbolic remembrance of a vow and protection."
+  reality_hi: "किसी भी चिकित्सीय परीक्षण में सूत के धागे से रक्तचाप या मधुमेह ठीक होने का प्रमाण नहीं है; यह केवल संकल्प और स्नेह का प्रतीक है।"
+  sources:
+    - id: src-icmr-bp-2020
+      locator: "Hypertension Workflow 2020"
+
+living_story:
+  quote_en: "At every harvest puja in our courtyard, the oldest aunt tied fresh red-yellow mauli around everyone's wrists before sharing prasad."
+  quote_hi: "हमारे आँगन की हर फसल पूजा में सबसे बड़ी बुआजी प्रसाद बाँटने से पहले सबकी कलाई पर ताज़ा लाल-पीला कलावा बाँधती थीं।"
+  elder_en: "Meenakshi Joshi"
+  elder_hi: "मीनाक्षी जोशी"
+  region_en: "Indore, Madhya Pradesh"
+  region_hi: "इंदौर, मध्य प्रदेश"
+
+claims:
+  - id: thread-vow
+    evidence: supported
+    claim_en: "Kautuka wrist cords mark ritual vows and protective blessings in Vedic domestic texts."
+    claim_hi: "वैदिक गृह्य परंपरा में कौतुक या रक्षासूत्र शुभ संकल्प और मंगल कामना का प्रतीक रहा है।"
+    explanation_en: "Comparative studies of non-solemn Vedic rites confirm protective wrist cords before marriages, journeys, and pujas."
+    explanation_hi: "वैदिक गृह्य अनुष्ठानों के ऐतिहासिक अध्ययनों में विवाह, यात्रा और पूजा से पूर्व रक्षासूत्र बाँधने का प्रमाण मिलता है।"
+    sources:
+      - id: src-jan-gonda-1980
+        locator: "p. 142 (1980)"
+
+  - id: thread-symbolism
+    evidence: uncertain
+    label_override_en: "Regional Custom / Folk Meaning"
+    label_override_hi: "क्षेत्रीय परंपरा / लोक आस्था"
+    claim_en: "Red and yellow strands traditionally signify auspicious energy and turmeric-dyed sanctity."
+    claim_hi: "लाल और पीले रंग के धागे मंगल, हल्दी की पवित्रता और पारिवारिक संरक्षण के लोक-प्रतीक हैं।"
+    explanation_en: "Color symbolism varies across regions—red-yellow in North India, turmeric thread (kappu) in Tamil and Telugu rituals."
+    explanation_hi: "रंग और धागे की परंपरा क्षेत्र के अनुसार बदलती है—उत्तर भारत में लाल-पीला कलावा और दक्षिण में हल्दी से रंगा काप्पू धागा।"
+    sources:
+      - id: src-kane-vol5
+        locator: "Vol. V (1958)"
+
+  - id: thread-bp-cure
+    evidence: unsupported
+    claim_en: "\"Wearing kalava controls blood pressure and prevents heart attacks via wrist acupressure.\""
+    claim_hi: "“कलावा पहनने से कलाई के दबाव से ब्लड प्रेशर और हृदय रोग नियंत्रित होते हैं।”"
+    explanation_en: "Medical guidelines show blood pressure management relies on lifestyle and clinical care, not loose cotton wrist threads."
+    explanation_hi: "चिकित्सा दिशानिर्देशों के अनुसार रक्तचाप प्रबंधन जीवनशैली और उपचार पर निर्भर है, न कि कलाई के धागे पर।"
+    sources:
+      - id: src-icmr-bp-2020
+        locator: "Sec. 1 (2020)"

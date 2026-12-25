@@ -1,0 +1,69 @@
+slug: removing-shoes-temple
+title_en: "Removing Shoes Before Entering a Temple"
+title_hi: "मंदिर में प्रवेश से पहले जूते-चप्पल उतारना"
+hindi_title: "पादुका त्याग / मंदिर मर्यादा"
+sanskrit_or_local_term: "Paduka Tyaga (Sanctuary Threshold)"
+category: sacred-space
+short_summary_en: "Leaving outdoor footwear outside sacred thresholds, prayer rooms, and traditional kitchens."
+short_summary_hi: "मंदिर के गर्भगृह, पूजा कक्ष और पारंपरिक रसोई की दहलीज के बाहर जूते-चप्पल उतारने की मर्यादा।"
+
+then:
+  summary_en: "Temple Agama rules treat the doorway (gopura or mandapa threshold) as a boundary separating dusty street traffic from clean consecrated stone floors where devotees sit barefoot."
+  summary_hi: "मंदिर आगम ग्रंथों में द्वार या मंडप की दहलीज को बाहरी धूल-मिट्टी और पवित्र स्वच्छ आँगन के बीच की सीमा माना गया है, जहाँ भक्त नंगे पाँव बैठते हैं।"
+  sources:
+    - id: src-kamikagama
+      locator: "Purva Pada (Sauca Rules)"
+
+now:
+  summary_en: "Maintained at temples, gurudwaras, mosques, Buddhist shrines, and many Indian homes as an effortless habit of cleanliness and humility."
+  summary_hi: "आज मंदिरों, गुरुद्वारों, मस्जिदों, बौद्ध विहारों और अनेक भारतीय घरों में स्वच्छता व आदर के लिए यह नियम सहज रूप से निभाया जाता है।"
+  shift_note_en: "Blended classical ritual cleanliness (sauca) with everyday domestic hygiene and shared civic courtesy."
+  shift_note_hi: "शास्त्रीय 'शौच' मर्यादा से जुड़कर आज घरेलू स्वच्छता और सामूहिक शिष्टाचार का रूप ले चुकी है।"
+
+myth_check:
+  popular_en: "\"Ancient temples were built on geomagnetic Earth grid lines that pass electrical charge into bare feet.\""
+  popular_hi: "“प्राचीन मंदिर पृथ्वी की चुंबकीय रेखाओं पर बने हैं जो नंगे पाँव से शरीर में विशेष ऊर्जा संचारित करते हैं।”"
+  reality_en: "Temple architecture was guided by Vastu geometry, local stone engineering, and water/river siting—not geomagnetic energy grids."
+  reality_hi: "मंदिर निर्माण वास्तु-गणित, स्थानीय पत्थर शिल्प और जल-स्रोतों की उपलब्धता पर आधारित था, न कि किसी भू-चुंबकीय ऊर्जा ग्रिड पर।"
+  sources:
+    - id: src-asi-temple-1998
+      locator: "Architecture Survey 1998"
+
+living_story:
+  quote_en: "Walking barefoot across cool temple granite before dawn immediately slows your stride down — you leave street hurry outside with your sandals."
+  quote_hi: "भोर से पहले मंदिर के ठंडे ग्रेनाइट फर्श पर नंगे पाँव चलते ही मन की रफ़्तार शांत हो जाती है — मानो बाहरी भागदौड़ चप्पलों के साथ बाहर छूट गई हो।"
+  elder_en: "Subramanian Iyer"
+  elder_hi: "सुब्रमण्यन अय्यर"
+  region_en: "Thanjavur, Tamil Nadu"
+  region_hi: "तंजावुर, तमिलनाडु"
+
+claims:
+  - id: shoes-hygiene
+    evidence: supported
+    claim_en: "Removing street shoes prevents outdoor soil bacteria and grime from reaching floor-seated prayer spaces."
+    claim_hi: "बाहरी जूते बाहर उतारने से सड़क की गंदगी और जीवाणु फर्श पर बैठने वाले स्थान तक नहीं पहुँचते।"
+    explanation_en: "Footwear microbiology tests show shoe soles carry far higher bacterial loads than clean indoor surfaces."
+    explanation_hi: "सूक्ष्मजीव विज्ञान परीक्षणों से सिद्ध है कि बाहर पहने जाने वाले जूतों के तलवों पर भारी मात्रा में जीवाणु होते हैं।"
+    sources:
+      - id: src-shoe-microbiology-2008
+        locator: "Gerba 2008"
+
+  - id: shoes-agamic-rule
+    evidence: supported
+    claim_en: "Agamic manuals instruct devotees to leave footwear outside temple gateways as a sign of reverence."
+    claim_hi: "आगम ग्रंथों में आदर और शुचिता के लिए मंदिर द्वार के बाहर पादुका छोड़ने का निर्देश है।"
+    explanation_en: "Both Shaiva and Vaishnava Agamas classify leather and street footwear as incompatible with consecrated inner pavilions."
+    explanation_hi: "शैव और वैष्णव आगम दोनों में पवित्र गर्भगृह और मंडप में चमड़े व बाहरी पादुका के निषेध का स्पष्ट उल्लेख है।"
+    sources:
+      - id: src-kamikagama
+        locator: "Purva Pada"
+
+  - id: shoes-magnetic-grid
+    evidence: unsupported
+    claim_en: "\"Temple stone floors radiate Earth magnetic currents that heal bare feet.\""
+    claim_hi: "“मंदिर के पत्थर पृथ्वी की चुंबकीय तरंगों से नंगे पाँव को उपचारित करते हैं।”"
+    explanation_en: "Archaeological surveys document temple siting by rivers, royal patronage, and solar Vastu alignment rather than geomagnetic grids."
+    explanation_hi: "पुरातत्व सर्वेक्षण स्पष्ट करते हैं कि मंदिर नदियों, तीर्थ मार्गों और सौर-वास्तु विन्यास से बनते थे, न कि चुंबकीय ग्रिड से।"
+    sources:
+      - id: src-asi-temple-1998
+        locator: "Survey 1998"

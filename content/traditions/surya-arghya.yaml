@@ -1,0 +1,69 @@
+slug: surya-arghya
+title_en: "Offering Water to the Rising Sun"
+title_hi: "उगते सूर्य को अर्घ्य देना"
+hindi_title: "सूर्य अर्घ्य"
+sanskrit_or_local_term: "Surya Arghya (Sandhyavandana)"
+category: daily-ritual
+short_summary_en: "Pouring clean water slowly from a brass or copper vessel while facing the dawn sun in gratitude."
+short_summary_hi: "प्रातःकाल उगते सूर्य की ओर मुख करके तांबे या पीतल के लोटे से धीरे-धीरे जल अर्पित करना।"
+
+then:
+  summary_en: "Rooted in Vedic Sandhyavandana and Surya hymns, where water offered at sunrise honors the sun as Pratyaksha Devata—the visible sustainer of seasons, crops, and life."
+  summary_hi: "वैदिक संध्यावंदन और सूर्य सूक्तों में निहित, जहाँ सूर्य को 'प्रत्यक्ष देवता' — ऋतुओं, फसल और जीवन का दृश्य आधार मानकर प्रातः जल अर्पण किया जाता है।"
+  sources:
+    - id: src-taittiriya-ar
+      locator: "2.2; Rigveda 3.62.10"
+
+now:
+  summary_en: "Practised on rooftops, courtyards, and riverbanks every morning—and celebrated on a massive civic scale during Chhath Puja."
+  summary_hi: "आज छतों, आँगनों और नदी घाटों पर प्रतिदिन निभाया जाता है तथा छठ पूजा में इसका भव्य सामुदायिक रूप देखने को मिलता है।"
+  shift_note_en: "Links daily dawn routine and seasonal gratitude to personal mindfulness and open-air sunlight."
+  shift_note_hi: "प्रातःकालीन दिनचर्या और ऋतु-कृतज्ञता को खुले आकाश व ताज़ी सुबह की धूप से जोड़ता है।"
+
+myth_check:
+  popular_en: "\"Staring at the midday sun through the stream of arghya water creates a natural prism that cures cataracts.\""
+  popular_hi: "“अर्घ्य के जल की धार से दोपहर के सूर्य को देखने पर बनने वाला प्रिज्म मोतियाबिंद ठीक कर देता है।”"
+  reality_en: "Direct sun-gazing through water does NOT cure cataracts and risks solar retinopathy; traditional arghya uses gentle dawn light and looks toward the stream respectfully rather than staring into harsh glare."
+  reality_hi: "जल की धार से सूर्य को टकटकी लगाकर देखने से मोतियाबिंद ठीक नहीं होता बल्कि आँखों की रेटिना को क्षति पहुँच सकती है; परंपरा में कोमल प्रातःकाल का नियम है।"
+  sources:
+    - id: src-aao-solar-2017
+      locator: "Advisory 2017"
+
+living_story:
+  quote_en: "Standing on our terrace at six in the morning with a copper kalash meant everyone was awake together before the city traffic began."
+  quote_hi: "सुबह छह बजे तांबे का कलश लेकर छत पर खड़े होने का अर्थ था कि शहर के शोर से पहले पूरा परिवार साथ जाग उठता था।"
+  elder_en: "Harishankar Tiwari"
+  elder_hi: "हरिशंकर तिवारी"
+  region_en: "Prayagraj, Uttar Pradesh"
+  region_hi: "प्रयागराज, उत्तर प्रदेश"
+
+claims:
+  - id: surya-vedic
+    evidence: supported
+    claim_en: "Dawn water offerings to Surya appear in early Vedic ritual manuals and the Gayatri tradition."
+    claim_hi: "प्रातःकाल सूर्य को जल अर्पण का विधान वैदिक आरण्यक ग्रंथों और गायत्री उपासना परंपरा में मिलता है।"
+    explanation_en: "Taittiriya Aranyaka and Sandhya prayers pair sunrise water offerings with gratitude for natural order (rta)."
+    explanation_hi: "तैत्तिरीय आरण्यक और संध्या मंत्रों में सूर्योदय पर जल-अर्घ्य को प्राकृतिक ऋतु-नियम के सम्मान से जोड़ा गया है।"
+    sources:
+      - id: src-taittiriya-ar
+        locator: "2.2"
+
+  - id: surya-circadian
+    evidence: supported
+    claim_en: "Stepping outside in early morning sunlight supports healthy circadian wakefulness cycles."
+    claim_hi: "प्रातःकालीन सूर्यप्रकाश में बाहर निकलना शरीर की प्राकृतिक जैविक घड़ी (सर्कैडियन लय) को संतुलित करता है।"
+    explanation_en: "Chronobiology studies show natural morning light cues melatonin regulation and steady sleep-wake timing."
+    explanation_hi: "जैव-घड़ी विज्ञान के अनुसार सुबह की प्राकृतिक रोशनी मेलाटोनिन और नींद-जागने के चक्र को नियमित रखने में सहायक होती है।"
+    sources:
+      - id: src-nigms-circadian-2020
+        locator: "NIH Fact Sheet 2020"
+
+  - id: surya-cataract-prism
+    evidence: unsupported
+    claim_en: "\"Viewing sunlight through falling water cures cataracts via prism refraction.\""
+    claim_hi: "“गिरते जल से सूर्य की किरणें देखने पर प्रिज्म प्रभाव से मोतियाबिंद ठीक हो जाता है।”"
+    explanation_en: "Ophthalmology guidance warns that direct solar viewing damages retinal photoreceptors and never reverses lens cataracts."
+    explanation_hi: "नेत्र चिकित्सा परामर्श के अनुसार सीधे सूर्य को देखना रेटिना को नुकसान पहुँचा सकता है और इससे मोतियाबिंद ठीक नहीं होता।"
+    sources:
+      - id: src-aao-solar-2017
+        locator: "AAO 2017"

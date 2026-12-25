@@ -1,0 +1,71 @@
+slug: agamic-temple-consecration
+title_en: "Agamas, Prana Pratishtha & Temple Spaces"
+title_hi: "आगम शास्त्र, प्राण-प्रतिष्ठा एवं मंदिर वास्तु"
+hindi_title: "मंदिर आगम परंपरा"
+sanskrit_or_local_term: "Agama Shastra / Prana Pratishtha / Nagara-Dravida-Vesara"
+category: sacred-space
+short_summary_en: "How Shaiva, Vaishnava, and Shakta Agamas organize Indian temple architecture, consecration, and daily hospitality rituals."
+short_summary_hi: "शैव, वैष्णव और शाक्त आगम ग्रंथ भारतीय मंदिर वास्तुकला (नागर, द्रविड़, वेसर), प्राण-प्रतिष्ठा और दैनिक पूजा को कैसे दिशा देते हैं।"
+
+then:
+  summary_en: "While Vedic yajnas centered on portable fire altars, the Agamas created permanent consecrated stone spaces across three classic architectural styles—Nagara, Dravida, and Vesara—governed by sixteen-step Shodashopachara temple hospitality."
+  summary_hi: "जहाँ वैदिक यज्ञ अग्नि-वेदी पर केंद्रित थे, वहीं आगम ग्रंथों ने नागर, द्रविड़ और वेसर मंदिर शैलियों में स्थायी गर्भगृह, कुंभाभिषेक और षोडशोपचार पूजा की परंपरा विकसित की।"
+  sources:
+    - id: src-kamikagama
+      locator: "Kriya Pada"
+    - id: src-asi-temple-1998
+      locator: "ASI 1998"
+
+now:
+  summary_en: "Guides daily temple schedules (kaalas), periodic Kumbhabhishekam renewals, and living artisan guilds across thousands of shrines nationwide."
+  summary_hi: "आज देश भर के हजारों मंदिरों में दैनिक पूजा-काल, कुंभाभिषेक और पारंपरिक स्थपति शिल्प आगम परंपरा से ही संचालित होते हैं।"
+  shift_note_en: "Sustained centuries of regional stonework, music, and bronze casting as living community institutions rather than static monuments."
+  shift_note_hi: "केवल स्मारक न रहकर शिल्प, संगीत और सामुदायिक उत्सवों की जीवंत संस्थाओं के रूप में विकसित हुए।"
+
+myth_check:
+  popular_en: "\"Stone garbhagrihas were engineered as cosmic electromagnetic healing chambers radiating measurable voltage.\""
+  popular_hi: "“मंदिर के पत्थर के गर्भगृह मापन योग्य विद्युत-चुंबकीय विकिरण उत्पन्न करने वाले चिकित्सा कक्ष के रूप में बनाए गए थे।”"
+  reality_en: "Agamic and Vastu treatises emphasize quiet stone insulation, acoustic resonance for chanting, solar-axis alignment, and contemplative focus—not electromagnetic radiation devices."
+  reality_hi: "आगम व वास्तु ग्रंथ शांत पत्थर निर्माण, मंत्र-ध्वनि की गूँज, सूर्य-दिशा संरेखण और ध्यान की एकाग्रता पर बल देते हैं, न कि किसी विद्युत-चुंबकीय उपकरण पर।"
+  sources:
+    - id: src-asi-temple-1998
+      locator: "Architecture Survey 1998"
+
+living_story:
+  quote_en: "In Thanjavur my grandfather taught his apprentices that carving a temple pillar begins with tuning the granite by ear before picking up a chisel."
+  quote_hi: "तंजावुर में मेरे दादाजी अपने शिष्यों को सिखाते थे कि छैनी उठाने से पहले ग्रेनाइट पत्थर को हल्के से थपथपाकर उसकी गूँज परखी जाती है।"
+  elder_en: "Sthapati Balasubramanian"
+  elder_hi: "स्थपति बालासुब्रमण्यन"
+  region_en: "Kumbakonam, Tamil Nadu"
+  region_hi: "कुंभकोणम, तमिलनाडु"
+
+claims:
+  - id: agama-three-styles
+    evidence: supported
+    claim_en: "Classical Indian temple architecture developed Nagara, Dravida, and Deccan Vesara traditions alongside Shilpa texts."
+    claim_hi: "भारतीय मंदिर वास्तुकला में नागर, द्रविड़ और दक्कन की वेसर शैलियाँ शिल्प व आगम ग्रंथों के साथ विकसित हुईं।"
+    explanation_en: "Khajuraho and Konark exemplify Nagara shikhara towers, Thanjavur and Madurai embody Dravida vimanas, and Belur-Halebidu showcase Vesara synthesis."
+    explanation_hi: "खजुराहो व कोणार्क नागर शैली के, तंजावुर व मदुरै द्रविड़ शैली के तथा बेलूर-हलेबिदु वेसर शैली के उत्कृष्ट उदाहरण हैं।"
+    sources:
+      - id: src-asi-temple-1998
+        locator: "ASI Survey 1998"
+
+  - id: agama-prana-pratishtha
+    evidence: supported
+    claim_en: "Agamic consecration ceremonies (Prana Pratishtha and Kumbhabhishekam) formally establish a temple shrine before worship."
+    claim_hi: "मंदिर में नियमित पूजा से पूर्व प्राण-प्रतिष्ठा और कुंभाभिषेक द्वारा विधिवत प्रतिष्ठा की जाती है।"
+    explanation_en: "Shaiva and Vaishnava Agamas prescribe multi-day yagasalai offerings, water consecration, and netronmilana rites."
+    explanation_hi: "शैव और वैष्णव आगम ग्रंथों में यज्ञशाला अनुष्ठान, कलश अभिषेक और नेत्रोन्मीलन विधि का विस्तार से वर्णन है।"
+    sources:
+      - id: src-kamikagama
+        locator: "Pratishtha Vidhi"
+
+  - id: agama-emf-chamber-myth
+    evidence: unsupported
+    claim_en: "\"Temple inner sanctums generate medicinal electromagnetic voltage to treat physical ailments.\""
+    claim_hi: "“मंदिरों के गर्भगृह शारीरिक रोगों के इलाज हेतु औषधीय विद्युत-चुंबकीय वोल्टेज उत्पन्न करते हैं।”"
+    explanation_en: "Granite and sandstone walls provide thermal coolness and acoustic calm for prayer, without producing clinical electromagnetic fields."
+    explanation_hi: "ग्रेनाइट व बलुआ पत्थर की दीवारें शीतलता और ध्वनि-शांति देती हैं, उनसे कोई चिकित्सकीय विद्युत-चुंबकीय क्षेत्र उत्पन्न नहीं होता।"
+    sources:
+      - id: src-asi-temple-1998
+        locator: "Materials Note 1998"

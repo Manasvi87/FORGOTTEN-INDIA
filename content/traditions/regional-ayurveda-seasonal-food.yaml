@@ -1,0 +1,69 @@
+slug: regional-ayurveda-seasonal-food
+title_en: "Desha, Kala & Agni: Seasonal Indian Kitchens"
+title_hi: "देश, काल और अग्नि: ऋतु-आधारित भारतीय आहार"
+hindi_title: "ऋतुचर्या एवं पारंपरिक आहार"
+sanskrit_or_local_term: "Ritucharya (Desha, Kala, Agni)"
+category: daily-ritual
+short_summary_en: "How climate, monsoon crops, and classical Ayurvedic seasonal rules shape regional meals, spices, and festive sweets."
+short_summary_hi: "जलवायु, मानसूनी फसलों और आयुर्वेद की ऋतुचर्या के अनुसार भारतीय रसोई के मसालों और मौसमी पकवानों का विज्ञान।"
+
+then:
+  summary_en: "Classical Charaka Samhita (Sutrasthana Ch. 6) evaluates nourishment by Desha (local geography), Kala (season), and Agni (digestive warmth)—pairing winter sesame, ghee, and ginger with summer cooling buttermilk and kokum."
+  summary_hi: "चरक संहिता (सूत्रस्थान अध्याय 6) में आहार को देश (भूगोल), काल (ऋतु) और अग्नि (पाचन शक्ति) से जोड़ा गया — सर्दियों में तिल-गुड़-घी और गर्मियों में छाछ व कोकम का उपयोग।"
+  sources:
+    - id: src-charaka-samhita
+      locator: "6.4; 27.3"
+
+now:
+  summary_en: "Visible daily across coastal rice-coconut kitchens, dryland millet flatbreads (ragi, jowar, bajra), fermented batters, and warming autumn-winter laddoos."
+  summary_hi: "आज भी तटीय चावल-नारियल व्यंजनों, रागी-ज्वार-बाजरा की रोटियों, किण्वित इडली-डोसा और सर्दियों के तिल-गुड़ लड्डुओं में जीवंत है।"
+  shift_note_en: "Remains deeply practical when prepared with whole seasonal ingredients rather than industrial ultra-refined substitutes."
+  shift_note_hi: "अति-प्रसंस्कृत आधुनिक विकल्पों के बजाय स्थानीय मौसमी अनाज और मसालों से पकाने पर आज भी अत्यंत उपयोगी है।"
+
+myth_check:
+  popular_en: "\"Traditional festive sweets using ghee, jaggery, and cardamom are un-Ayurvedic and inherently toxic.\""
+  popular_hi: "“घी, गुड़ और इलायची से बनने वाले पारंपरिक उत्सवी पकवान अ-आयुर्वेदिक और शरीर के लिए सदैव हानिकारक हैं।”"
+  reality_en: "Charaka Samhita treats seasonal ghee, jaggery, cardamom, and black pepper in moderation as balanced seasonal fuel; modern metabolic strain comes primarily from sedentary habits and constant ultra-processed refined sugars."
+  reality_hi: "चरक संहिता में ऋतु के अनुकूल सीमित मात्रा में घी, गुड़, इलायची और काली मिर्च को संतुलित पोषण माना गया है; आधुनिक समस्या मुख्यतः निष्क्रिय जीवनशैली और अत्यधिक रिफाइंड शक्कर से जुड़ी है।"
+  sources:
+    - id: src-charaka-samhita
+      locator: "6.41"
+
+living_story:
+  quote_en: "The first crisp November morning meant roasted sesame, dry ginger, and warm jaggery laddoos appeared beside the spice box without anyone checking a calendar."
+  quote_hi: "नवंबर की पहली ठंडी सुबह आते ही मसालदानी के पास बिना कैलेंडर देखे ही भुने तिल, सोंठ और गुड़ के लड्डू सज जाते थे।"
+  elder_en: "Shantaben Kulkarni"
+  elder_hi: "शांताबेन कुलकर्णी"
+  region_en: "Kolhapur, Maharashtra"
+  region_hi: "कोल्हापुर, महाराष्ट्र"
+
+claims:
+  - id: food-ritucharya-texts
+    evidence: supported
+    claim_en: "Classical Ayurveda pairs food choice dynamically with climate (Desha), season (Kala), and digestion (Agni)."
+    claim_hi: "शास्त्रीय आयुर्वेद भोजन को स्थान (देश), ऋतु (काल) और पाचन क्षमता (अग्नि) के अनुसार ढालने पर बल देता है।"
+    explanation_en: "Charaka Samhita Sutrasthana Ch. 6 prescribes shifting grains, fats, and spices gently across six Indian seasons."
+    explanation_hi: "चरक संहिता के सूत्रस्थान अध्याय 6 में छह ऋतुओं के अनुसार अनाज, स्नेह और मसालों के संतुलित बदलाव का वर्णन है।"
+    sources:
+      - id: src-charaka-samhita
+        locator: "6.4"
+
+  - id: food-regional-grains
+    evidence: supported
+    claim_en: "India's regional diets naturally evolved around monsoon ecology—coastal rice vs. dryland millets and northern wheat."
+    claim_hi: "भारत का क्षेत्रीय भोजन स्थानीय मानसून और मिट्टी के अनुरूप विकसित हुआ — तटीय चावल, शुष्क क्षेत्रों के मोटे अनाज और उत्तर का गेहूँ।"
+    explanation_en: "Historical crop records align Bengal-Kerala fermented rice dishes with wet deltas and Karnataka-Rajasthan jowar-bajra millets with arid plateaus."
+    explanation_hi: "ऐतिहासिक कृषि अभिलेख बंगाल-केरल के चावल व्यंजनों को आर्द्र डेल्टा और कर्नाटक-राजस्थान के ज्वार-बाजरा को शुष्क पठारों से जोड़ते हैं।"
+    sources:
+      - id: src-charaka-samhita
+        locator: "27.3"
+
+  - id: food-ghee-myth
+    evidence: unsupported
+    claim_en: "\"Traditional whole-ingredient seasonal dishes like til-gur or kheer violate Ayurvedic dietary principles.\""
+    claim_hi: "“तिल-गुड़ या खीर जैसे मौसमी पारंपरिक व्यंजन आयुर्वेद के सिद्धांतों के विरुद्ध हैं।”"
+    explanation_en: "Classical texts endorse moderate seasonal dairy, jaggery, and warming spices while cautioning against excess and off-season overeating."
+    explanation_hi: "आयुर्वेद ग्रंथ ऋतु अनुसार सीमित दुग्ध, गुड़ और मसालों को स्वीकार करते हैं तथा केवल अति-सेवन व असमय भोजन से बचने की सलाह देते हैं।"
+    sources:
+      - id: src-charaka-samhita
+        locator: "6.4"

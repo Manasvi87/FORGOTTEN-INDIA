@@ -7,6 +7,20 @@ sources:
     licence: "Public Domain"
     url: "https://archive.org/details/brihadaranyaka-upanishad"
 
+  - id: src-taittiriya-up
+    title: "Taittiriya Upanishad"
+    title_hi: "तैत्तिरीय उपनिषद"
+    author_or_corpus: "Krishna Yajurveda (Shiksha Valli)"
+    source_type: primary_scripture
+    licence: "Public Domain"
+
+  - id: src-taittiriya-ar
+    title: "Taittiriya Aranyaka & Rigveda"
+    title_hi: "तैत्तिरीय आरण्यक एवं ऋग्वेद"
+    author_or_corpus: "Vedic Corpus (2.2; 3.62.10)"
+    source_type: primary_scripture
+    licence: "Public Domain"
+
   - id: src-asvalayana-grihya
     title: "Asvalayana Grihya Sutra"
     title_hi: "आश्वलायन गृह्यसूत्र"
@@ -14,27 +28,19 @@ sources:
     source_type: primary_scripture
     licence: "Public Domain"
 
-  - id: src-kane-vol2
-    title: "History of Dharmaśāstra Vol. II"
-    title_hi: "धर्मशास्त्र का इतिहास (भाग 2)"
-    author_or_corpus: "P.V. Kane (Bhandarkar Oriental Research Institute, 1941)"
-    source_type: historical_scholarship
-    licence: "Academic Citation"
+  - id: src-manusmriti-bori
+    title: "Manusmriti & Apastamba Dharmasutra"
+    title_hi: "मनुस्मृति एवं आपस्तम्ब धर्मसूत्र"
+    author_or_corpus: "Classical Dharmashastra Corpus"
+    source_type: primary_scripture
+    licence: "Public Domain"
 
-  - id: src-env-biomass-2019
-    title: "Indoor Biomass and Oil-Lamp Particulate Emissions"
-    title_hi: "घरेलू बायोमास एवं तेल-दीप कण उत्सर्जन अध्ययन"
-    author_or_corpus: "Journal of Environmental Science (2019)"
-    source_type: peer_reviewed_study
-    licence: "Academic Citation"
-
-  - id: src-combustion-stoich-2020
-    title: "Combustion Stoichiometry — OpenStax Chemistry (2e, 2020)"
-    title_hi: "दहन रससमीकरणमिति संदर्भ"
-    author_or_corpus: "OpenStax Chemistry"
-    source_type: peer_reviewed_study
-    licence: "CC BY 4.0"
-    url: "https://openstax.org/books/chemistry-2e"
+  - id: src-kamikagama
+    title: "Kamikagama & Vaikhanasa Agama"
+    title_hi: "कामिकागम एवं वैखानस आगम"
+    author_or_corpus: "Classical Shaiva and Vaishnava Temple Agamas"
+    source_type: primary_scripture
+    licence: "Public Domain"
 
   - id: src-bhagavad-gita
     title: "Bhagavad Gita (Mahabharata, Bhishma Parva)"
@@ -42,3 +48,158 @@ sources:
     author_or_corpus: "Veda Vyasa (BORI Critical Edition)"
     source_type: primary_scripture
     licence: "Public Domain"
+
+  - id: src-charaka-samhita
+    title: "Charaka Samhita (Sutrasthana, P.V. Sharma ed., 1981)"
+    title_hi: "चरक संहिता (सूत्रस्थान, सं. पी.वी. शर्मा, 1981)"
+    author_or_corpus: "Classical Ayurvedic Compendium (Ch. 6 & 27, 1981)"
+    source_type: primary_scripture
+    licence: "Public Domain"
+
+  - id: src-padma-skanda-purana
+    title: "Padma Purana & Skanda Purana"
+    title_hi: "पद्म पुराण एवं स्कन्द पुराण"
+    author_or_corpus: "Classical Puranic Corpus"
+    source_type: primary_scripture
+    licence: "Public Domain"
+
+  - id: src-kamasutra-nagananda
+    title: "Kamasutra (1.4) & Harshavardhana's Nagananda (7th c.)"
+    title_hi: "कामसूत्र (1.4) एवं हर्षवर्धन कृत नागानंद (7वीं सदी)"
+    author_or_corpus: "Classical Sanskrit Literature"
+    source_type: primary_scripture
+    licence: "Public Domain"
+
+  - id: src-kane-vol2
+    title: "P.V. Kane, History of Dharmaśāstra Vol. II (1941)"
+    title_hi: "पी.वी. काणे, धर्मशास्त्र का इतिहास (भाग 2, 1941)"
+    author_or_corpus: "Bhandarkar Oriental Research Institute, 1941"
+    source_type: historical_scholarship
+    licence: "Academic Citation"
+
+  - id: src-kane-vol5
+    title: "P.V. Kane, History of Dharmaśāstra Vol. V (1958)"
+    title_hi: "पी.वी. काणे, धर्मशास्त्र का इतिहास (भाग 5, 1958)"
+    author_or_corpus: "Bhandarkar Oriental Research Institute, 1958"
+    source_type: historical_scholarship
+    licence: "Academic Citation"
+
+  - id: src-jan-gonda-1980
+    title: "Jan Gonda, Vedic Ritual: The Non-Solemn Rites (1980)"
+    title_hi: "जन गोंडा, वैदिक रिचुअल: द नॉन-सॉलेम राइट्स (1980)"
+    author_or_corpus: "E.J. Brill Academic Publishers, 1980"
+    source_type: historical_scholarship
+    licence: "Academic Citation"
+
+  - id: src-goswamy-1999
+    title: "B.N. Goswamy & Regional Art History of Sacred Marks (1999)"
+    title_hi: "बी.एन. गोस्वामी, भारतीय कला एवं तिलक परंपरा (1999)"
+    author_or_corpus: "Panjab University Monograph Series, 1999"
+    source_type: historical_scholarship
+    licence: "Academic Citation"
+
+  - id: src-ramanujan-1991
+    title: "A.K. Ramanujan, Three Hundred Ramayanas (1991)"
+    title_hi: "ए.के. रामानुजन, थ्री हंड्रेड रामायणज (1991)"
+    author_or_corpus: "University of California Press, 1991"
+    source_type: historical_scholarship
+    licence: "Academic Citation"
+
+  - id: src-asi-temple-1998
+    title: "Archaeological Survey of India, Indian Temple Architecture Survey (1998)"
+    title_hi: "भारतीय पुरातत्व सर्वेक्षण, मंदिर वास्तुकला प्रतिवेदन (1998)"
+    author_or_corpus: "Archaeological Survey of India (1998)"
+    source_type: archival_record
+    licence: "Public Record"
+
+  - id: src-unesco-vedic-2003
+    title: "UNESCO Intangible Cultural Heritage — Vedic Chanting (2003)"
+    title_hi: "यूनेस्को अमूर्त सांस्कृतिक विरासत — वैदिक मंत्रोच्चार (2003)"
+    author_or_corpus: "UNESCO, 2003"
+    source_type: historical_scholarship
+    licence: "Public Record"
+
+  - id: src-env-biomass-2019
+    title: "Indoor Biomass and Oil-Lamp Particulate Emissions (2019)"
+    title_hi: "घरेलू बायोमास एवं तेल-दीप कण उत्सर्जन अध्ययन (2019)"
+    author_or_corpus: "Journal of Environmental Science (2019)"
+    source_type: peer_reviewed_study
+    licence: "Academic Citation"
+
+  - id: src-combustion-stoich-2020
+    title: "Combustion Stoichiometry — OpenStax Chemistry (2e, 2020)"
+    title_hi: "दहन रससमीकरणमिति — ओपनस्टैक्स रसायन (2020)"
+    author_or_corpus: "OpenStax Chemistry (2020)"
+    source_type: peer_reviewed_study
+    licence: "CC BY 4.0"
+    url: "https://openstax.org/books/chemistry-2e"
+
+  - id: src-shoe-microbiology-2008
+    title: "University of Arizona — Bacterial Contamination of Footwear Report (2008)"
+    title_hi: "एरिज़ोना विश्वविद्यालय — जूतों पर जीवाणु अध्ययन प्रतिवेदन (2008)"
+    author_or_corpus: "Dr. Charles Gerba, University of Arizona (2008)"
+    source_type: peer_reviewed_study
+    licence: "Academic Citation"
+
+  - id: src-ochs-ritual-2012
+    title: "Oxford Centre for Hindu Studies — Bodily Gesture and Respect (2012)"
+    title_hi: "ऑक्सफ़ोर्ड सेंटर फॉर हिंदू स्टडीज़ — शारीरिक मुद्रा एवं आदर (2012)"
+    author_or_corpus: "Journal of Hindu Studies, OCHS (2012)"
+    source_type: historical_scholarship
+    licence: "Academic Citation"
+
+  - id: src-kandel-neuro-2013
+    title: "Principles of Neural Science (5th ed., 2013)"
+    title_hi: "प्रिंसिपल्स ऑफ़ न्यूरल साइंस (5वाँ संस्करण, 2013)"
+    author_or_corpus: "Kandel et al., McGraw-Hill (2013)"
+    source_type: peer_reviewed_study
+    licence: "Academic Citation"
+
+  - id: src-icmr-bp-2020
+    title: "ICMR Standard Treatment Workflows — Hypertension Management (2020)"
+    title_hi: "आईसीएमआर उच्च रक्तचाप उपचार दिशानिर्देश (2020)"
+    author_or_corpus: "Indian Council of Medical Research (2020)"
+    source_type: peer_reviewed_study
+    licence: "Public Health Record"
+
+  - id: src-santalum-2018
+    title: "Journal of Ethnopharmacology — Santalum album Dermatological Review (2018)"
+    title_hi: "जर्नल ऑफ़ एथ्नोफार्माकोलॉजी — चंदन त्वचा-प्रभाव समीक्षा (2018)"
+    author_or_corpus: "Elsevier Ethnopharmacology (2018)"
+    source_type: peer_reviewed_study
+    licence: "Academic Citation"
+
+  - id: src-grays-anatomy-2015
+    title: "Gray's Anatomy: The Anatomical Basis of Clinical Practice (41st ed., 2015)"
+    title_hi: "ग्रेज़ एनाटॉमी: नैदानिक शरीर रचना (41वाँ संस्करण, 2015)"
+    author_or_corpus: "Elsevier Churchill Livingstone (2015)"
+    source_type: peer_reviewed_study
+    licence: "Academic Citation"
+
+  - id: src-nigms-circadian-2020
+    title: "NIGMS — Circadian Rhythms and Morning Daylight Fact Sheet (2020)"
+    title_hi: "एनआईजीएमएस — सर्कैडियन लय एवं प्रातः सूर्यप्रकाश तथ्य पत्र (2020)"
+    author_or_corpus: "National Institute of General Medical Sciences, NIH (2020)"
+    source_type: peer_reviewed_study
+    licence: "Public Domain"
+
+  - id: src-aao-solar-2017
+    title: "American Academy of Ophthalmology — Solar Retinopathy Clinical Advisory (2017)"
+    title_hi: "अमेरिकन एकेडमी ऑफ़ ऑप्थैल्मोलॉजी — सौर रेटिनोपैथी परामर्श (2017)"
+    author_or_corpus: "AAO Clinical Guidelines (2017)"
+    source_type: peer_reviewed_study
+    licence: "Academic Citation"
+
+  - id: src-tulsi-photosynth-2018
+    title: "Botanical Gazette & Plant Physiology — CAM vs C3 Photosynthesis in Ocimum tenuiflorum (2018)"
+    title_hi: "प्लांट फ़िज़ियोलॉजी — तुलसी (ओसिमम) में प्रकाश-संश्लेषण अध्ययन (2018)"
+    author_or_corpus: "Indian Journal of Plant Physiology (2018)"
+    source_type: peer_reviewed_study
+    licence: "Academic Citation"
+
+  - id: src-fasting-metabolism-2019
+    title: "New England Journal of Medicine — Effects of Intermittent Fasting on Metabolism (2019)"
+    title_hi: "न्यू इंग्लैंड जर्नल ऑफ़ मेडिसिन — उपवास एवं चयापचय समीक्षा (2019)"
+    author_or_corpus: "de Cabo & Mattson, NEJM (2019)"
+    source_type: peer_reviewed_study
+    licence: "Academic Citation"

@@ -1,0 +1,69 @@
+slug: makar-sankranti-pongal-bihu
+title_en: "Uttarayana: Sankranti, Pongal, Bihu & Lohri"
+title_hi: "उत्तरायण पर्व: मकर संक्रांति, पोंगल, बिहू और लोहड़ी"
+hindi_title: "मकर संक्रांति / पोंगल / बिहू"
+sanskrit_or_local_term: "Uttarayana (Sankranti / Pongal / Magh Bihu)"
+category: festival-and-vow
+short_summary_en: "How solar astronomy unites mid-January harvest celebrations from Tamil Pongal and Assam Bihu to Gujarat kites and Punjab Lohri."
+short_summary_hi: "सौर पंचांग के अनुसार मध्य जनवरी में तमिल पोंगल, असमिया माघ बिहू, पंजाबी लोहड़ी और गुजरात उत्तरायण का साझा फसल उत्सव।"
+
+then:
+  summary_en: "Unlike lunar festivals that shift every year, Makar Sankranti follows the solar Panchanga (sun entering Makara rashi), anchoring mid-January agrarian thanksgivings across nearly every region of India."
+  summary_hi: "चंद्र तिथियों पर आधारित त्योहारों के विपरीत मकर संक्रांति सौर पंचांग का पर्व है — जो पूरे भारत में मध्य जनवरी के शीतकालीन फसल कटाई और सूर्य के उत्तरायण से जुड़ा है।"
+  sources:
+    - id: src-kane-vol5
+      locator: "Vol. V (Solar Calendars, 1958)"
+
+now:
+  summary_en: "Tamil families boil rice and jaggery ('Pongalo Pongal!'), Assam builds Meji bonfires for Bhogali Bihu, Punjab lights Lohri fires, Gujarat flies Uttarayan kites, and Karnataka shares sesame-jaggery Yellu Bella."
+  summary_hi: "तमिलनाडु में पोंगल उबाला जाता है, असम में भोगाली बिहू पर मेजी जलाई जाती है, पंजाब में लोहड़ी, गुजरात में पतंग उत्सव और कर्नाटक में येल्लु-बेल्ला बाँटा जाता है।"
+  shift_note_en: "Demonstrates how one astronomical solar milestone blossoms into extraordinarily diverse local foods, songs, and community feasts."
+  shift_note_hi: "एक ही खगोलीय सौर क्षण किस प्रकार पूरे देश में अनगिनत क्षेत्रीय व्यंजनों, गीतों और उत्सवों में खिल उठता है।"
+
+myth_check:
+  popular_en: "\"Indian festival dates are chosen arbitrarily without astronomical rules—which is why Pongal stays in mid-January while Diwali moves.\""
+  popular_hi: "“भारतीय त्योहारों की तिथियाँ बिना किसी खगोलीय नियम के बदलती रहती हैं, इसी कारण पोंगल स्थिर रहता है और दीवाली खिसकती है।”"
+  reality_en: "Panchangas run parallel solar and lunisolar systems: solar Sankranti tracks Earth-Sun ecliptic longitude (~Jan 14–15), whereas lunisolar dates follow moon phases plus an intercalary Adhika Masa every ~32.5 months."
+  reality_hi: "भारतीय पंचांग में सौर व चांद्र-सौर दोनों गणनाएँ हैं: संक्रांति सूर्य के राशि-प्रवेश (~14–15 जनवरी) पर चलती है, जबकि दीवाली-होली चंद्र कलाओं और अधिकमास के खगोलीय संतुलन से निर्धारित होती हैं।"
+  sources:
+    - id: src-kane-vol5
+      locator: "Vol. V (Panchanga Rules, 1958)"
+
+living_story:
+  quote_en: "In Guwahati we woke before dawn to light the bamboo Meji tower, while my college roommate from Coimbatore phoned home right as her clay pot boiled over."
+  quote_hi: "गुवाहाटी में हम भोर में बांस की मेजी जलाने उठते थे और उसी सुबह कोयंबटूर की मेरी सहपाठी अपने घर पोंगल उबलने की खुशी साझा करती थी।"
+  elder_en: "Bhabesh Hazarika"
+  elder_hi: "भवेश हजारिका"
+  region_en: "Guwahati, Assam"
+  region_hi: "गुवाहाटी, असम"
+
+claims:
+  - id: sankranti-solar-calendar
+    evidence: supported
+    claim_en: "Makar Sankranti, Pongal, Magh Bihu, and Pohela Boishakh follow solar Panchanga progressions rather than lunar tithis."
+    claim_hi: "मकर संक्रांति, पोंगल और माघ बिहू चंद्र तिथि के बजाय सौर पंचांग की सूर्य-गति पर आधारित हैं।"
+    explanation_en: "Historical calendar studies confirm Tamil, Malayalam, Odia, Bengali, and Assamese almanacs anchor Sankranti to solar zodiac transit."
+    explanation_hi: "ऐतिहासिक पंचांग अध्ययन पुष्टि करते हैं कि तमिल, मलयालम, ओड़िया, बंगाली और असमिया गणनाएँ सूर्य संक्रांति का अनुसरण करती हैं।"
+    sources:
+      - id: src-kane-vol5
+        locator: "Vol. V (1958)"
+
+  - id: sankranti-shared-harvest
+    evidence: supported
+    claim_en: "Winter harvest staples like new rice, sugarcane jaggery, and sesame link Pongal, Lohri, Bihu, and Yellu Bella."
+    claim_hi: "नया चावल, गन्ने का गुड़ और तिल पोंगल, लोहड़ी, बिहू और येल्लु-बेल्ला को एक साझा फसल सूत्र में पिरोते हैं।"
+    explanation_en: "Regional food and festival records highlight newly harvested winter grains and warming sesame-jaggery sweets across north, east, west, and south India."
+    explanation_hi: "क्षेत्रीय उत्सव अभिलेख पूरे भारत में नई शीतकालीन फसल और तिल-गुड़ के पारंपरिक व्यंजनों के उपयोग की पुष्टि करते हैं।"
+    sources:
+      - id: src-charaka-samhita
+        locator: "6.9 (Winter Diet)"
+
+  - id: sankranti-arbitrary-myth
+    evidence: unsupported
+    claim_en: "\"Shifting Diwali dates vs. fixed Makar Sankranti dates prove Indian calendars lack mathematical astronomy.\""
+    claim_hi: "“दीवाली की बदलती और संक्रांति की स्थिर तिथि से सिद्ध होता है कि भारतीय पंचांग में खगोलीय गणित नहीं था।”"
+    explanation_en: "Lunisolar Adhika Masa intercalation intentionally reconciles the 354-day lunar year with the 365.25-day solar harvest cycle."
+    explanation_hi: "अधिकमास की गणना जानबूझकर 354 दिन के चंद्र वर्ष और 365.25 दिन के सौर ऋतु-चक्र को सटीक संतुलित करने के लिए बनाई गई थी।"
+    sources:
+      - id: src-kane-vol5
+        locator: "Vol. V (1958)"

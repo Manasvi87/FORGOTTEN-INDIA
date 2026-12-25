@@ -1,0 +1,71 @@
+slug: namaste-anjali-mudra
+title_en: "Joining Palms in Namaste & Vanakkam"
+title_hi: "दोनों हाथ जोड़कर नमस्ते या वणक्कम करना"
+hindi_title: "नमस्ते / अंजलि मुद्रा"
+sanskrit_or_local_term: "Anjali Mudra (Namaskara / Vanakkam)"
+category: social-etiquette
+short_summary_en: "Greeting another person by joining both palms gently at the heart or brow with a slight bow."
+short_summary_hi: "हृदय या भृकुटी के सामने दोनों हथेलियाँ जोड़कर और सिर थोड़ा झुकाकर आदरपूर्वक अभिवादन करना।"
+
+then:
+  summary_en: "Rooted in Sanskrit 'namah + te' ('I bow to you') and temple sculpture Anjali Mudra, acknowledging shared dignity in every guest, teacher, and stranger without physical intrusion."
+  summary_hi: "संस्कृत 'नमः + ते' (मैं आपका आदर करता हूँ) और मंदिर शिल्प की अंजलि मुद्रा से जुड़ा, जो बिना किसी अतिक्रमण के हर व्यक्ति में समान गरिमा को स्वीकार करता है।"
+  sources:
+    - id: src-taittiriya-up
+      locator: "1.11.2"
+    - id: src-ochs-ritual-2012
+      locator: "Journal of Hindu Studies 2012"
+
+now:
+  summary_en: "Used universally across India as Namaste, Namaskar, Namaskaram, or Vanakkam, and adopted globally as a mindful, hygienic greeting."
+  summary_hi: "आज भारत भर में नमस्ते, नमस्कार, नमस्कारम् और वणक्कम के रूप में प्रचलित है तथा विश्व भर में एक शालीन व स्वच्छ अभिवादन बना है।"
+  shift_note_en: "Expanded seamlessly from Sanskrit liturgical reverence into everyday pan-Indian civic warmth and respectful personal space."
+  shift_note_hi: "शास्त्रीय वंदना से आगे बढ़कर सहज भारतीय शिष्टाचार और व्यक्तिगत सम्मान का सार्वभौम प्रतीक बना।"
+
+myth_check:
+  popular_en: "\"Pressing palms in Namaste activates specific acupressure meridians that wire the brain to remember the person forever.\""
+  popular_hi: "“नमस्ते में हथेलियाँ दबाने से ऐसे एक्यूप्रेशर बिंदु दबते हैं जिनसे मस्तिष्क उस व्यक्ति को जीवन भर नहीं भूलता।”"
+  reality_en: "Human memory consolidation occurs in the hippocampus and neocortex, not fingertip pressure; Namaste works socially because eye contact, posture, and attentive pause build genuine human presence."
+  reality_hi: "स्मृति निर्माण मस्तिष्क के हिप्पोकैम्पस में होता है न कि उंगलियों के दबाव से; नमस्ते की शक्ति नेत्र-संपर्क, विनम्र मुद्रा और सचेत सम्मान में निहित है।"
+  sources:
+    - id: src-kandel-neuro-2013
+      locator: "Ch. 65 (Memory Systems, 2013)"
+
+living_story:
+  quote_en: "Before speaking a word at her shop counter, my mother always paused, pressed her palms together, and met every customer's eyes equally."
+  quote_hi: "अपनी दुकान पर एक शब्द बोलने से पहले ही माँ हर ग्राहक की ओर देखकर हाथ जोड़ती थीं — चाहे कोई अमीर हो या श्रमिक, आदर सबके लिए समान था।"
+  elder_en: "Kalyani Narayanan"
+  elder_hi: "कल्याणी नारायणन"
+  region_en: "Coimbatore, Tamil Nadu"
+  region_hi: "कोयंबटूर, तमिलनाडु"
+
+claims:
+  - id: namaste-dignity-mudra
+    evidence: supported
+    claim_en: "Anjali Mudra appears in ancient Indian treatises, inscriptions, and sculptures as an emblem of peaceful respect."
+    claim_hi: "प्राचीन भारतीय ग्रंथों, शिलालेखों और मूर्तियों में अंजलि मुद्रा शांतिपूर्ण सम्मान के प्रतीक के रूप में मिलती है।"
+    explanation_en: "From Indus-era terracotta figurines to Natyashastra and Upanishadic etiquette, folded palms express non-aggression and reverence."
+    explanation_hi: "प्राचीन मृण्मूर्तियों से लेकर नाट्यशास्त्र और उपनिषद परंपरा तक, जुड़े हुए हाथ अहिंसा और आदर का भाव प्रकट करते हैं।"
+    sources:
+      - id: src-ochs-ritual-2012
+        locator: "2012"
+
+  - id: namaste-no-contact-hygiene
+    evidence: supported
+    claim_en: "Non-contact greetings naturally avoid surface-to-surface pathogen transfer during seasonal illness."
+    claim_hi: "बिना स्पर्श का अभिवादन मौसमी संक्रमणों के समय सतह से सतह तक रोगाणुओं के प्रसार से सहज बचाव करता है।"
+    explanation_en: "Because hands do not clasp another person's skin, Anjali Mudra reduces fomite hand-to-hand transmission while preserving warmth."
+    explanation_hi: "हाथ मिलाने की तुलना में दूर से हाथ जोड़ने पर स्पर्श द्वारा होने वाले संक्रमण की संभावना स्वतः कम रहती है।"
+    sources:
+      - id: src-shoe-microbiology-2008
+        locator: "Contact Hygiene 2008"
+
+  - id: namaste-memory-acupressure
+    evidence: unsupported
+    claim_en: "\"Fingertip acupressure during Namaste hardwires long-term facial memory circuits.\""
+    claim_hi: "“नमस्ते करते समय उंगलियों के दबाव से चेहरे याद रखने वाली मस्तिष्क नसें सक्रिय हो जाती हैं।”"
+    explanation_en: "Neuroscience establishes that episodic and facial memory rely on temporal-lobe and hippocampal networks rather than palmar pressure points."
+    explanation_hi: "तंत्रिका विज्ञान सिद्ध करता है कि स्मरण शक्ति मस्तिष्क के टेम्पोरल लोब और हिप्पोकैम्पस पर निर्भर होती है, न कि हथेली के दबाव पर।"
+    sources:
+      - id: src-kandel-neuro-2013
+        locator: "Ch. 65 (2013)"

@@ -1,0 +1,71 @@
+slug: diwali-plural-traditions
+title_en: "Diwali's Plural Regional Traditions"
+title_hi: "दीपावली की विविध क्षेत्रीय परंपराएँ"
+hindi_title: "दीपावली / नरक चतुर्दशी / काली पूजा"
+sanskrit_or_local_term: "Deepavali / Yaksharatri / Balipadyami"
+category: festival-and-vow
+short_summary_en: "How regions across India honor Rama's return, Krishna & Satyabhama, Kali Puja, King Bali, and commercial New Years."
+short_summary_hi: "भारत के विभिन्न अंचलों में राम के अयोध्या आगमन, नरक चतुर्दशी, काली पूजा, बलिप्रतिपदा और नववर्ष की साझी दीप-परंपरा।"
+
+then:
+  summary_en: "Early Sanskrit works like Vatsyayana's Kamasutra (Yaksharatri) and Harshavardhana's 7th-century play Nagananda (Dipapratipadotsava) record autumn lamp festivals even before Puranic stories wove regional observances together."
+  summary_hi: "कामसूत्र ('यक्षरात्रि') और 7वीं सदी के नाटक नागानंद ('दीपप्रतिपदोत्सव') में भी शरद ऋतु के दीप-उत्सव के प्राचीन संदर्भ मिलते हैं, जिनसे विभिन्न क्षेत्रीय कथाएँ जुड़ती गईं।"
+  sources:
+    - id: src-kamasutra-nagananda
+      locator: "1.4; 7th c. CE"
+    - id: src-kane-vol5
+      locator: "Vol. V (1958)"
+
+now:
+  summary_en: "North India marks Rama's return, South India highlights Naraka Chaturdashi dawn baths, Bengal foregrounds Kali Puja, Gujarat opens Bestu Baras ledgers, and Karnataka honors King Bali on Balipadyami."
+  summary_hi: "उत्तर में राम-स्वागत, दक्षिण में नरक चतुर्दशी, बंगाल में काली पूजा, गुजरात में बेस्तु बरस (चोपड़ा पूजन) और कर्नाटक में बलिपाद्यमी के रूप में उत्सव मनाया जाता है।"
+  shift_note_en: "Shows how a shared festival of light preserves vibrant local histories, harvest joy, and community identity side by side."
+  shift_note_hi: "प्रकाश के एक साझा पर्व में विभिन्न क्षेत्रों के इतिहास, कृषि-हर्ष और सांस्कृतिक पहचान एक साथ खिलते हैं।"
+
+myth_check:
+  popular_en: "\"Every region of India celebrates Diwali for one uniform storyline only.\""
+  popular_hi: "“पूरे भारत में दीपावली केवल एक ही कथा और एक ही रीति से मनाई जाती है।”"
+  reality_en: "Historical and regional records confirm plural overlapping observances—Naraka Chaturdashi, Kali Puja, Mahavira Nirvana, Bandi Chhor Divas, Bestu Baras, and Balipadyami—uniting around autumn lamps."
+  reality_hi: "ऐतिहासिक व क्षेत्रीय अभिलेख दिखाते हैं कि नरक चतुर्दशी, काली पूजा, महावीर निर्वाण, बंदी छोड़ दिवस, बेस्तु बरस और बलिप्रतिपदा अनेक धाराओं के साथ दीपों से जुड़ते हैं।"
+  sources:
+    - id: src-kane-vol5
+      locator: "Vol. V, Ch. 9 (1958)"
+
+living_story:
+  quote_en: "In my Ahmedabad home we dressed in new woollens on Bestu Baras morning to wish neighbors 'Saal Mubarak,' while my Bengaluru cousins lighted clay lamps for Bali Chakravarthi."
+  quote_hi: "अहमदाबाद में हम बेस्तु बरस की सुबह पड़ोसियों को 'साल मुबारक' कहते थे, जबकि बेंगलुरु में मेरे ममेरे भाई बलिपाद्यमी के लिए मिट्टी के दीये सजाते थे।"
+  elder_en: "Harshadbhai Patel"
+  elder_hi: "हर्षदभाई पटेल"
+  region_en: "Ahmedabad, Gujarat"
+  region_hi: "अहमदाबाद, गुजरात"
+
+claims:
+  - id: diwali-early-sanskrit
+    evidence: supported
+    claim_en: "Autumn lamp-lighting festivals appear in classical Sanskrit texts such as Kamasutra and Nagananda."
+    claim_hi: "शरद ऋतु के दीप-उत्सवों का उल्लेख कामसूत्र और नागानंद जैसे प्राचीन संस्कृत ग्रंथों में मिलता है।"
+    explanation_en: "Literary citations document Yaksharatri and Dipapratipadotsava lamp festivals across early first-millennium India."
+    explanation_hi: "साहित्यिक प्रमाण प्रथम सहस्राब्दी के भारत में यक्षरात्रि और दीपप्रतिपदोत्सव जैसे दीप पर्वों की पुष्टि करते हैं।"
+    sources:
+      - id: src-kamasutra-nagananda
+        locator: "Kamasutra 1.4; Nagananda"
+
+  - id: diwali-regional-plurality
+    evidence: supported
+    claim_en: "Indian communities observe multiple authentic Diwali narratives including Kali Puja, Naraka Chaturdashi, Bestu Baras, and Bandi Chhor Divas."
+    claim_hi: "भारत के विभिन्न समुदाय काली पूजा, नरक चतुर्दशी, बेस्तु बरस और बंदी छोड़ दिवस जैसी प्रामाणिक धाराओं के साथ दीपावली मनाते हैं।"
+    explanation_en: "Scholarly surveys confirm distinct Hindu, Jain, Sikh, and regional commercial calendars converging during Kartika Amavasya."
+    explanation_hi: "ऐतिहासिक अध्ययन कार्तिक अमावस्या के आसपास हिंदू, जैन, सिख और क्षेत्रीय नववर्ष परंपराओं के सुंदर संगम को दर्शाते हैं।"
+    sources:
+      - id: src-kane-vol5
+        locator: "Vol. V (1958)"
+
+  - id: diwali-monolith-myth
+    evidence: unsupported
+    claim_en: "\"Regional variations like Kali Puja or Balipadyami are modern inventions unrelated to historic Diwali.\""
+    claim_hi: "“काली पूजा या बलिपाद्यमी जैसी परंपराएँ आधुनिक हैं और ऐतिहासिक दीपावली से जुड़ी नहीं थीं।”"
+    explanation_en: "Medieval and classical digests carefully record regional Balipratipada, Deepavali, and Shakta traditions centuries ago."
+    explanation_hi: "प्राचीन व मध्यकालीन ग्रंथ सदियों पहले से ही बलिप्रतिपदा, दीपावली और शाक्त पूजा की क्षेत्रीय परंपराओं का विवरण देते हैं।"
+    sources:
+      - id: src-ramanujan-1991
+        locator: "1991"

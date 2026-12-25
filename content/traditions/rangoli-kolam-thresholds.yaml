@@ -1,0 +1,71 @@
+slug: rangoli-kolam-thresholds
+title_en: "Drawing Threshold Kolam & Rangoli"
+title_hi: "दहलीज पर रंगोली और कोलम बनाना"
+hindi_title: "रंगोली / कोलम / अल्पना"
+sanskrit_or_local_term: "Rangavalli / Kolam / Alpana / Muggu"
+category: daily-ritual
+short_summary_en: "Sweeping the dawn doorstep and drawing geometric rice-flour patterns across India's varied regional traditions."
+short_summary_hi: "सुबह घर की दहलीज स्वच्छ कर चावल के आटे या रंगों से ज्यामितीय रंगोली, कोलम, मुग्गु या अल्पना सजाना।"
+
+then:
+  summary_en: "Traditionally drawn with coarse raw rice flour as Kolam in Tamil Nadu, Muggu in Andhra, Alpana in Bengal, and Mandana in Rajasthan—uniting threshold beauty with Pancha Mahabhuta Seva by feeding ants and birds before the household eats."
+  summary_hi: "तमिलनाडु में कोलम, आंध्र में मुग्गु, बंगाल में अल्पना और राजस्थान में मांडना के रूप में चावल के आटे से बनाया जाता था — ताकि गृह-भोजन से पहले चींटियों और पक्षियों को अन्न मिले (पंच महाभूत सेवा)।"
+  sources:
+    - id: src-kane-vol5
+      locator: "Vol. V (1958)"
+    - id: src-padma-skanda-purana
+      locator: "Pancha Mahabhuta Seva"
+
+now:
+  summary_en: "Practised daily with rice flour across South Indian courtyards and celebrated nationwide with flower petals and mineral powders during Diwali, Onam (Pookkalam), and Pongal."
+  summary_hi: "दक्षिण भारत के आँगनों में आज भी प्रतिदिन चावल के आटे से कोलम बनता है और दीवाली, ओणम (पूकलम) व पोंगल पर पूरे देश में सजाया जाता है।"
+  shift_note_en: "Expanded from daily ecological grain offerings and geometric memory grids into seasonal festival floor art."
+  shift_note_hi: "दैनिक पारिस्थितिक अन्न-अर्पण और बिंदु-रेखा अभ्यास से विकसित होकर उत्सवों की लोक-कला बना।"
+
+myth_check:
+  popular_en: "\"Synthetic neon-dyed rangoli powders on modern floors serve the same ancient ecological purpose as rice-flour kolams.\""
+  popular_hi: "“कृत्रिम रासायनिक रंगों से बनी रंगोली भी प्राचीन चावल के आटे के कोलम जैसा ही पारिस्थितिक कार्य करती है।”"
+  reality_en: "Only edible rice-flour, turmeric, or flower-petal motifs nourish insects and birds; industrial synthetic dyes contain non-edible pigments that insects avoid or are harmed by."
+  reality_hi: "केवल चावल का आटा, हल्दी या फूलों की पंखुड़ियाँ ही चींटियों और पक्षियों का पोषण करती हैं; रासायनिक कृत्रिम रंग पारिस्थितिकी के अनुकूल नहीं होते।"
+  sources:
+    - id: src-padma-skanda-purana
+      locator: "Bhuta Yajna"
+
+living_story:
+  quote_en: "At 5:30 AM before any scooter passes the lane, women along our street loop white rice-flour lines around dots without lifting their wrists once."
+  quote_hi: "सुबह साढ़े पाँच बजे गली में वाहन चलने से पहले ही मोहल्ले की महिलाएँ एक लय में बिना हाथ उठाए चावल के आटे से बिंदुओं के चारों ओर कोलम बुन देती हैं।"
+  elder_en: "Lakshmi Sundaram"
+  elder_hi: "लक्ष्मी सुंदरम्"
+  region_en: "Madurai, Tamil Nadu"
+  region_hi: "मदुरै, तमिलनाडु"
+
+claims:
+  - id: kolam-ecological-offering
+    evidence: supported
+    claim_en: "Traditional rice-flour Kolam and Muggu designs intentionally feed ants, birds, and small insects."
+    claim_hi: "पारंपरिक चावल के आटे के कोलम और मुग्गु चींटियों, पक्षियों व छोटे जीवों को भोजन देने की भावना से बनाए जाते हैं।"
+    explanation_en: "Ethnographic and Dharmaśāstra studies link daily rice-flour patterns to Bhuta Yajna (hospitality to non-human creatures)."
+    explanation_hi: "सांस्कृतिक व धर्मशास्त्र अध्ययन दैनिक चावल-आटा रेखाचित्रों को 'भूत यज्ञ' (जीव-दया व सह-अस्तित्व) से जोड़ते हैं।"
+    sources:
+      - id: src-kane-vol5
+        locator: "Vol. V (1958)"
+
+  - id: kolam-math-patterns
+    evidence: supported
+    claim_en: "Pulli Kolam dot-grid loops teach algorithmic symmetry, topology, and spatial concentration."
+    claim_hi: "पुल्ली कोलम की बिंदु-जाल प्रणाली समरूपता, टोपोलॉजी और मानसिक एकाग्रता का अभ्यास कराती है।"
+    explanation_en: "Traditional closed-loop Eulerian path patterns pass continuously around geometric lattices using handed-down mathematical rules."
+    explanation_hi: "पारंपरिक बंद-लूप रेखाएँ बिंदुओं के चारों ओर गणितीय समरूपता व निरंतर पथ-निर्माण के सिद्धांतों का पालन करती हैं।"
+    sources:
+      - id: src-kane-vol5
+        locator: "Ch. 28 (1958)"
+
+  - id: kolam-synthetic-myth
+    evidence: unsupported
+    claim_en: "\"Chemical neon rangoli powders still act as safe insect-feeding grain offerings.\""
+    claim_hi: "“कृत्रिम रासायनिक रंगों की रंगोली भी कीड़ों-पक्षियों के लिए सुरक्षित अन्न-अर्पण का काम करती है।”"
+    explanation_en: "Pancha Mahabhuta Seva specifically requires natural rice flour, lime, turmeric, or fresh petals—not synthetic mineral dyes."
+    explanation_hi: "पंच महाभूत सेवा में प्राकृतिक चावल का आटा, हल्दी या ताज़े फूलों का उपयोग अपेक्षित है, न कि कृत्रिम रसायनों का।"
+    sources:
+      - id: src-padma-skanda-purana
+        locator: "Bhuta Yajna"

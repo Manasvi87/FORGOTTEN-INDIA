@@ -1,0 +1,73 @@
+slug: applying-tilak
+title_en: "Applying Tilak or Bindi on the Forehead"
+title_hi: "माथे पर तिलक या बिंदी लगाना"
+hindi_title: "तिलक / बिंदी"
+sanskrit_or_local_term: "Tilaka / Urdhva Pundra / Tripundra"
+category: daily-ritual
+short_summary_en: "Marking the center of the forehead with sandalwood (chandan), kumkum, turmeric, or sacred ash (vibhuti)."
+short_summary_hi: "माथे के मध्य में चंदन, कुमकुम, हल्दी या भस्म (विभूति) से तिलक या बिंदी धारण करना।"
+
+then:
+  summary_en: "Historically worn after morning bath and worship to signify spiritual focus, cooling botanical care (sandalwood), and distinct sectarian lineages (Shaiva Tripundra or Vaishnava Urdhva Pundra)."
+  summary_hi: "प्राचीन काल से स्नान व संध्या-उपासना के बाद एकाग्रता, चंदन की शीतलता और संप्रदाय-परंपरा (शैव त्रिपुंड्र या वैष्णव ऊर्ध्वपुंड्र) के चिह्न के रूप में तिलक लगाया जाता रहा है।"
+  sources:
+    - id: src-goswamy-1999
+      locator: "Ch. 2 (1999)"
+    - id: src-kane-vol2
+      locator: "Vol. II"
+
+now:
+  summary_en: "Worn during festivals, temple visits, weddings, and as everyday cultural attire in the form of the bindi."
+  summary_hi: "आज मंदिर दर्शन, तीज-त्योहार, विवाह और दैनिक भारतीय परिधान में बिंदी व तिलक के रूप में लोकप्रिय है।"
+  shift_note_en: "Broadened from liturgical lineage emblems into cultural welcome gestures, aesthetics, and celebratory adornment."
+  shift_note_hi: "उपासना संप्रदाय के चिह्न से विस्तृत होकर स्वागत, सौंदर्य और सांस्कृतिक पहचान का रूप बन गया।"
+
+myth_check:
+  popular_en: "\"Pressing the forehead when applying tilak activates the pineal gland and prevents brain aging.\""
+  popular_hi: "“माथे पर तिलक लगाते समय दबाने से पीनियल ग्रंथि सक्रिय होती है और मस्तिष्क की उम्र बढ़ना रुकती है।”"
+  reality_en: "Anatomically, the pineal gland lies deep inside the center of the brain (epithalamus), far from fingertip pressure on the frontal skin."
+  reality_hi: "शरीर रचना के अनुसार पीनियल ग्रंथि मस्तिष्क के गहरे मध्य भाग में स्थित होती है, जहाँ माथे की त्वचा के स्पर्श का सीधा दबाव नहीं पहुँचता।"
+  sources:
+    - id: src-grays-anatomy-2015
+      locator: "Ch. 24 (2015)"
+
+living_story:
+  quote_en: "Grandmother ground wet white sandalwood on a rough river stone every morning — the scent alone told the whole family morning prayers had started."
+  quote_hi: "दादी हर सुबह नदी के खुरदुरे पत्थर पर चंदन घिसती थीं — उसकी सुगंध से ही पूरे घर को पता चल जाता था कि सुबह की पूजा शुरू हो गई है।"
+  elder_en: "Vasudha Deshmukh"
+  elder_hi: "वसुधा देशमुख"
+  region_en: "Pune, Maharashtra"
+  region_hi: "पुणे, महाराष्ट्र"
+
+claims:
+  - id: tilak-sectarian
+    evidence: supported
+    claim_en: "Tilak styles historically identified Shaiva, Vaishnava, Shakta, and regional devotional traditions."
+    claim_hi: "तिलक के विभिन्न आकार शैव, वैष्णव, शाक्त और क्षेत्रीय भक्ति परंपराओं की पहचान दर्शाते रहे हैं।"
+    explanation_en: "Art history and Dharmashastra records trace horizontal ash lines (Tripundra) and vertical sandal-vermilion marks across centuries."
+    explanation_hi: "कला-इतिहास और धर्मशास्त्र ग्रंथ सदियों से आड़ी भस्म रेखा (त्रिपुंड्र) और खड़ी चंदन रेखा की परंपरा दर्ज करते हैं।"
+    sources:
+      - id: src-goswamy-1999
+        locator: "1999 Monograph"
+
+  - id: tilak-cooling
+    evidence: uncertain
+    label_override_en: "Botanical / Traditional Claim"
+    label_override_hi: "वनस्पति-संपर्क / पारंपरिक मत"
+    claim_en: "Natural sandalwood paste feels locally cooling on skin, though systemic body-heat claims remain limited."
+    claim_hi: "प्राकृतिक चंदन लेप त्वचा पर स्थानीय शीतलता देता है, यद्यपि पूरे शरीर के ताप-नियंत्रण के प्रमाण सीमित हैं।"
+    explanation_en: "Ethnopharmacology documents Santalum album's mild anti-inflammatory and aromatic skin properties when pure, unlike synthetic stickers."
+    explanation_hi: "औषधीय वनस्पति अध्ययन शुद्ध चंदन में हल्के त्वचा-सुखदायक गुण बताते हैं, जबकि आधुनिक स्टिकर बिंदियों में यह गुण नहीं होता।"
+    sources:
+      - id: src-santalum-2018
+        locator: "J. Ethnopharmacol. 2018"
+
+  - id: tilak-pineal
+    evidence: unsupported
+    claim_en: "\"Forehead tilak stimulates the pineal gland directly from the surface.\""
+    claim_hi: "“माथे का तिलक सीधे सतह से मस्तिष्क की पीनियल ग्रंथि को सक्रिय करता है।”"
+    explanation_en: "Neuroanatomy locates the pineal gland deep posterior to the third ventricle, shielded by cranial bone and meninges."
+    explanation_hi: "शरीर रचना के अनुसार पीनियल ग्रंथि खोपड़ी की हड्डी और मस्तिष्क ऊतकों के भीतर गहरे में स्थित होती है।"
+    sources:
+      - id: src-grays-anatomy-2015
+        locator: "p. 356 (2015)"
