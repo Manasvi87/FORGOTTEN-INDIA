@@ -1598,8 +1598,54 @@ html[lang='hi'] .site-header .nav-link {
 }
 
 .texts-reader-shell {
-  max-width: 880px;
+  max-width: 980px;
   margin: 0 auto;
+}
+
+.texts-card-stage {
+  display: grid;
+  grid-template-columns: 46px minmax(0, 1fr) 46px;
+  gap: 14px;
+  align-items: stretch;
+}
+
+.texts-card-stage--single {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.texts-card-rail {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.texts-side-nav-btn {
+  position: sticky;
+  top: calc(50vh - 23px);
+  width: 46px;
+  height: 46px;
+  border-radius: 999px;
+  border: 1.5px solid var(--line);
+  background: var(--surface);
+  color: var(--plum);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(48, 22, 43, 0.12);
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+}
+
+.texts-side-nav-btn:hover {
+  background: var(--plum);
+  border-color: var(--plum);
+  color: var(--paper);
+  transform: scale(1.05);
+}
+
+.texts-side-nav-btn:focus-visible {
+  outline: 2px solid var(--brass);
+  outline-offset: 2px;
 }
 
 .texts-reader-bar {
@@ -2638,5 +2684,22 @@ html[lang='hi'] .site-header .nav-link {
   .auth-diya-halo,
   .auth-diya-flame {
     animation: none;
+  }
+}
+
+@media (max-width: 680px) {
+  .texts-card-stage {
+    grid-template-columns: 32px minmax(0, 1fr) 32px;
+    gap: 6px;
+  }
+
+  .texts-side-nav-btn {
+    width: 32px;
+    height: 32px;
+    top: calc(50vh - 16px);
+  }
+
+  .texts-shloka-card {
+    padding: 18px 14px;
   }
 }

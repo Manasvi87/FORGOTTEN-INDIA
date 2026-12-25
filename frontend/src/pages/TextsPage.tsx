@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
@@ -132,6 +132,40 @@ function groupCollectionSections(collection: TextCollection, lang: SiteLanguage)
   return groups;
 }
 
+interface SargaGroup {
+  key: string;
+  label: string;
+  items: Array<{ verse: VerseEntry; index: number }>;
+}
+
+function groupSargasForSection(
+  sectionKey: string,
+  items: Array<{ verse: VerseEntry; index: number }>,
+  lang: SiteLanguage
+): SargaGroup[] {
+  const sargaMap = new Map<string, SargaGroup>();
+  for (const item of items) {
+    const shortLabel = getShortVerseLabel(item.verse);
+    const match = shortLabel.match(/^(\d+)\./);
+    if (!match) {
+      return [];
+    }
+    const sargaNum = match[1];
+    const key = `${sectionKey}::sarga-${sargaNum}`;
+    const existing = sargaMap.get(key);
+    if (existing) {
+      existing.items.push(item);
+    } else {
+      sargaMap.set(key, {
+        key,
+        label: lang === 'hi' ? `सर्ग ${sargaNum}` : `Sarga ${sargaNum}`,
+        items: [item],
+      });
+    }
+  }
+  return Array.from(sargaMap.values());
+}
+
 interface TextsPageProps {
   selectedCollectionId: string;
   onSelectCollection: (id: string) => void;
@@ -150,6 +184,7 @@ export const TextsPage: React.FC<TextsPageProps> = ({
   const isOfflineFallback = apiCollections === null && textsStatus === 'error';
   const [isReaderOpen, setIsReaderOpen] = useState(openReaderSignal > 0);
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+  const shlokaStageRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     if (openReaderSignal > 0) {
@@ -158,6 +193,7 @@ export const TextsPage: React.FC<TextsPageProps> = ({
       setVerseIdx(0);
       setSelectedWordIndex(0);
       setOpenSectionKey(null);
+      setOpenSargaKey(null);
     }
   }, [openReaderSignal]);
 
@@ -185,6 +221,7 @@ export const TextsPage: React.FC<TextsPageProps> = ({
   const [selectedWordIndex, setSelectedWordIndex] = useState<number | null>(0);
   const [expandedCollectionId, setExpandedCollectionId] = useState<string | null>(activeCollection.id);
   const [openSectionKey, setOpenSectionKey] = useState<string | null>(null);
+  const [openSargaKey, setOpenSargaKey] = useState<string | null>(null);
   const [audioManifest, setAudioManifest] = useState<AudioManifest | null>(null);
   const [playingTarget, setPlayingTarget] = useState<AudioPlaybackTarget>(null);
   const [verseAudioUnavailable, setVerseAudioUnavailable] = useState(false);
@@ -299,12 +336,22 @@ export const TextsPage: React.FC<TextsPageProps> = ({
       ? openSectionKey
       : defaultExpandedSectionKey;
 
+  const navigateVerse = (nextIdx: number) => {
+    setVerseIdx(nextIdx);
+    setSelectedWordIndex(0);
+    const stageTop = shlokaStageRef.current?.getBoundingClientRect().top ?? 0;
+    if (stageTop < 76) {
+      window.scrollBy({ top: stageTop - 88, behavior: 'smooth' });
+    }
+  };
+
   const openCollectionReader = (collectionId: string) => {
     onSelectCollection(collectionId);
     setExpandedCollectionId(collectionId);
     setVerseIdx(0);
     setSelectedWordIndex(0);
     setOpenSectionKey(null);
+    setOpenSargaKey(null);
     setIsReaderOpen(true);
     setIsSidebarOpen(false);
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -490,7 +537,9 @@ export const TextsPage: React.FC<TextsPageProps> = ({
                       ? `${col.verses.length} श्लोक`
                       : `${col.verses.length} ${col.verses.length === 1 ? 'verse' : 'verses'}`;
                   const sectionsForCol = isExpanded ? expandedSections : [];
-                  const useSubAccordions = col.id === 'valmiki-ramayana';
+                  const useSubAccordions =
+                    col.id === 'valmiki-ramayana' ||
+                    (col.verses.length > 6 && sectionsForCol.some((g) => Boolean(g.section)));
 
                   return (
                     <div
@@ -511,6 +560,7 @@ export const TextsPage: React.FC<TextsPageProps> = ({
                           } else {
                             setExpandedCollectionId(col.id);
                             setOpenSectionKey(null);
+                            setOpenSargaKey(null);
                           }
                         }}
                       >
@@ -543,34 +593,147 @@ export const TextsPage: React.FC<TextsPageProps> = ({
                               const isSectionOpen =
                                 !hasNamedSection || resolvedOpenSectionKey === group.key;
 
+                              const sargas =
+                                col.id === 'valmiki-ramayana'
+                                  ? groupSargasForSection(group.key, group.items, lang)
+                                  : [];
+                              const useSargaAccordions = sargas.length > 1;
+                              const activeSarga = isCollectionActive
+                                ? sargas.find((sg) =>
+                                    sg.items.some((item) => item.index === safeVerseIdx)
+                                  )
+                                : undefined;
+                              const defaultSargaKey = activeSarga?.key ?? sargas[0]?.key ?? '';
+                              const resolvedSargaKey =
+                                openSargaKey !== null &&
+                                (openSargaKey === '' ||
+                                  sargas.some((sg) => sg.key === openSargaKey))
+                                  ? openSargaKey
+                                  : defaultSargaKey;
+
+                              const renderVerseGrid = (
+                                items: Array<{ verse: VerseEntry; index: number }>,
+                                sargaKey: string | null = null
+                              ) => (
+                                <div className="texts-verse-grid">
+                                  {items.map(({ verse, index }) => {
+                                    const isSelected = isCollectionActive && index === safeVerseIdx;
+                                    return (
+                                      <button
+                                        key={verse.id}
+                                        type="button"
+                                        onClick={() => {
+                                          if (col.id !== activeCollection.id) {
+                                            onSelectCollection(col.id);
+                                          }
+                                          setVerseIdx(index);
+                                          setSelectedWordIndex(0);
+                                          setOpenSectionKey(group.key);
+                                          setOpenSargaKey(sargaKey);
+                                          setIsSidebarOpen(false);
+                                        }}
+                                        title={verse.reference}
+                                        className={`texts-verse-pill ${
+                                          isSelected ? 'texts-verse-pill--active' : ''
+                                        }`}
+                                      >
+                                        {getShortVerseLabel(verse)}
+                                      </button>
+                                    );
+                                  })}
+                                </div>
+                              );
+
                               const verseBoxes =
                                 group.items.length > 0 ? (
-                                  <div className="texts-verse-grid">
-                                    {group.items.map(({ verse, index }) => {
-                                      const isSelected = isCollectionActive && index === safeVerseIdx;
-                                      return (
-                                        <button
-                                          key={verse.id}
-                                          type="button"
-                                          onClick={() => {
-                                            if (col.id !== activeCollection.id) {
-                                              onSelectCollection(col.id);
-                                            }
-                                            setVerseIdx(index);
-                                            setSelectedWordIndex(0);
-                                            setOpenSectionKey(group.key);
-                                            setIsSidebarOpen(false);
-                                          }}
-                                          title={verse.reference}
-                                          className={`texts-verse-pill ${
-                                            isSelected ? 'texts-verse-pill--active' : ''
-                                          }`}
-                                        >
-                                          {getShortVerseLabel(verse)}
-                                        </button>
-                                      );
-                                    })}
-                                  </div>
+                                  useSargaAccordions ? (
+                                    <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+                                      {sargas.map((sarga) => {
+                                        const isSargaOpen = resolvedSargaKey === sarga.key;
+                                        const sargaCountLabel =
+                                          lang === 'hi'
+                                            ? `${sarga.items.length} श्लोक`
+                                            : `${sarga.items.length}`;
+                                        return (
+                                          <div
+                                            key={sarga.key}
+                                            style={{
+                                              borderRadius: 9,
+                                              border: isSargaOpen
+                                                ? '1px solid var(--plum)'
+                                                : '1px solid var(--line)',
+                                              background: isSargaOpen ? '#FFFFFF' : 'var(--surface)',
+                                              overflow: 'hidden',
+                                            }}
+                                          >
+                                            <button
+                                              type="button"
+                                              aria-expanded={isSargaOpen}
+                                              onClick={() =>
+                                                setOpenSargaKey(isSargaOpen ? '' : sarga.key)
+                                              }
+                                              style={{
+                                                width: '100%',
+                                                display: 'flex',
+                                                alignItems: 'center',
+                                                justifyContent: 'space-between',
+                                                gap: 8,
+                                                padding: '8px 11px',
+                                                background: isSargaOpen
+                                                  ? 'rgba(65, 29, 58, 0.05)'
+                                                  : 'transparent',
+                                                border: 'none',
+                                                cursor: 'pointer',
+                                                textAlign: 'left',
+                                                color: 'var(--plum)',
+                                              }}
+                                            >
+                                              <span
+                                                style={{
+                                                  display: 'flex',
+                                                  alignItems: 'center',
+                                                  gap: 6,
+                                                  fontWeight: 700,
+                                                  fontSize: '0.84rem',
+                                                }}
+                                              >
+                                                {isSargaOpen ? (
+                                                  <ChevronUp size={14} />
+                                                ) : (
+                                                  <ChevronDown size={14} />
+                                                )}
+                                                {sarga.label}
+                                              </span>
+                                              <span
+                                                style={{
+                                                  fontSize: '0.72rem',
+                                                  fontWeight: 600,
+                                                  padding: '2px 7px',
+                                                  borderRadius: 999,
+                                                  background: 'rgba(65, 29, 58, 0.1)',
+                                                  color: 'var(--plum)',
+                                                }}
+                                              >
+                                                {sargaCountLabel}
+                                              </span>
+                                            </button>
+                                            {isSargaOpen && (
+                                              <div
+                                                style={{
+                                                  padding: '9px 10px',
+                                                  borderTop: '1px solid var(--line)',
+                                                }}
+                                              >
+                                                {renderVerseGrid(sarga.items, sarga.key)}
+                                              </div>
+                                            )}
+                                          </div>
+                                        );
+                                      })}
+                                    </div>
+                                  ) : (
+                                    renderVerseGrid(group.items)
+                                  )
                                 ) : (
                                   <p
                                     style={{
@@ -614,9 +777,10 @@ export const TextsPage: React.FC<TextsPageProps> = ({
                                   <button
                                     type="button"
                                     aria-expanded={isSectionOpen}
-                                    onClick={() =>
-                                      setOpenSectionKey(isSectionOpen ? '' : group.key)
-                                    }
+                                    onClick={() => {
+                                      setOpenSectionKey(isSectionOpen ? '' : group.key);
+                                      setOpenSargaKey(null);
+                                    }}
                                     style={{
                                       width: '100%',
                                       display: 'flex',
@@ -755,6 +919,7 @@ export const TextsPage: React.FC<TextsPageProps> = ({
               onClick={() => {
                 setExpandedCollectionId(activeCollection.id);
                 setOpenSectionKey(null);
+                setOpenSargaKey(null);
                 setIsSidebarOpen(true);
               }}
               aria-expanded={isSidebarOpen}
@@ -780,41 +945,36 @@ export const TextsPage: React.FC<TextsPageProps> = ({
             <span className="ev-badge ev-badge--neutral">
               {activeCollection.name} • {safeVerseIdx + 1}/{activeCollection.verses.length}
             </span>
-            {activeCollection.verses.length > 1 && (
-              <>
-                <button
-                  type="button"
-                  aria-label={lang === 'hi' ? 'पिछला श्लोक' : 'Previous verse'}
-                  className="btn-secondary"
-                  style={{ padding: '6px 10px', minHeight: 34 }}
-                  onClick={() => {
-                    setVerseIdx(
-                      (i) => (i - 1 + activeCollection.verses.length) % activeCollection.verses.length
-                    );
-                    setSelectedWordIndex(0);
-                  }}
-                >
-                  <ChevronLeft size={16} />
-                </button>
-                <button
-                  type="button"
-                  aria-label={lang === 'hi' ? 'अगला श्लोक' : 'Next verse'}
-                  className="btn-secondary"
-                  style={{ padding: '6px 10px', minHeight: 34 }}
-                  onClick={() => {
-                    setVerseIdx((i) => (i + 1) % activeCollection.verses.length);
-                    setSelectedWordIndex(0);
-                  }}
-                >
-                  <ChevronRight size={16} />
-                </button>
-              </>
-            )}
           </div>
         </div>
 
-        {/* Plum Verse Reader Card */}
-        <article className="plum-panel texts-shloka-card">
+        {/* Plum Verse Reader Card flanked by Previous / Next side arrow rails */}
+        <div
+          ref={shlokaStageRef}
+          className={`texts-card-stage ${
+            activeCollection.verses.length <= 1 ? 'texts-card-stage--single' : ''
+          }`}
+        >
+          {activeCollection.verses.length > 1 && (
+            <div className="texts-card-rail">
+              <button
+                type="button"
+                className="texts-side-nav-btn"
+                aria-label={lang === 'hi' ? 'पिछला श्लोक' : 'Previous verse'}
+                title={lang === 'hi' ? 'पिछला श्लोक' : 'Previous verse'}
+                onClick={() =>
+                  navigateVerse(
+                    (safeVerseIdx - 1 + activeCollection.verses.length) %
+                      activeCollection.verses.length
+                  )
+                }
+              >
+                <ChevronLeft size={20} />
+              </button>
+            </div>
+          )}
+
+          <article className="plum-panel texts-shloka-card">
           <FolioCorners />
           <div className="plum-archive-layer">
             <img
@@ -1215,6 +1375,23 @@ export const TextsPage: React.FC<TextsPageProps> = ({
             </div>
           )}
         </article>
+
+          {activeCollection.verses.length > 1 && (
+            <div className="texts-card-rail">
+              <button
+                type="button"
+                className="texts-side-nav-btn"
+                aria-label={lang === 'hi' ? 'अगला श्लोक' : 'Next verse'}
+                title={lang === 'hi' ? 'अगला श्लोक' : 'Next verse'}
+                onClick={() =>
+                  navigateVerse((safeVerseIdx + 1) % activeCollection.verses.length)
+                }
+              >
+                <ChevronRight size={20} />
+              </button>
+            </div>
+          )}
+        </div>
       </div>
     </div>
   );
