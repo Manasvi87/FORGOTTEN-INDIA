@@ -1607,54 +1607,31 @@ html[lang='hi'] .site-header .nav-link {
   pointer-events: none;
   z-index: 0;
   overflow: hidden;
-  background: radial-gradient(circle at 22% 18%, rgba(232, 207, 160, 0.2) 0%, transparent 52%),
-    radial-gradient(circle at 82% 78%, rgba(74, 29, 63, 0.06) 0%, transparent 54%);
+  background-color: var(--paper);
 }
 
 .texts-reader-backdrop-img {
   position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   object-fit: cover;
-  mix-blend-mode: multiply;
-  filter: sepia(28%) contrast(1.06) saturate(0.92);
-}
-
-.texts-reader-backdrop-img--left {
-  top: -4%;
-  left: -4%;
-  width: min(56vw, 680px);
-  height: min(62vh, 520px);
-  opacity: 0.11;
+  object-position: center;
+  opacity: 0.2;
+  filter: sepia(10%) saturate(0.95) contrast(1.04);
   -webkit-mask-image: radial-gradient(
-    ellipse 74% 72% at 24% 26%,
-    rgba(0, 0, 0, 0.95) 0%,
-    rgba(0, 0, 0, 0.45) 48%,
-    rgba(0, 0, 0, 0) 82%
+    ellipse 92% 86% at 50% 50%,
+    rgba(0, 0, 0, 0.96) 0%,
+    rgba(0, 0, 0, 0.72) 58%,
+    rgba(0, 0, 0, 0.22) 88%,
+    rgba(0, 0, 0, 0) 100%
   );
   mask-image: radial-gradient(
-    ellipse 74% 72% at 24% 26%,
-    rgba(0, 0, 0, 0.95) 0%,
-    rgba(0, 0, 0, 0.45) 48%,
-    rgba(0, 0, 0, 0) 82%
-  );
-}
-
-.texts-reader-backdrop-img--right {
-  right: -3%;
-  bottom: -4%;
-  width: min(54vw, 640px);
-  height: min(62vh, 500px);
-  opacity: 0.12;
-  -webkit-mask-image: radial-gradient(
-    ellipse 76% 74% at 78% 76%,
-    rgba(0, 0, 0, 0.95) 0%,
-    rgba(0, 0, 0, 0.45) 48%,
-    rgba(0, 0, 0, 0) 84%
-  );
-  mask-image: radial-gradient(
-    ellipse 76% 74% at 78% 76%,
-    rgba(0, 0, 0, 0.95) 0%,
-    rgba(0, 0, 0, 0.45) 48%,
-    rgba(0, 0, 0, 0) 84%
+    ellipse 92% 86% at 50% 50%,
+    rgba(0, 0, 0, 0.96) 0%,
+    rgba(0, 0, 0, 0.72) 58%,
+    rgba(0, 0, 0, 0.22) 88%,
+    rgba(0, 0, 0, 0) 100%
   );
 }
 
@@ -1881,37 +1858,13 @@ html[lang='hi'] .site-header .nav-link {
 .texts-shloka-card {
   padding: 26px 28px;
   box-shadow:
-    inset 0 0 0 1px rgba(232, 207, 160, 0.2),
-    inset 0 28px 64px rgba(28, 8, 24, 0.26),
-    0 18px 42px rgba(48, 22, 43, 0.18);
+    0 26px 58px rgba(42, 14, 38, 0.34),
+    0 10px 22px rgba(42, 14, 38, 0.18),
+    inset 0 0 0 1px rgba(232, 207, 160, 0.22);
 }
 
-.texts-shloka-card .plum-archive-img {
-  opacity: 0.28;
-  filter: sepia(16%) saturate(1.16) contrast(1.06);
-  -webkit-mask-image: radial-gradient(
-    ellipse 86% 78% at 76% 24%,
-    rgba(0, 0, 0, 0.95) 0%,
-    rgba(0, 0, 0, 0.48) 46%,
-    rgba(0, 0, 0, 0.14) 76%,
-    rgba(0, 0, 0, 0.36) 100%
-  );
-  mask-image: radial-gradient(
-    ellipse 86% 78% at 76% 24%,
-    rgba(0, 0, 0, 0.95) 0%,
-    rgba(0, 0, 0, 0.48) 46%,
-    rgba(0, 0, 0, 0.14) 76%,
-    rgba(0, 0, 0, 0.36) 100%
-  );
-}
-
-.texts-shloka-card .plum-archive-layer::after {
-  background: linear-gradient(
-    155deg,
-    rgba(60, 20, 50, 0.42) 0%,
-    rgba(74, 29, 63, 0.72) 52%,
-    rgba(50, 16, 42, 0.84) 100%
-  );
+.texts-shloka-card .plum-archive-layer {
+  display: none;
 }
 
 .texts-verse-devanagari {

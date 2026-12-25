@@ -345,6 +345,37 @@ export const TextsPage: React.FC<TextsPageProps> = ({
     }
   };
 
+  useEffect(() => {
+    const total = activeCollection.verses.length;
+    if (!isReaderOpen || isSidebarOpen || total <= 1) return;
+
+    const handleArrowKey = (e: KeyboardEvent) => {
+      if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+
+      const target = e.target as HTMLElement | null;
+      const tag = target?.tagName?.toUpperCase();
+      if (
+        tag === 'INPUT' ||
+        tag === 'TEXTAREA' ||
+        tag === 'SELECT' ||
+        target?.isContentEditable
+      ) {
+        return;
+      }
+
+      e.preventDefault();
+      const nextIdx =
+        e.key === 'ArrowRight'
+          ? (safeVerseIdx + 1) % total
+          : (safeVerseIdx - 1 + total) % total;
+      navigateVerse(nextIdx);
+    };
+
+    window.addEventListener('keydown', handleArrowKey);
+    return () => window.removeEventListener('keydown', handleArrowKey);
+  }, [isReaderOpen, isSidebarOpen, safeVerseIdx, activeCollection.verses.length]);
+
   const openCollectionReader = (collectionId: string) => {
     onSelectCollection(collectionId);
     setExpandedCollectionId(collectionId);
@@ -482,15 +513,9 @@ export const TextsPage: React.FC<TextsPageProps> = ({
     <div className={`${lang === 'hi' ? 'devanagari-text ' : ''}texts-reader-view`}>
       <div className="texts-reader-backdrop" aria-hidden="true">
         <img
-          src="/images/palm-leaf-manuscript.jpg"
-          alt=""
-          className="texts-reader-backdrop-img texts-reader-backdrop-img--left"
-          decoding="async"
-        />
-        <img
           src={getCollectionImage(activeCollection.id)}
           alt=""
-          className="texts-reader-backdrop-img texts-reader-backdrop-img--right"
+          className="texts-reader-backdrop-img"
           decoding="async"
         />
       </div>
@@ -975,7 +1000,8 @@ export const TextsPage: React.FC<TextsPageProps> = ({
                 type="button"
                 className="texts-side-nav-btn"
                 aria-label={lang === 'hi' ? 'पिछला श्लोक' : 'Previous verse'}
-                title={lang === 'hi' ? 'पिछला श्लोक' : 'Previous verse'}
+                aria-keyshortcuts="ArrowLeft"
+                title={lang === 'hi' ? 'पिछला श्लोक (←)' : 'Previous verse (←)'}
                 onClick={() =>
                   navigateVerse(
                     (safeVerseIdx - 1 + activeCollection.verses.length) %
@@ -1396,7 +1422,8 @@ export const TextsPage: React.FC<TextsPageProps> = ({
                 type="button"
                 className="texts-side-nav-btn"
                 aria-label={lang === 'hi' ? 'अगला श्लोक' : 'Next verse'}
-                title={lang === 'hi' ? 'अगला श्लोक' : 'Next verse'}
+                aria-keyshortcuts="ArrowRight"
+                title={lang === 'hi' ? 'अगला श्लोक (→)' : 'Next verse (→)'}
                 onClick={() =>
                   navigateVerse((safeVerseIdx + 1) % activeCollection.verses.length)
                 }
