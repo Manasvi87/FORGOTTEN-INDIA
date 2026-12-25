@@ -1,0 +1,22 @@
+# Rituals of Haryana
+Category: rituals
+Region: Haryana
+Also known as: Haryanvi Reeti-Riwaj, Deswali Rasmein, Gramin Sanskar
+
+## Overview
+Haryana's rituals are grounded in a resilient agrarian society where village solidarity (*bhaichara*), kinship ties, and reverence for the land and water shape everyday spiritual life. Rooted in the ancient Kurukshetra cultural belt, Haryanvi customs unite Vedic household observances with earthy folk worship across Jat, Ahir, Gujjar, Rajput, Ror, and Mewati Meo communities. Rather than remaining confined to distant temples, sacredness enters village courtyards, *chaupals* (community meeting halls), and cattle sheds through seasonal songs, maternal gift exchanges, and vows to regional guardian saints.
+
+## Birth, Naming, and Coming-of-Age Rites
+Childbirth in Haryana is greeted with communal warmth and protective rites centered on the home. On the sixth day after delivery, families observe *Chhathi*, bathing mother and newborn, dressing the infant in yellow, and distributing *kheer*, *gulgule* (sweet fried dumplings), or *panjiri* while women sing traditional *sohar* and folk blessings. While *Chhathi* historically focused on male heirs, contemporary households and local social campaigns increasingly celebrate the birth of daughters with equal festivity. Later, *Kuan Poojan* marks the mother's return to public life: balancing a decorated clay pitcher (*matka*) on her head and accompanied by singing women, she visits the village well or water source to offer prayers for the child's longevity and prosperity. *Namkaran* and *Mundan* at ancestral shrines complete childhood's early milestones.
+
+## Marriage Customs and Wedding Rituals
+Haryanvi weddings are robust, kin-centered celebrations built around reciprocal family honor. Days before the ceremony, the bride and groom undergo *Ban Baithna*, remaining at home while married women apply purifying *haldi* and mustard-oil *ubtan*. One of the state's most cherished customs is **Bhaat** (also called *Mayra*): the mother visits her natal brothers (*Bhaat Nyotna*) with jaggery and sweets to invite them, and the maternal uncles (*mama*) arrive in procession bearing *peharwan* (complete sets of clothing for the extended household), ornaments, and cash. During *Ghudchadi*, the groom mounts a decorated mare while his sister holds the reins for auspicious blessings and gifts, and *Ghara Pooja* consecrates painted clay pots of sacred water before the *Baraat* departs for Vedic *Pheras* and *Vidai*.
+
+## Household, Temple, and Seasonal Rituals
+Haryana's ritual calendar moves tightly with monsoon rains and *rabi* and *kharif* harvests. During autumn *Navratri*, women and young girls sculpt **Sanjhi**—stylized clay and cow-dung relief images of the Mother Goddess decorated with natural pigments, mica, and flowers—onto household walls, lighting earthen lamps each evening before immersing the mural on Dussehra. In the monsoon month of *Sawan*, *Teej* brings rope swings (*peengh*) hung from neem and banyan trees, while brothers send *Kothli* baskets of *ghevar* and apparel to married sisters. Equally distinctive is the worship of **Guga Pir** (Jahir Veer), a revered snake-deity and folk saint honored on *Guga Navami* in *Bhadrapada*; devotees carry tall bamboo *chhadis* draped in peacock feathers and cloth streamers to *madhi* shrines, offering milk and *seviyan* amid *dhol* rhythms and hypnotic *Gugga* dances. In Mewat, Meo communities express seasonal joy through *Ratvai* songs and dances, while *Holi Ka Danda* and martial *Dhamal* dances celebrate the winter wheat harvest.
+
+## Funeral and Ancestral Rites
+Death customs in rural Haryana emphasize collective support and dignified closure. Following cremation (*Antim Sanskar*) and the immersion of ashes (*Asthi Visarjan*) in sacred waters such as the Ganga at Haridwar or Garhmukteshwar, bereaved households receive neighbors and clan elders in the courtyard. Mourning culminates on the thirteenth day with **Tehravin**, when a sacred *havan* and Vedic prayers are performed for the departed soul's peace, followed by charitable offerings and a communal meal (*mrityu bhoj* or *brahman bhojan*). Ancestors (*Pitras*) are further remembered annually during *Pitru Paksha* through water libations and modest food offerings.
+
+## Related Pages
+See also: Festivals of Haryana, Traditional Clothing of Haryana, Food of Haryana, Rituals of Delhi, Rituals of Punjab

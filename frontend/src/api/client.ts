@@ -497,11 +497,40 @@ export interface DebateThreadDto extends DebateThread {
   userVote?: string | null;
 }
 
+export interface RegionalTraditionSection {
+  heading: string;
+  body: string;
+}
+
+export interface RegionalTraditionDto {
+  id: string;
+  domain: 'rituals' | 'food' | 'clothing' | 'overview';
+  region: string;
+  title: string;
+  alsoKnown: string;
+  overview: string;
+  sections: RegionalTraditionSection[];
+  relatedPages: string;
+  sourceFile: string;
+}
+
+export interface DidYouKnowFactDto {
+  id: string;
+  title: string;
+  category: string;
+  region: string;
+  fact: string;
+  detail: string;
+  source: string;
+}
+
 export interface ArchiveSearchResponse {
   query: string;
   engine: string;
   count: number;
   traditions: TraditionEntry[];
+  regionalTraditions?: RegionalTraditionDto[];
+  didYouKnow?: DidYouKnowFactDto[];
   texts: TextCollection[];
   shlokas: ShlokaOfDay[];
   debates?: DebateThreadDto[];
@@ -518,6 +547,31 @@ export const archiveApi = {
     }
     return apiRequest<{ count: number; results: TraditionEntry[] }>(
       `/api/traditions/?${params.toString()}`,
+      { retryOnWake: true }
+    );
+  },
+
+  getRegionalTraditions(
+    lang: 'en' | 'hi',
+    domain?: string,
+    region?: string
+  ): Promise<{ count: number; results: RegionalTraditionDto[] }> {
+    const params = new URLSearchParams({ lang });
+    if (domain && domain !== 'all') {
+      params.set('domain', domain);
+    }
+    if (region && region !== 'All') {
+      params.set('region', region);
+    }
+    return apiRequest<{ count: number; results: RegionalTraditionDto[] }>(
+      `/api/regional-traditions/?${params.toString()}`,
+      { retryOnWake: true }
+    );
+  },
+
+  getDidYouKnow(lang: 'en' | 'hi'): Promise<{ count: number; results: DidYouKnowFactDto[] }> {
+    return apiRequest<{ count: number; results: DidYouKnowFactDto[] }>(
+      `/api/did-you-know/?lang=${lang}`,
       { retryOnWake: true }
     );
   },
@@ -699,11 +753,10 @@ export interface GuideChatTurn {
 export interface GuideAskResponse {
   question: string;
   answer: string;
-  mode: 'colab' | 'archive_fallback';
+  mode: 'groq' | 'gemini' | 'openrouter' | 'colab' | 'archive_fallback';
   intent?: string;
   confidence?: number | null;
   sources: string[];
-  colab_url?: string;
   fallback_reason?: string;
   tradition?: string;
   today?: string;
@@ -715,13 +768,6 @@ export interface GuideAskResponse {
   }>;
 }
 
-function formatColabSourceLabel(src: string): string {
-  const cleaned = src.replace(/\\/g, '/').trim();
-  if (!cleaned) return '';
-  const stem = (cleaned.split('/').pop() || '').replace(/\.md$/i, '');
-  return stem.replace(/_/g, ' ').replace(/\b\w/g, (ch) => ch.toUpperCase()).trim();
-}
-
 export const guideApi = {
   async ask(input: {
     question: string;
@@ -729,51 +775,10 @@ export const guideApi = {
     lang: 'en' | 'hi';
     visitor_language: string;
   }): Promise<GuideAskResponse> {
-    const res = await apiRequest<GuideAskResponse>('/api/guide/ask/', {
+    return apiRequest<GuideAskResponse>('/api/guide/ask/', {
       method: 'POST',
       body: input,
       retryOnWake: true,
     });
-    if (res.mode === 'archive_fallback' && res.colab_url) {
-      const controller = new AbortController();
-      const timer = window.setTimeout(() => controller.abort(), 32000);
-      try {
-        const directResp = await fetch(`${res.colab_url.replace(/\/+$/, '')}/chat`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-          body: JSON.stringify(input),
-          signal: controller.signal,
-        });
-        if (directResp.ok) {
-          const directJson = (await directResp.json()) as {
-            answer?: string;
-            sources?: string[];
-            intent?: string;
-            confidence?: number | null;
-          };
-          if (directJson.answer && directJson.answer.trim()) {
-            const labels = Array.from(
-              new Set((directJson.sources || []).map((s) => formatColabSourceLabel(String(s))).filter(Boolean))
-            );
-            return {
-              question: input.question,
-              answer: directJson.answer.trim(),
-              mode: 'colab',
-              intent: directJson.intent || '',
-              confidence: directJson.confidence ?? null,
-              sources: labels,
-              tradition: '',
-              today: '',
-              claims: [],
-            };
-          }
-        }
-      } catch {
-        // Ignore direct CORS/timeout error and preserve Render archive fallback
-      } finally {
-        window.clearTimeout(timer);
-      }
-    }
-    return res;
   },
 };

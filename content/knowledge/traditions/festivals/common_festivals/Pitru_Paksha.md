@@ -1,0 +1,20 @@
+# Pitru Paksha
+Category: common_festivals
+Region: All India
+Also known as: Pitri Paksha, Sorah Shraddha, Mahalaya Paksha, Kanagat
+Last updated: December 2026
+
+## Overview
+Pitru Paksha is a sacred sixteen-lunar-day fortnight dedicated to remembering, honoring, and nourishing departed ancestors (*Pitrs*). Observed annually in September or October during the waning dark fortnight (*Krishna Paksha*) preceding Sharad Navratri, it falls in *Ashwin* under North India's *Purnimanta* calendar and in *Bhadrapada* under South and West India's *Amanta* calendar, concluding on *Mahalaya Amavasya*. Because the period focuses on ancestral gratitude and funeral rites rather than celebration, families traditionally postpone weddings, housewarmings, and major purchases while offering prayers for the peace of three preceding generations.
+
+## Origins and Legends
+Two enduring epic legends anchor the observance of Pitru Paksha. In the *Mahabharata*, the generous warrior Karna died on the Kurukshetra battlefield and ascended to heaven, where he was offered only gold and jewels instead of food. When Karna questioned Indra, he learned that although he had donated immense wealth throughout his life, he had never offered food in his ancestors' memory. Permitted to return to Earth for sixteen days to feed the needy and perform *Pind Daan*, Karna's fortnight became known as Pitru Paksha. A complementary *Ramayana* legend explains why Gaya in Bihar is Hinduism's supreme ancestral pilgrimage site. While Rama and Lakshmana went to gather supplies for King Dasharatha's *Shraddha*, the auspicious hour (*muhurta*) slipped away, and Dasharatha's spirit urged Sita to offer rice balls made from sand (*balu ka pinda*) along the Falgu River. When Rama doubted her hurried rite, four of her five witnesses—the Falgu River, a cow, a priest, and a crow—lied out of fear or greed, while only the banyan tree (*Akshaya Vata*) spoke the truth. Sita blessed the immortal banyan and cursed the others, explaining why the Falgu flows beneath dry sand and why crows depend on scattered scraps.
+
+## Rituals and Traditions
+Families perform *Shraddha* on the specific lunar day (*tithi*) matching an ancestor's passing, alongside *Bharani Shraddha* (ruled by Yama), *Matamaha Shraddha* honoring maternal grandfathers through a daughter's son (*dauhita*), and collective rites on *Sarva Pitru Amavasya* for forgotten or unknown dates. Priests guide *Tarpan*—water libations poured with black sesame seeds (*til*), barley, and *kusa* grass—and *Pind Daan* using cooked rice or barley balls (*pindas*). Households prepare pure *sattvik* meals without onion or garlic featuring dishes their elders loved, setting aside *Pancha Bali* portions for cows, dogs, ants, deities, and crows (*Kaka Bali*). Across Indian families, this brings a vivid, fondly recounted scene: elders and professionals alike standing on sunlit balconies or terraces holding banana leaves, calling out to coax crows downward, anxious that untouched food signals ancestral dissatisfaction—an everyday hurdle in modern high-rise cities with dwindling green cover.
+
+## Regional Variations Across India
+While pilgrims from North and Central India travel in vast numbers to the ghats of Gaya, Varanasi, Prayagraj, and Haridwar for liberation-giving *Pind Daan*, eastern India experiences the fortnight's close as a cultural turning point. In West Bengal, Assam, and Tripura, the pre-dawn hours of *Mahalaya* see millions tune into Birendra Krishna Bhadra's iconic *Mahishasura Mardini* broadcast, marking the transition from *Pitru Paksha* to *Devi Paksha* and the arrival of Durga Puja. In Andhra Pradesh and Telangana, *Mahalaya Amavasya* inaugurates the floral festival of *Bathukamma*. Across Tamil Nadu, Karnataka, and Kerala, *Mahalaya Paksham* centers on *til-tarpan* performed along riverbanks, temple tanks, and seashores like Rameswaram, while households in Maharashtra and Gujarat host traditional *pitru bhojan* meals featuring *kheer* and *vada* alongside charitable giving.
+
+## Related Pages
+See also: Sharad Navratri, Ganga Dussehra, Kartik Purnima, Sharad Purnima

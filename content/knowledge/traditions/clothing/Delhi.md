@@ -1,0 +1,26 @@
+# Traditional Clothing of Delhi
+Category: clothing
+Region: Delhi
+Also known as: Dilli ka Pehnawa, Shahjahanabadi Libas, Indo-Islamic Court Attire
+Last updated: December 2026
+
+## Overview
+Delhi's traditional clothing mirrors its centuries-long role as an imperial capital where Central Asian, Persian, Rajput, and rural agrarian North Indian aesthetics converged. Experiencing scorching summers, monsoon humidity, and crisp winters, the region developed layered wardrobes ranging from breathable handspun cottons in outer Jat and Gujjar villages to opulent silk and velvet court ensembles in historic Shahjahanabad (Old Delhi). Today, the city remains both a living repository of Mughal-era tailoring and India's premier marketplace for bridal trousseaus, *zardozi* needlework, and indie handloom revival.
+
+## Women's Traditional Attire
+In historic Old Delhi, women's formal dress evolved from Indo-Islamic court styles that shifted North Indian fashion from unstitched drapes toward tailored silhouettes. Aristocratic ensembles included the *peshwaz*—a flowing, high-waisted gown tied at the front—and the dramatic *farshi pajama*, whose fitted upper legs flared into floor-sweeping hems paired with a finely bordered *dupatta*. For festive and bridal occasions, *lehenga-choli* sets and *anarkali* suits heavily embellished with metallic embroidery became signature Delhi attire. Outside the walled city, women in Delhi's historic rural belt—spanning Mehrauli, Najafgarh, and Jat and Gujjar settlements such as Shahpur Jat—traditionally wore the *daman* (a vibrant, ankle-length flared skirt with contrasting hemline borders), a short waist-length *kurti*, and a sheer *odhni* or *chunder* draped over the head before elders.
+
+## Men's Traditional Attire
+Before the Delhi Sultanate and Mughal courts popularized stitched garments, unstitched drapes dominated; Mughal tailoring introduced the side-tied *jama* coat, the flowing *chogha* robe, and the diagonally overlapping *angarkha* fastened with *doris* (cloth cords). Over time, these courtly robes evolved into the structured *achkan* and *sherwani* paired with tapered *churidar* trousers, which remain the gold standard for Delhi grooms. In everyday rural and neighborhood life across old *mohallas* and outer villages, men favored crisp white cotton *kurta-dhoti* or *kurta-pajama* ensembles, adding a sleeveless *sadri* or *bandi* jacket and a woollen shawl during foggy January mornings.
+
+## Headgear, Jewellery, and Handloom Textiles
+While Delhi itself does not hold state-specific Geographical Indication textile tags, Old Delhi's Chandni Chowk and Kinari Bazaar have served for centuries as North India's foremost hub for ornamentation and skilled *karigars* (artisans). Master workshops specialize in *zardozi*—raised metallic embroidery using *kalabattu* (gold- or silver-wrapped thread), coiled *dabka* wires, and flat *badla*—alongside *gota patti* ribbon appliqué and fine *jamdani* muslin traditions nurtured under Mughal patronage. Traditional headwear ranges from the rural *pagri* or *khandwa* turban symbolizing *maan-samman* (honor) to embroidered velvet *topis* and bridal *maang tikkas*, *passas*, and *kundan* necklaces. Leather *juttis* adorned with metallic thread complete both courtly and village outfits.
+
+## Wedding and Bridal Attire
+Delhi brides traditionally wear heavily embellished crimson, maroon, or antique-gold *lehenga-choli* ensembles crafted from raw silk, tissue, or velvet and enriched with Mughal-heritage *zardozi*, *dabka*, and *gota patti* needlework. Delhi brides pair these bridal garments with heirloom *kundan* and *meenakari* chokers, layered *haar* necklaces, *jhumkas*, and red-and-ivory bangles. Delhi brides frame their faces with a central *maang tikka* or a fan-shaped *passa* (*jhoomar*) pinned beneath a sheer embroidered *dupatta* veil draped over the head. Delhi brides from historic Old Delhi courtly and rural communities also draw on regal *peshwaz* gowns, *farshi* silhouettes, or vibrant *daman* skirts with bordered *odhnis* for pre-wedding and heritage rituals. Delhi brides are accompanied by grooms dressed in structured ivory, champagne, or jewel-toned *sherwanis* over *churidars*, finished with a *doshala* stole, a tied *pagri* or *safa*, and a floral or beaded *sehra* veil.
+
+## Contemporary Usage
+Contemporary Delhi clothing bridges historic craft alleys and modern urban design. Every wedding season, shoppers pack Chandni Chowk's narrow lanes for bridal *lehengas*, *sherwanis*, and *kinari* trims, even as textile enthusiasts frequently note the growing tension between hand-crafted *karkhana* *zardozi* and cheaper machine-imitated work. Meanwhile, former agrarian villages like Shahpur Jat and Hauz Khas have transformed into bohemian fashion districts where independent designers pair handwoven khadi, block prints, and heirloom embroidery with contemporary cuts. Everyday wear across the capital favors versatile cotton *kurtas*, *salwar* suits, and Western attire, while institutions like Dilli Haat, the National Crafts Museum, and seasonal heritage festivals keep regional Indian weaves visible in daily civic life.
+
+## Related Pages
+See also: Festivals of Delhi, Food of Delhi, Rituals of Delhi, Traditional Clothing of Haryana, Traditional Clothing of Uttar Pradesh

@@ -1,0 +1,22 @@
+# Food of Himachal Pradesh
+Category: food
+Region: Himachal Pradesh
+Also known as: Pahadi Khana, Himachali Dham Cuisine, Kangri-Mandyali Rasoi
+
+## Overview
+Stretching from the fertile Kangra valley and Shivalik foothills to snowbound valleys in Kullu, Kinnaur, and the cold desert of Lahaul-Spiti, Himachal Pradesh possesses a deeply varied mountain cuisine shaped by steep terraced agriculture and long winters. Staples include rice, maize, wheat, buckwheat (*kuttu*), barley, and prized hill kidney beans (*pahadi rajma*), while abundant pastoral dairy supplies thick yogurt, buttermilk, and *desi ghee*. The spice profile is warm, earthy, and gently tangy—leaning on *hing* (asafoetida), black cardamom, cloves, cinnamon, coriander, fennel, dry ginger, and souring agents like *anardana* (dried pomegranate seeds) and tamarind—designed to warm the body and aid digestion at high altitudes.
+
+## Staple Everyday Meals
+Everyday home cooking in lower and mid-hill districts like Kangra, Hamirpur, and Bilaspur centers on boiled rice, wheat or maize *chapatis*, and slow-cooked *dals* tempered with mustard oil, garlic, and cumin. In Sirmaur and Shimla hills, thin sweet wheat crepes called *patande* are griddled for breakfast, while upper valleys of Kullu, Shimla, and Mandi turn to *siddu*—a yeast-fermented steamed wheat bun stuffed with spiced walnuts, poppy seeds (*khus khus*), peanuts, or *urad dal*, torn apart hot and drenched in melted *desi ghee* with green coriander chutney. During the monsoon, households gather broad *arbi* (colocasia) leaves, coat them with spiced gram-flour paste, steam, and pan-fry them into savory *patrode* spirals, while high-altitude Lahaul-Spiti kitchens rely on hearty buckwheat and barley *thukpa* soups.
+
+## Signature Dishes and Regional Specialties
+Himachali cuisine shines brightest in its distinct valley specialties that rarely appear on generic tourist menus. Across Kangra and Chamba, *madra* is the reigning masterpiece—chickpeas (*chana madra*) or local red kidney beans (*rajma madra*) slow-cooked in a velvety, spiced yogurt gravy rich with ghee, black cardamom, and raisins. Chamba also claims two celebrated classics: *tudkiya bhath*, an aromatic one-pot pulao of rice, brown *masoor* lentils, potatoes, yogurt, and warm whole spices finished with lime juice; and *chha gosht*, tender lamb simmered in a tangy yogurt-and-besan gravy infused with *hing* and cardamom. Mandi is famed for *sepu badi*, crisp fried *urad dal* dumplings simmered in a lush spinach-and-yogurt curry, while the Beas valley celebrates crisp pan-fried *Kullu trout* lightly seasoned with mountain herbs.
+
+## Festive and Ritual Foods
+No cultural occasion in Himachal is complete without *dham*, the sacred multi-course vegetarian feast cooked for weddings, temple fairs, and community gatherings. Prepared strictly by hereditary Brahmin chefs called *botis* in massive bronze vessels (*charalis*) over wood fires, *dham* is served to guests seated in rows on the floor on stitched leaf plates (*pattals*). Its precise sequence varies fiercely by district—*Kangri dham*, *Mandyali dham*, *Chambyali dham*, and *Kullu dham* each guard their own order of lentils, *madra*, and sweet-and-sour *khatta* made with tamarind, pumpkin, or black chickpeas—always culminating in *mittha*, saffron-kissed sweet rice studded with raisins and dry fruits. Alongside *dham*, deep-fried *urad*-stuffed *babru* breads mark festivals like Holi, while Lahaul-Spiti families prepare buckwheat *aktori* pancakes for harvests and local celebrations.
+
+## Cooking Techniques and Beverages
+Slow wood-fired simmering in heavy brass and bronze pots defines festive *pahadi* cookery, preserving delicate yogurt emulsions without curdling, while winter fermentation sustains leavened breads like *siddu* and traditional beverages. In Kullu, Kinnaur, and Lahaul-Spiti, households brew *lugri* (or *chhang*), a mildly alcoholic, milky-white drink fermented from rice or barley that anchors winter warmth, weddings, and community rituals, alongside salted yak-butter tea (*thang*) in high-altitude valleys. Lower hill districts also ferment cooling summer drinks from rhododendron (*buransh*) blossoms and wild berries, balancing mountain labor with seasonal refreshment.
+
+## Related Pages
+See also: Festivals of Himachal Pradesh, Rituals of Himachal Pradesh, Traditional Clothing of Himachal Pradesh, Food of Jammu and Kashmir, Food of Punjab

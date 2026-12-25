@@ -1,0 +1,26 @@
+# Traditional Clothing of Uttar Pradesh
+Category: clothing
+Region: Uttar Pradesh
+Also known as: Banarasi Saree, Chikankari, Sherwani, Farshi Pajama, Gharara, Dhoti-Kurta
+Last updated: December 2026
+
+## Overview
+Spanning the fertile Gangetic plain from western Braj and Rohilkhand through central Awadh to eastern Purvanchal, Uttar Pradesh holds one of South Asia's most influential textile and sartorial traditions. Shaped by hot summers, mild winters, ancient Vedic-agrarian roots, and the refined patronage of the Mughal and Nawabi courts of Lucknow and Agra, the state's clothing bridges everyday rustic simplicity and courtly opulence. Its famed weaving and embroidery clusters supply ceremonial wardrobes across the entire Indian subcontinent.
+
+## Women's Traditional Attire
+Women's traditional attire reflects both village practicality and courtly grace. Across Purvanchal, Awadh, and urban centers, the saree—draped predominantly in the *nivi* style—is the cornerstone of traditional dress, epitomized by the opulent *Banarasi* silk saree woven in Varanasi and nearby *Mubarakpur*. In Lucknow and Awadh, aristocratic court culture fostered bifurcated ensembles: the *gharara* (wide trousers joined and gathered at the knee with decorative *gota* bands), the *sharara* (flaring continuously from the waist), and the floor-sweeping *farshi pajama*, worn with a *kurti* and embroidered *dupatta*. Meanwhile, in the Braj cultural belt of Mathura and Vrindavan, festive folk wear retains vibrant pleated *ghagras*, *cholis*, and colorful *odhanis*, while rural women across the state rely on breathable handloom cotton sarees for daily labor.
+
+## Men's Traditional Attire
+Menswear in Uttar Pradesh ranges from crisp rural cottons to regal formalwear. In villages and small towns, men traditionally wear a crisp white *dhoti* or *lungi* paired with a breathable cotton *kurta* or *baniyan*, almost always accompanied by a versatile checked or bordered cotton *gamchha* (or *angocha*) draped over the shoulder or knotted around the head against the summer heat. In Lucknow, the fine cotton *Lucknowi kurta* embroidered with *chikankari* and paired with *pyjama* or *churidar* is a timeless staple. For weddings and formal ceremonies, men wear the *sherwani* or *achkan*—long, structured, high-collared coats fashioned from brocade or raw silk and popularized in the courts of Awadh.
+
+## Headgear, Jewellery, and Textiles
+Traditional headwear includes the *pagri* or *safa* tied by grooms and village elders, the embroidered *Lucknowi topi* or *duppalli* cap, and the ceremonial *sehra* veil worn at weddings. Women pair their silk drapes with gold *jhumkas*, *maang tikka*, *kundan* chokers, *nath*, and Varanasi's GI-tagged *Gulabi Meenakari* (delicate pink enamelware on silver and gold). Uttar Pradesh boasts an extraordinary roster of GI-tagged textile crafts: *Banaras Brocades and Sarees*—including extra-weft *kadwa* brocades and satin-weave *Tanchoi* rich with *kalga* paisleys and *zari* work; *Lucknow Chikan Craft* (*Chikankari*), celebrated for delicate white-on-white shadow-work stitches such as *bakhiya*, *murri*, and *phanda*; and *Lucknow Zardozi*, heavy metallic embroidery using gold-silver *kalabattun* wire, *sitara* sequins, and pearls, alongside historic hand-knotted carpets of the Bhadohi-Mirzapur belt.
+
+## Wedding and Bridal Attire
+Uttar Pradesh brides traditionally wear opulent *Banarasi* silk sarees woven in Varanasi with heavy *kadhwa* gold and silver *zari* brocade, or *zardozi*-embroidered *lehengas* and Awadhi *ghararas* in deep vermilion, crimson, or maroon. Uttar Pradesh brides layer their bridal silks with *kundan*, *polki*, and gold ornaments including *jadau* chokers, *jhumkas*, a delicate *nath* nose ring, *bajubandh* armlets, and vibrant *chooda* or glass bangles, often accented with Varanasi *Gulabi Meenakari* enamelwork. Uttar Pradesh brides frame their faces with a gold or *kundan* *maang tikka* and *matha patti* resting along the hair parting. Uttar Pradesh brides draw a sheer *zari*-bordered *dupatta* or *odhani* veil over their heads as they perform sacred wedding rituals. Uttar Pradesh brides are matched by grooms wearing tailored Awadhi *sherwanis* or *achkans* in brocade or raw silk with *churidar* trousers, draped with an embroidered *doshala* stole and crowned with a hand-tied *pagri* or *safa* turban, jeweled *kalgi*, and ceremonial *sehra* veil.
+
+## Contemporary Usage
+Today, Western wear and modern *kurta* sets dominate daily life in cities like Lucknow, Noida, Kanpur, and Varanasi, while rural elders still favor the *dhoti-kurta* and *gamchha*. Simultaneously, *Chikankari* tunics and pastel *shararas* remain ubiquitous summer and festive staples across India, and *Banarasi* sarees and *zardozi* *sherwanis* continue as indispensable benchmarks of South Asian bridal couture, sustaining tens of thousands of weavers and artisans.
+
+## Related Pages
+See also: Traditional Clothing of Bihar, Food of Uttar Pradesh, Rituals of Uttar Pradesh, Holi, Dev Deepawali

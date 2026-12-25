@@ -1,0 +1,22 @@
+# Food of Maharashtra
+Category: food
+Region: Maharashtra
+Also known as: Marathi Jevaan, Desh-Konkan-Vidarbha Cuisine, Varhadi-Kolhapuri-Malvani Rasoi
+
+## Overview
+Spanning the Arabian Sea coast, the rugged Sahyadri mountains, and the vast Deccan plateau, Maharashtra encompasses five distinct culinary zones—**Konkan** (including Malvan), **Desh** (western plateau around Pune, Satara, and Kolhapur), **Khandesh**, **Marathwada**, and **Vidarbha** (including Varhad). Each landscape dictates its own staples: rice, fresh coconut, and kokum flourish along the humid Konkan belt, whereas dry plateau districts cultivate sorghum (*jowar*), pearl millet (*bajra*), groundnuts, sesame, and pigeon peas (*tuvar*). Spice profiles shift accordingly from delicate *goda masala* scented with stone flower (*dagad phool*) and coriander in Desh kitchens to fierce *kala masala* and dry-coconut-chili blends in Vidarbha, Khandesh, and Kolhapur, creating a cuisine that ranges effortlessly from ascetic simplicity to explosive heat.
+
+## Staple Everyday Meals
+Everyday home dining in the Desh heartland centers on comforting *varan-bhaat*—mild *tuvar dal* ladled over steamed rice with *desi ghee* and lime—alongside *poli-bhaji* (wheat flatbreads with dry seasonal vegetables), *pithla-bhakri* (savory gram-flour porridge paired with hand-patted *jowar* or *bajra* flatbread), and multi-grain *thalipeeth* crisped on iron griddles. Meals are anchored by *bharli vangi* (baby brinjals stuffed with roasted peanut, sesame, and coconut masala), tangy *amtis*, and fiery mortar-crushed *thecha* of green chilies and garlic. Along the Konkan coast, daily breakfasts and suppers swap millet *bhakris* for lacy rice-flour *ghavane* and fermented *amboli* crepes eaten with coconut fish curries and *kothimbir vadi*.
+
+## Signature Dishes and Regional Specialties
+Beyond Mumbai's ubiquitous *vada pav* and Pune's *misal pav*, Maharashtra's regional cuisines showcase striking local specialties. Kolhapur is renowned for its dual mutton broths: blazing red, spice-laden *tambda rassa* balanced by soothing, aromatic white *pandhra rassa* enriched with coconut milk and yogurt. South on the Malvan coast, *kombdi vade* pairs spicy country chicken curry with puffed, fluted multigrain puris, alongside kokum-brightened pomfret and *surmai* curries. Eastern Vidarbha's Nagpur preserves the legendary *Saoji* mutton of the Halba Koshti weaving community—intensely pungent with dry-roasted black pepper, star anise, and stone flower—as well as morning *tarri poha* drowned in fiery chickpea gravy, crisp coriander-stuffed *sambar wadi*, and *patwadi rassa* (steamed gram-flour squares floating in spicy broth). Northern Khandesh contributes smoky coal-roasted *vangyache bharit* eggplant mash and *shev bhaji*, where crisp *sev* crowns a fierce, oil-rich curry.
+
+## Festive and Ritual Foods
+Ritual life across Maharashtra is inseparable from sacred seasonal sweets. *Ganesh Chaturthi* centers on *ukadiche modak*—hand-pleated steamed rice-flour dumplings filled with fresh coconut, jaggery, cardamom, and nutmeg, served warm with *ghee*. *Holi* and the spring New Year *Gudi Padwa* revolve around *puran poli*, thin wheat flatbreads stuffed with sweet *chana dal* and jaggery paste and paired ingeniously with *katachi amti*, a spicy-tangy broth brewed from the leftover lentil water. *Nag Panchami* and monsoon feasts feature steamed colocasia-leaf rolls (*alu vadi*), *Makar Sankranti* exchanges sesame-jaggery *tilgul* to encourage sweet speech, and *Diwali* *faral* platters glow with crisp *karanji* crescents and fermented rice-and-jaggery *anarse*.
+
+## Cooking Techniques and Beverages
+Traditional Maharashtrian kitchens prize annual summer spice-pounding—sun-drying and dry-roasting dozens of spices for bespoke *goda* and *kala masalas*—alongside patting gluten-free *bhakris* by hand over cast-iron *tavas* and slow-steaming dumplings in banana-leaf-lined vessels. Cooling regional beverages counterbalance spicy plateau and coastal heat: Malvan's jewel-pink *solkadhi* infuses fresh coconut milk with tangy kokum, garlic, and coriander; wedding feasts serve salted, cumin-and-ginger-spiced *mattha* buttermilk; and central Maharashtra blends *shrikhand* with buttermilk, saffron, and nutmeg into velvety, chilled *piyush*.
+
+## Related Pages
+See also: Festivals of Maharashtra, Rituals of Maharashtra, Traditional Clothing of Maharashtra, Food of Goa, Food of Gujarat

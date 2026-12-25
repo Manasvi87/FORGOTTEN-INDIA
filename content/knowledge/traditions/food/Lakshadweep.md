@@ -1,0 +1,22 @@
+# Food of Lakshadweep
+Category: food
+Region: Lakshadweep
+Also known as: Dweep Cuisine, Minicoy Mahl Cuisine, Island Malabar-Tuna Fare
+
+## Overview
+Comprising thirty-six coral islands and atolls scattered across the Arabian Sea, Lakshadweep possesses an intimate maritime cuisine shaped by porous coral sands, scarce arable land, towering coconut groves, and bountiful deep-sea fisheries. Because coconut palms and the surrounding ocean supply virtually every local ingredient, island cooking shares deep historical affinities with coastal Kerala's Mappila traditions while its southernmost atoll, Minicoy (*Maliku*), reflects centuries of cultural exchange with the Maldives (*Dhivehi* heritage) and Arabic sea trade. Skipjack tuna (*kandumas*), steamed rice, and coconut—used freshly grated, pressed into *kaashi kiru* (coconut milk), or rendered into oil—anchor nearly every meal, brightened by curry leaves, shallots, turmeric, black pepper, cloves, cardamom, and crisp green chilies.
+
+## Staple Everyday Meals
+Everyday dining across Kavaratti, Andrott, Agatti, and Kalpeni revolves around freshly landed tuna and coconut-enriched accompaniments. Morning and midday plates pair steamed rice or soft, thin rice-flour *pathiri* flatbreads with *mas riha*, a fragrant curry of tuna chunks gently simmered in creamy coconut milk, turmeric, and curry leaves, alongside *tuna thoran*—flaked fish dry-sautéed with freshly grated coconut, shallots, and crushed chilies. Equally ubiquitous is *maas podichathu*, prepared from *maas* (skipjack tuna boiled, wood-smoked, and sun-dried into hard preservation blocks) that is finely pounded or shredded and tossed with raw grated coconut, garlic, shallots, and red chili into a savory dry condiment spooned over hot rice. On Minicoy Island, Mahl-speaking households begin mornings with *mas huni*, a zesty salad of smoked tuna, coconut, lime juice, and chili scooped up with thin wheat *roshi* flatbreads.
+
+## Signature Dishes and Regional Specialties
+Lakshadweep's most celebrated signature dish is *mus kavaab*, a deeply flavorful preparation of boneless tuna marinated in a fragrant paste of grated coconut, turmeric, coriander, cloves, and cardamom before simmering in a rich onion-and-tomato gravy finished with crisp fried curry leaves. Another cherished island specialty is *kilanji* (*kilanzhi*), a delicate, lacy crepe crafted purely from soaked rice and beaten eggs without any wheat flour; uniquely versatile, it is served both with savory fish curries and as a sweet dish drizzled with jaggery-sweetened coconut milk and ripe bananas. Minicoy kitchens also fry *gulha*—bite-sized crisp dough spheres stuffed with spiced smoked tuna and coconut—and pair flaky layered *farata* (*parotta*) with *rihaakuru*, a concentrated, umami-rich reduced tuna broth paste. On Kavaratti, spiced fish or meat *Kavaratti biryani* scented with whole Malabar spices remains a local favorite.
+
+## Festive and Ritual Foods
+Islamic festivals such as Eid-ul-Fitr, Eid-ul-Adha, Milad-un-Nabi, and island weddings turn communal kitchens into centers of generous hospitality. Celebratory tables showcase layered *adukku pathiri* (stacked rice pancakes interspersed with spiced coconut-tuna or chicken fillings), platters of *mus kavaab*, and *kilanji* served to visiting relatives and neighbors. Festive sweets draw upon coconut, rice, and palm jaggery: *kinnathappam*, a velvety steamed rice-and-coconut-milk cake perfumed with cardamom; golden fried *bondi* coconut-and-banana fritters; and warm bowls of *moong dal* or coconut *payasam* studded with roasted cashews and raisins.
+
+## Cooking Techniques and Beverages
+Island preservation centers on transforming seasonal tuna surpluses into *maas* through boiling, slow wood-smoking over coconut husks, and days of intense tropical sun-drying, allowing protein-rich fish to keep for months without refrigeration. Fresh coconut milk is hand-squeezed in two presses—thick first milk (*thalappal*) added at the end so curries stay silky without splitting. To counter equatorial humidity, islanders drink abundant fresh tender coconut water alongside *meera*, the sweet, unfermented sap tapped fresh from coconut palm inflorescences, and *kulukki sarbath*—an invigorating street cooler of lime juice, mint leaves, sugar syrup, basil seeds, and a slit green chili shaken briskly with chilled soda.
+
+## Related Pages
+See also: Festivals of Lakshadweep, Rituals of Lakshadweep, Traditional Clothing of Lakshadweep, Food of Kerala, Food of Andaman and Nicobar Islands

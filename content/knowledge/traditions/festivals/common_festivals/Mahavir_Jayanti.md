@@ -1,0 +1,20 @@
+# Mahavir Jayanti
+Category: common_festivals
+Region: Pan-Indian
+Also known as: Mahavira Janma Kalyanak, Vardhamana Jayanti, Veer Jayanti
+Last updated: December 2026
+
+## Overview
+Mahavir Jayanti is one of the most sacred annual observances in Jainism, commemorating the birth of Vardhamana Mahavira, the twenty-fourth and final Tirthankara of the present cosmic cycle. Falling on the thirteenth day of the waxing moon (*Chaitra Shukla Trayodashi*) in the Hindu and Jain lunar calendar—typically in March or April—it is a notified public holiday across India. Within Jain households and communities, the day is increasingly called *Mahavira Janma Kalyanak* rather than simply a birthday, reflecting the belief that a Tirthankara's birth is a cosmic event dedicated to universal spiritual welfare (*kalyan*). Marked by quiet introspection, temple worship, charity, and processions, the festival reaffirms the core Jain commitments to non-violence, truth, and inner restraint.
+
+## Origins and Sacred Narratives
+According to Jain scriptures, Vardhamana was born in 599 BCE in Kshatriyakund (also identified as Kundagrama, near Vaishali in present-day Bihar) to King Siddhartha and Queen Trishala of the Ikshvaku dynasty. Before his birth, Queen Trishala experienced a series of auspicious dreams—numbering fourteen in the Shvetambara canon and sixteen in the Digambara tradition—including visions of a white elephant, a lion, Goddess Lakshmi, and a blazing sun, which astrologers interpreted as heralding a great spiritual conqueror or universal ruler. Renouncing royal comfort at age thirty, Mahavira practiced twelve years of rigorous asceticism before attaining omniscience (*Kevala Jnana*). He spent the next three decades teaching the five great vows: *ahimsa* (non-violence), *satya* (truthfulness), *asteya* (non-stealing), *brahmacharya* (celibacy), and *aparigraha* (non-attachment).
+
+## Temple Rituals, Family Observances, and Ethics
+Unlike boisterous street festivals, Mahavir Jayanti centers on devotional simplicity and ethical action. At dawn, families visit local Jain temples (*derasars* or *basadis*) to witness or perform *abhishek*—the ceremonial bathing of Lord Mahavira's idol with scented water, milk, and saffron—alongside the *Snatra Puja*. In Shvetambara congregations, passages from the *Kalpa Sutra* recounting Queen Trishala's dreams are read aloud, and families participate in *jhulno* or *palna*, gently rocking a silver cradle holding an infant Mahavira icon to re-enact celestial celebrations on Mount Meru. Many devotees observe *samayik* (periods of meditative equanimity), attend *swadhyay* scriptural discourses, and prepare simple sattvic meals adhering strictly to Jain dietary rules that exclude root vegetables. Active compassion (*jiv daya*) is paramount: households donate generously to *gaushalas* (animal shelters), bird hospitals, and food distribution drives.
+
+## Regional Celebrations Across India
+Although observed nationwide, Mahavir Jayanti takes on distinct regional vibrancy in states with large Jain populations and historic pilgrimage centers (*tirthas*). In Bihar, pilgrims gather at Kundalpur and Pawapuri, revered respectively as Mahavira's traditional birthplace region and site of liberation. In Gujarat and Rajasthan, communities organize elaborate *rath yatras*—processions carrying Mahavira's idol in gilded chariots or silver palanquins accompanied by devotional *bhajans* and temple banners—while major shrines at Palitana on Mount Shatrunjaya and Dilwara see thousands of visitors. In Maharashtra, Madhya Pradesh, and Delhi, community trusts host blood-donation camps and free vegetarian feasts (*sadhu bhojan*). Across southern India, particularly in Karnataka at historic Digambara centers like Shravanabelagola and Moodabidri, devotees perform elaborate *panchamrita abhisheka*, chant Prakrit and Sanskrit hymns, and emphasize austere philosophical reflection.
+
+## Related Pages
+See also: Buddha Purnima, Diwali, Chaitra Navratri, Festivals of Gujarat, Festivals of Rajasthan

@@ -1,0 +1,23 @@
+# Rituals of Puducherry
+Category: rituals
+Region: Puducherry
+Also known as: Pondicherry Sampradayam, Franco-Tamil Customs, Masi Magam, Kallarai Thirunal
+Last updated: December 2026
+
+## Overview
+Comprising the coastal enclaves of Puducherry, Karaikal, Yanam, and Mahe—with its main town historically divided by a canal into the French *Ville Blanche* and Tamil *Ville Noire*—this Union Territory preserves an unusual Franco-Indian cultural synthesis. While its neoclassical churches, boulevard memorials, and legal traditions reflect three centuries of French presence, everyday household ceremonies remain deeply rooted in Tamil Hindu and Catholic customs, complemented by the quiet spiritual discipline of the Sri Aurobindo Ashram.
+
+## Birth, Naming, and Coming-of-Age Rites
+Across Puducherry's Tamil Hindu households, lifecycle rites mirror classic Coromandel traditions adapted to intimate family life. During the seventh or ninth month of pregnancy, women gather for *Valaikappu* and *Seemantham*, slipping glass bangles onto the expectant mother's wrists to bless maternal health. After childbirth, families conduct *Punyaha Vachanam* water purification before naming the newborn at *Namakaranam* according to lunar birth stars while gently rocking a silk cradle (*thaalattum*) to traditional lullabies. Childhood milestones include *Mundan* (first head-shaving) and *Karnavedha* (ear-piercing), frequently performed at ancestral *Kula Deivam* temples or Puducherry's revered Sri Manakula Vinayagar shrine, while girls' transition to womanhood is celebrated with *Manjal Neerattu* turmeric-bath blessings. Among Franco-Indian (*Renové*) and Tamil Catholic families, parish infant baptisms pair European godparent vows with South Indian hospitality and family feasts.
+
+## Marriage Customs and Wedding Rituals
+Weddings (*Kalyanam*) in Puducherry display both classical Tamil ceremonies and Indo-French Catholic elegance. Tamil Hindu families initiate alliances with *Nischayathartham* exchanges of betel leaves, coconuts, and *seer varisai* gift trays, erect the auspicious bamboo *Panda Kaal Muhurtham* pillar, and anoint the couple with turmeric during *Nalangu*. At dawn on the wedding day, elders sing blessing songs as the couple sways on a floral *Oonjal* swing before the groom ties the sacred *Thali* (*Thirumangalyam*) around the bride's neck. By contrast, Franco-Indian and Creole Catholic families celebrate weddings inside historic sanctuaries such as the *Church of Our Lady of the Angels* or the *Immaculate Conception Cathedral*. Brides in white gowns or silk sarees exchange vows during church Mass—some Tamil Catholic lineages also incorporating a cross-emblazoned *thali*—followed by receptions uniting French-Creole culinary specialties with South Indian dishes.
+
+## Household, Temple, and Seasonal Rituals
+Every morning in the Tamil Quarter (*Ville Noire*), women trace geometric rice-flour *kolams* across *thinnai* veranda thresholds before beginning household work. On the coastal calendar, *Masi Magam* (February–March) draws temple deities from across Puducherry and neighboring districts in grand processions to the Bay of Bengal for *Theerthavari*, a ceremonial sea-bath shared with thousands of devotees. In August, coastal fishers of Veerampattinam stage the 450-year-old Sri Sengazhuneer Amman Car Festival: women cook roadside offerings of sweet *pongal* and fish curry on clay stoves and carry *paal kudam* milk pots, while the Lieutenant Governor traditionally helps pull the wooden *ther*—honoring a French colonial pact thanking local fishermen for coastal defense. Nearby Villianur's fifteen-meter temple chariot procession, *Pongal* harvest pots, *Bastille Day* parades, theatrical *Mascarade* street costumes, and silent Sri Aurobindo Ashram *darshan* anniversaries complete the territory's vibrant rhythm.
+
+## Funeral and Ancestral Rites
+End-of-life customs highlight Puducherry's dual heritage. Tamil Hindu families observe cremation led by the chief mourner, immerse ashes in sacred waters, mark the sixteenth-day *Karumathi* purification and feast, and offer periodic *Thithi* libations for forebears. Meanwhile, Tamil Catholic and Franco-Indian families maintain deeply moving cemetery traditions at historic *Uppalam* and *Ariyankuppam* burial grounds. Every November 2 on *All Souls' Day* (*Kallarai Thirunal*), generations gather to repaint stone crosses, blanket graves in jasmine and marigolds, light rows of candles, attend Requiem Masses, and softly converse with departed elders as an annual reunion of living memory.
+
+## Related Pages
+See also: Festivals of Puducherry, Food of Puducherry, Traditional Clothing of Puducherry, Rituals of Tamil Nadu, Rituals of Kerala

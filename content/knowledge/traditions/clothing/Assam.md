@@ -1,0 +1,26 @@
+# Traditional Clothing of Assam
+Category: clothing
+Region: Assam
+Also known as: Mekhela Chador, Muga-Pat-Eri Silk Attire, Bodo Dokhona
+Last updated: December 2026
+
+## Overview
+Set along the fertile plains of the Brahmaputra and Barak rivers, the traditional clothing of Assam is defined by breathable elegance, vibrant indigenous weaves, and a rare silk heritage found nowhere else on earth. Assam's humid monsoon climate fostered unstitched, airy drapes crafted from cotton and its celebrated triad of wild and mulberry silks—golden *Muga*, lustrous white *Pat*, and warm, cruelty-free *Eri*. Centered in historic weaving hubs like Sualkuchi, often called the "Manchester of Assam," Assamese textiles also encompass rich tribal handlooms of the Bodo, Mishing, Karbi, and Tai-Ahom communities, several now protected by Geographical Indication (GI) tags.
+
+## Women's Traditional Attire
+The signature dress of Assamese women is the *mekhela chador*, an unstitched two-piece garment draped gracefully. The *mekhela* is a wide cylindrical cloth folded into neat front pleats and tucked firmly around the waist, while the *chador* (*sador*) is a long rectangular wrap tucked at the waist, drawn across the torso, and pinned over the left shoulder above a fitted blouse. For weddings and *Bihu* celebrations, women wear luminous white or cream *Pat* silk or naturally golden *Muga* silk—whose luster deepens with washing and was once reserved for Ahom royalty—woven with delicate floral *buti* or animal motifs. In ceremonial bridal dress, a third traditional wrap called the *riha* is worn beneath the *chador*. Among Assam's diverse communities, Bodo women wear the *dokhona* wrap-around dress featuring *agor* motifs like *hajw agor* with a *jwmgra* scarf; Mishing women weave *ege-gasor* sets; and Karbi women wear *pini* skirts with *vamkok* waistbands.
+
+## Men's Traditional Attire
+Classic Assamese menswear centers on the crisp white or cream *dhoti* (*suria*) paired with a cotton, *Pat*, or *Eri* silk *kurta* and a lightweight *seleng chador* draped across one or both shoulders. During *Rongali Bihu* folk dances, male performers tie the iconic white-and-red handwoven *gamosa* (*bihuwan*) tightly around their waist and forehead to allow vigorous movement. Across indigenous communities, Bodo men wear traditional wraps complemented by the *aronai*—a narrow, intricately patterned scarf symbolizing honor and hospitality—while cultural revivalists in Upper Assam showcase the distinctive black-and-red robes of Tai-Ahom heritage.
+
+## Headgear, Jewellery, and Handloom Textiles
+Assam's most recognizable emblem is the *japi*, a broad conical hat woven from split bamboo and dried *tokou* palm leaves. Plain *japis* shield farmers from sun and rain in paddy fields, whereas richly decorated *phulam japis* adorned with red, green, and gold cloth applique serve as symbols of respect and *Bihu* dance props. Equally revered is the rectangular *gamosa*—white cotton bordered in red floral motifs—offered to elders, guests, and deities as a token of honor. Assamese *goyna* gold-and-silver jewellery draws heavily from local flora and riverine life: the crescent-shaped *jonbiri* pendant, teardrop *dugdugi*, drum-shaped *dholbiri*, choker *golpata*, *keru* ear studs, and heavy open-ended *gamkharu* bangles. Assam leads the Northeast in textile GI tags: *Muga Silk of Assam* (2007, Assam's first GI-tagged product), *Assamese Gamosa* (December 2022), and 2024 GI registrations for *Bodo Dokhona*, *Bodo Aronai*, and *Assam Mishing Handloom Products*.
+
+## Wedding and Bridal Attire
+Assamese brides wear a handwoven *mekhela chador* crafted from naturally golden *Muga* silk or ivory *Pat* silk, patterned with gold or silver *zari* floral creepers and royal *kingkhap* motifs, often layered with a traditional *riha* gifted during *Joron*. Assamese brides adorn themselves in *Axomiya gohona* jewellery, including the crescent *jonbiri*, twin-bird *lokaparo*, teardrop *dugdugi*, flat *golpata* choker, *thuriya* or *keru* ear studs, and thick *gamkharu* cuffs alongside red glass bangles. Assamese brides drape a sheer *oroni* veil over their head and tuck fresh flower garlands into a neat bun, sometimes adding a delicate white *mukut* crown. Assamese brides also wear auspicious sandalwood *chandan* forehead designs and crimson *sindoor* to frame their bridal look. Assamese brides are accompanied by grooms dressed in crisp cream or white *Pat* silk *kurtas* and *dhotis*, finished with a *seleng chador*, a ceremonial *gamosa*, and a *paguri* turban.
+
+## Contemporary Usage
+Across Guwahati, Jorhat, Tezpur, and Dibrugarh, the *mekhela chador* and *dokhona* remain living everyday formal wear for teachers, professionals, and elders, not just festival attire. Younger men frequently pair modern trousers with *gamosa*-inspired shirts or tailored *Muga* and *Eri* waistcoats during *Bihu* and weddings, while online discussions among Assamese youth increasingly champion authentic Sualkuchi handlooms and tribal weaves over cheap power-loom replicas.
+
+## Related Pages
+See also: Festivals of Assam, Food of Assam, Rituals of Assam, Traditional Clothing of Arunachal Pradesh, Traditional Clothing of Meghalaya

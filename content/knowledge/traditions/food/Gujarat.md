@@ -1,0 +1,22 @@
+# Food of Gujarat
+Category: food
+Region: Gujarat
+Also known as: Gujarati Bhojan, Kathiawadi-Surti-Kutchi Cuisine, Rasoi of Gujarat
+
+## Overview
+Stretching from the arid salt flats of Kutch and the semi-arid scrublands of Saurashtra to the fertile alluvial plains of central Gujarat and the humid southern coast, Gujarat's cuisine is far more diverse than its popular stereotype of sweet vegetarian fare. Climate and trade routes forged four distinct culinary sub-regions—North Gujarat, Kathiawad (Saurashtra), Surti (South Gujarat), and Kutch—while Jain, Vaishnava, Bohra, Parsi, and coastal fishing traditions enriched its repertoire. Staples encompass pearl millet (*bajra*), sorghum (*jowar*), wheat, rice, and pulses such as *tuvar* and *moong*, seasoned in sesame or groundnut oil with mustard seeds, cumin, curry leaves, *hing*, jaggery, and *kokum* or yogurt. While central plains balance sweet, sour, and spicy notes, Kathiawadi and Kutchi kitchens celebrate fiery garlic, smoky millets, and bold rural spice.
+
+## Staple Everyday Meals
+A classic North and Central Gujarati daily *thali* pairs thin, ghee-brushed wheat *rotlis* with sweet-and-tangy *tuvar dal*, steamed rice, seasonal vegetable *shaak*, crunchy *papad*, *kachumber*, and salted *chhaas*. In rural Kathiawad and Kutch, however, everyday sustenance pivots toward hearty, hand-patted *bajra no rotlo*—thick pearl-millet flatbreads roasted on clay *tavas* and eaten hot with white butter, fiery crushed red garlic chutney, and *ringan no olo* (coal-roasted mashed eggplant). Comforting one-pot *khichdi* paired with spiced yogurt *kadhi* anchors evening suppers statewide, while Sunday mornings in cities like Ahmedabad and Vadodara remain inseparable from warm, carom-seeded *fafda* strips served with crisp *jalebis*, tangy raw-papaya *sambharo*, and fried green chilies.
+
+## Signature Dishes and Regional Specialties
+Each sub-region guards distinctive local specialties rarely captured in generic banquet menus. Kathiawad defies mild stereotypes with *lasaniya bateta* (baby potatoes braised in intense red chili-garlic paste), *sev tameta nu shaak* (tangy tomato curry crowned with thick gram-flour *sev*), and *bhungra bateka*, a street favorite pairing spiced potatoes with hollow fried snack tubes. South Gujarat's Surat celebrates *locho*—an irresistibly soft, crumbly steamed gram-flour snack served warm with melted butter, *sev*, onions, and tangy green chutney—alongside *sev khamni* and winter *ponk* (tender roasted green sorghum grains eaten with spicy *ponk vada*). Desert-forged Kutch gave India *Kutchi dabeli*, invented in Mandvi as spiced mashed potato stuffed into *pav* with tamarind-date chutney, peanuts, and pomegranate, alongside aromatic *kharibhaat* rice eaten with crisp baked *kadak* discs, while North Gujarat treasures comforting *dal dhokli* (spiced wheat ribbons simmered directly inside *tuvar dal*).
+
+## Festive and Ritual Foods
+Sacred milestones and seasonal harvests govern Gujarati festive cookery. Weddings and *Griha Pravesh* housewarmings begin auspiciously with *kansar*, coarse cracked wheat cooked in *desi ghee* and jaggery, echoed by temple *lapsi* offerings. During Makar Sankranti (*Uttarayan*), kites fill the sky as families feast on *undhiyu*—especially authentic Surti *matlo undhiyu*, where *surti papdi* beans, purple yams, baby brinjals, and fenugreek *muthiyas* are layered in an earthen pot and slow-roasted upside down in glowing embers—paired with sesame *chikki*. Diwali and temple celebrations feature rich, ghee-roasted gram-flour fudge called *mohanthal*, alongside *shrikhand* with fluffy *puris* and saffron-nut *basundi* on *Sharad Purnima*.
+
+## Cooking Techniques and Beverages
+Gujarat's culinary craft excels in steaming (*dhokla*, *muthiya*, and spiced colocasia *patra* rolls), *vagharelu* tempering in peanut or sesame oil, underground clay-pot baking, and Kutch's centuries-old art of preservation through sun-dried *papads*, *wadi*, and dozens of seasonal pickles (*athanu*). Every heavy meal concludes with *chhaas*—freshly churned buttermilk seasoned with roasted cumin, black salt, and coriander. Early mornings in rural palms yield sweet, non-alcoholic *neera*, while winter and monsoon chill are warded off with *raab*, a warm, restorative porridge-drink of *bajra* or wheat flour simmered with *ghee*, jaggery, and dry ginger (*sonth*).
+
+## Related Pages
+See also: Festivals of Gujarat, Rituals of Gujarat, Traditional Clothing of Gujarat, Food of Rajasthan, Food of Maharashtra

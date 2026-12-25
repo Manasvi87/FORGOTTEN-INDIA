@@ -1,0 +1,22 @@
+# The Upanishads
+Category: spiritual_texts
+Region: Pan-Indian
+Also known as: Vedanta, Shruti Shirsha, Rahasya Vidya
+
+## Overview
+The Upanishads constitute the philosophical culmination of the Vedic corpus and stand at the apex of Hindu Shruti ("that which is heard") revelation. Composed across centuries of meditative inquiry, they mark a decisive shift in ancient Indian thought from external sacrificial ritual (Karma Kanda) to inward realization of ultimate reality (Jnana Kanda). Because they form the concluding portion and essential purport of the Vedas, they are universally known as Vedanta ("the end of the Vedas"). Their Sanskrit name, derived from upa-ni-shad ("sitting down near"), evokes intimate teacher-student dialogues in forest hermitages and royal courts exploring consciousness, the nature of the self, and spiritual liberation (moksha).
+
+## Historical Era and Canonical Structure
+Modern Indological scholarship dates the earliest prose Upanishads, notably the Brihadaranyaka and Chandogya, to roughly the 8th to 5th centuries BCE during the late Vedic period. Subsequent verse and shorter prose texts—including the Katha, Kena, Isha, Mundaka, Taittiriya, Aitareya, Prashna, Shvetashvatara, and Mandukya—were composed between the 5th century BCE and the early centuries CE. Tradition recognizes a core group of 10 to 13 Mukhya (Principal) Upanishads, though more than two hundred texts bearing the title exist across medieval eras. The late Muktika Upanishad, structured as a dialogue between Rama and Hanuman, canonized a list of 108 Upanishads grouped into Samanya Vedanta, Yoga, Sannyasa, Shaiva, Vaishnava, and Shakta collections.
+
+## Core Philosophical and Literary Themes
+At the heart of Upanishadic philosophy lies the relationship between Brahman (the infinite, unchanging cosmic reality) and Atman (the innermost witnessing self), alongside foundational doctrines of karma, rebirth (samsara), and liberation (moksha). Rather than presenting dry dogma, the texts employ vivid parables, allegories, and bold debates—such as young Nachiketa questioning Yama, the lord of death, in the Katha Upanishad, Gargi challenging sage Yajnavalkya in the Brihadaranyaka, and Uddalaka Aruni instructing Shvetaketu through salt dissolved in water. Key philosophical frameworks include the five sheaths of human existence (Pancha Kosha) in the Taittiriya and the four states of consciousness—waking, dreaming, deep sleep, and transcendent Turiya—in the twelve-verse Mandukya. These insights are distilled into Mahavakyas ("Great Sayings"), notably Tat Tvam Asi ("Thou art That") and Aham Brahmasmi ("I am Brahman").
+
+## Vedanta Commentaries: Shankara, Ramanuja, and Madhva
+Alongside the Brahma Sutras and the Bhagavad Gita, the Upanishads form the Shruti foundation of the Prasthana Trayi, the canonical triad upon which all major Vedanta schools build their theology. In the 8th century CE, Adi Shankaracharya authored authoritative commentaries (bhashyas) on the ten principal Upanishads to establish Advaita (non-dualism), arguing that Atman and Nirguna Brahman are wholly identical and worldly plurality is mithya (dependent appearance). In the 11th and 12th centuries, Ramanujacharya countered strict monism through Vishishtadvaita (qualified non-dualism), interpreting Upanishadic passages to show that individual souls and the material world are real, eternal attributes forming the body of a personal supreme Lord, Narayana. Later, in the 13th century, Madhvacharya articulated Dvaita (dualism), emphasizing an eternal distinction between God and souls anchored in devotion.
+
+## Contemporary Study and Living Engagement
+Today, the Upanishads remain deeply woven into both ritual life and modern philosophical study. Opening Shanti Mantras such as Om Saha Navavatu and Asato Ma Sadgamaya are chanted daily in temples, schools, and yoga centers across India and the global diaspora. On contemporary forums like r/hinduism and r/AdvaitaVedanta, experienced practitioners frequently advise newcomers against reading bare translations without guidance, recommending foundational primers (prakarana granthas) like Tattva Bodha and the Bhagavad Gita first. Learners often follow traditional pedagogical sequences starting with shorter works—Mundaka, Katha, and Kena—before tackling the encyclopedic Chandogya and Brihadaranyaka, aided by Ramakrishna Mission commentaries and widely followed online lecture series by modern teachers.
+
+## Related Pages
+See also: Vedas, Bhagavad Gita, Mahabharata, Bhakti and Regional Literature

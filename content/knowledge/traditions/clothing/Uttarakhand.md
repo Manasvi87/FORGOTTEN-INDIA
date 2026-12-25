@@ -1,0 +1,25 @@
+# Traditional Clothing of Uttarakhand
+Category: clothing
+Region: Uttarakhand
+Also known as: Rangwali Pichora, Ghagri, Pahadi Topi, Thulma, Jaunsari Attire
+
+## Overview
+Cradled in the central Himalayas across the cultural zones of Kumaon, Garhwal, and Jaunsar-Bawar, Uttarakhand's traditional clothing reflects extreme alpine winters, terraced mountain agriculture, and deeply sacred folk symbolism. Rugged hand-spun mountain woolens protect wearers against freezing winds at high altitudes, while festive garments blaze with auspicious saffron, crimson, and heirloom gold. Regional attire also preserves the distinct identities of indigenous and trans-Himalayan groups such as the Bhotiya, Rung, and Jaunsari communities, uniting utilitarian warmth with ritual heritage.
+
+## Women's Traditional Attire
+Traditional women's dress across Kumaon and Garhwal historically centered on a long, finely pleated skirt called *ghagri* paired with a fitted *choli* or a full-sleeved winter jacket known as an *angdi* or *kameej*, topped with a cotton or wool headscarf (*dhantu* or *dhatu*) tied tightly to keep hair clear during farm labor. In Kumaon—especially around Almora and Nainital—no married woman's ceremonial wardrobe is complete without the *Rangwali Pichora*, a vibrant saffron-yellow veil hand-stamped in crimson *chhipi* dye with a central *swastika*, sun, moon, conch shell (*shankh*), and temple bells (*ghanti*) symbolizing *suhaag* and auspiciousness. In Jaunsar-Bawar, women wear long woolen coat-like tunics (*jhoda* or *ghagra*) with vibrant sashes and headscarves, while high-altitude Bhotiya women wear hand-loomed woolen wraps, striped waistbands, and warm layered skirts adapted to alpine cold.
+
+## Men's Traditional Attire
+Mountain men traditionally wore practical, layered wool and cotton garments suited for steep terrain and shifting weather. Classic attire features a fitted *kurta* or *mirjai* (a quilted or heavy jacket) paired with narrow *churidar* trousers, loose cotton *pajamas*, or a *dhoti*, layered under a woolen waistcoat (*vaskat* or *sadri*). During weddings, a yellow *dhoti-kurta* ensemble is customary for grooms. In the Jaunsari and trans-Himalayan belts, men wear heavy handwoven woolen coats (*thalka*) and warm wraps to endure snowbound winters.
+
+## Headgear, Jewellery, and Textiles
+Across the hills, the *Pahadi Topi* is the proud emblem of male identity, appearing in pleated Kumaoni and round white Garhwali forms, often pinned with a *Brahma Kamal* emblem or featuring woven geometric borders, alongside traditional woolen ear-flap caps (*dora* or *digwa*) in upper valleys. Uttarakhand's heirloom jewellery is legendary: married women wear the oversized gold *nathuli* (particularly the grand *Tehri Nath* of Garhwal and delicately beaded Kumaoni *nath*), traditionally gifted by the maternal uncle (*mama*), along with the rigid red-velvet-backed gold choker (*guloband*), solid collar necklace (*hansuli*), gold-beaded *pauchi* wristlets, and Jaunsari silver *bulak* septum rings. Equally treasured are Bhotiya woolen weaves—thick, tufted *thulma* blankets and lightweight, warm *pankhi* shawls—crafted from native mountain sheep and goat wool.
+
+## Wedding and Bridal Attire
+Uttarakhand brides historically wear a finely pleated *ghagri* skirt and *choli* or a deep crimson wedding saree layered beneath the sacred saffron-yellow *Rangwali Pichora*, hand-stamped with crimson sun, moon, temple bell, and auspicious floral motifs. Uttarakhand brides carry striking heirloom gold jewellery led by the oversized, pearl-beaded *Tehri Nath* or Kumaoni *nathuli* nose ring gifted by their maternal uncles. Uttarakhand brides also adorn themselves with a rigid red-velvet-backed *guloband* choker, solid *hansuli* collar necklace, ornate *kaanphool* earrings, and gold-beaded *pauchi* wristlets. Uttarakhand brides drape the *Rangwali Pichora* veil over a *maang tikka* or *matha patti* and wear a handcrafted *shola* pith or bamboo-and-paper *mukut* crown during sacred marriage rituals. Uttarakhand brides are accompanied by grooms dressed in a cream or turmeric-yellow silk *dhoti-kurta* or *kurta-churidar* layered with a warm mountain wool shawl, a traditional *Pahadi Topi* cap, and a matching ceremonial *mukut* crown.
+
+## Contemporary Usage
+In daily urban life in Dehradun, Haldwani, and Nainital, men and youth predominantly wear modern casuals, while many women combine everyday sarees or *salwar* suits with warm shawls. Yet cultural pride has sparked a remarkable revival: the *Tehri Nath* and *guloband* have become sought-after bridal statements across India, younger Pahadis actively source authentic hand-stamped Almora *pichoras* and Bhotiya *pankhis*, and community forums increasingly encourage men alongside women to wear traditional *thalkas* and *Pahadi topis* at weddings, Harela, and folk festivals.
+
+## Related Pages
+See also: Traditional Clothing of Himachal Pradesh, Food of Uttarakhand, Rituals of Uttarakhand, Harela, Makar Sankranti

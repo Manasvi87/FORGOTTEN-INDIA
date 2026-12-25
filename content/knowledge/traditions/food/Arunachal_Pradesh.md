@@ -1,0 +1,22 @@
+# Food of Arunachal Pradesh
+Category: food
+Region: Arunachal Pradesh
+Also known as: Arunachali Cuisine, Monpa-Adi-Apatani-Nyishi Fare
+
+## Overview
+Stretching from the snowbound Himalayan ridges of Tawang and West Kameng to the misty river valleys of Siang, Subansiri, and Lohit, Arunachal Pradesh is home to more than twenty-six major tribes and sub-tribes whose kitchens reflect deep ecological intimacy. Subtropical forests, alpine pastures, and terraced valley fields supply heirloom rice, finger millet (*marua*), maize, buckwheat, bamboo shoots, and foraged wild herbs. Rather than relying on heavy oil or ground masala blends, Arunachali cooking celebrates clean boiled, steamed, smoked, and fermented flavors. Pungent fermented soybeans (*pehak*), sour bamboo shoots, yak cheese (*churpi*), and fiery king chillies (*bhut jolokia*) define a bright, earthy palate shaped by mountain winters and abundant forest foraging.
+
+## Staple Everyday Meals
+Across central and eastern districts, boiled sticky or plain rice anchors every meal, accompanied by oil-free leafy stews and fire-roasted relishes. Among the Adi and Galo communities, everyday dining centers on *o-ying*, a restorative vegetable broth simmering seasonal mustard greens, beans, ginger, and chillies without a drop of oil. Kitchens regularly forage wild botanicals like *ongin* (*Clerodendrum* leaves prized for their mild bitterness and medicinal value) and *marsang* (*Spilanthes* leaves and yellow buds that impart a distinct tingling numbness). In high-altitude western regions like Tawang and Bomdila, Tibetan-influenced Monpa households eat *zan*, a hearty, thick porridge of finger millet flour served alongside *chura sabzi*, a comforting stew of leafy greens and melted fermented yak cheese (*churpi*), or bowls of hand-pulled *thukpa* noodle soup.
+
+## Signature Dishes and Regional Specialties
+Arunachal Pradesh's culinary identity shines in its tribe-specific delicacies. In Ziro Valley, the Apatani community crafts *pika pila*, a fiery condiment combining bamboo shoots, pork fat, and crushed chillies, while *pehak* pairs mashed fermented soybeans with wild herbs and ghost peppers. The Nyishi tribe is celebrated for *ngatok*, river fish marinated with herbs and tangy bamboo-shoot water, wrapped in banana leaves beside a heated river stone, and slow-cooked beneath charcoal embers for a smoky, mineral-rich finish. Another rustic classic is *lukter*, finely pounded smoked or sun-dried meat—often pork or prized *mithun*—tossed with crushed red chillies and salt. In the eastern and western highlands alike, *gyapa khazi* brings together fragrant rice, local cheese, herbs, and small cuts of meat, while steamed *momos* and *dung po* (leaf-wrapped steamed rice cakes) satisfy mountain appetites.
+
+## Festive and Ritual Foods
+Food sits at the heart of Arunachal's agrarian and seasonal calendar, honoring harvest deities, ancestral spirits, and communal hospitality. During *Losar* (the Monpa New Year in Tawang), families fry crisp, twisted dough pastries called *khapse* alongside ceremonial *momos* and buttered tea to welcome neighbors. In Ziro Valley, the Apatani agricultural festival of *Dree* features communal sharing of smoked meats, *pika pila*, and bamboo-cooked rice to pray for pest-free harvests. Likewise, the Galo harvest celebration *Mopin* and the Adi *Solung* festival center on sacrificing *mithun* or pigs, distributing consecrated meat dishes, and serving leaf-enfolded rice delicacies to strengthen kinship ties across villages.
+
+## Cooking Techniques and Beverages
+Traditional hearths govern Arunachali technique: cuts of pork, fish, and wild meat hang on bamboo racks above kitchen wood fires for weeks, absorbing preserving smoke, while *kholam* cooks rice and water sealed inside green bamboo tubes over glowing coals. Fermentation transforms perishable mountain harvests into year-round umami through bamboo-shoot curing, *churpi* aging, and soybean *pehak*. No social gathering or ritual concludes without *apong*, the beloved homemade rice beer brewed by communities like the Adi and Nyishi using herbal starter cakes, or *marua*, a warming fermented finger-millet beer sipped through bamboo straws in western highland homes alongside salted yak-butter tea.
+
+## Related Pages
+See also: Festivals of Arunachal Pradesh, Rituals of Arunachal Pradesh, Traditional Clothing of Arunachal Pradesh, Food of Assam, Food of Nagaland

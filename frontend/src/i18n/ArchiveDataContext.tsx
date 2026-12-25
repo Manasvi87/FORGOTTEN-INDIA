@@ -1,5 +1,5 @@
 import React, { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
-import { archiveApi } from '../api/client';
+import { DidYouKnowFactDto, RegionalTraditionDto, archiveApi } from '../api/client';
 import { ShlokaOfDay } from '../data/guideAndDebates';
 import { TextCollection } from '../data/texts';
 import { TraditionEntry } from '../data/traditions';
@@ -12,6 +12,10 @@ interface ArchiveLangSlice {
   textsStatus: ArchiveFetchStatus;
   traditions: TraditionEntry[] | null;
   traditionsStatus: ArchiveFetchStatus;
+  regionalTraditions: RegionalTraditionDto[] | null;
+  regionalStatus: ArchiveFetchStatus;
+  didYouKnow: DidYouKnowFactDto[] | null;
+  didYouKnowStatus: ArchiveFetchStatus;
   shlokas: ShlokaOfDay[] | null;
   shlokasStatus: ArchiveFetchStatus;
   lastSyncedAt: number | null;
@@ -22,6 +26,10 @@ interface ArchiveDataContextValue {
   textsStatus: ArchiveFetchStatus;
   traditions: TraditionEntry[] | null;
   traditionsStatus: ArchiveFetchStatus;
+  regionalTraditions: RegionalTraditionDto[] | null;
+  regionalStatus: ArchiveFetchStatus;
+  didYouKnow: DidYouKnowFactDto[] | null;
+  didYouKnowStatus: ArchiveFetchStatus;
   shlokas: ShlokaOfDay[] | null;
   shlokasStatus: ArchiveFetchStatus;
   refreshArchive: () => void;
@@ -34,6 +42,10 @@ const emptySlice = (): ArchiveLangSlice => ({
   textsStatus: 'idle',
   traditions: null,
   traditionsStatus: 'idle',
+  regionalTraditions: null,
+  regionalStatus: 'idle',
+  didYouKnow: null,
+  didYouKnowStatus: 'idle',
   shlokas: null,
   shlokasStatus: 'idle',
   lastSyncedAt: null,
@@ -147,7 +159,64 @@ export const ArchiveDataProvider: React.FC<{ children: React.ReactNode }> = ({ c
       }
     );
 
-    return Promise.allSettled([textsPromise, traditionsPromise, shlokasPromise]);
+    const regionalPromise = archiveApi.getRegionalTraditions(targetLang).then(
+      (res) => {
+        if (syncSequenceRef.current[targetLang] !== seq) return;
+        setByLang((prev) => ({
+          ...prev,
+          [targetLang]: {
+            ...prev[targetLang],
+            regionalTraditions:
+              res.results.length > 0 ? res.results : prev[targetLang].regionalTraditions,
+            regionalStatus: 'ready',
+            lastSyncedAt: Date.now(),
+          },
+        }));
+      },
+      () => {
+        if (syncSequenceRef.current[targetLang] !== seq) return;
+        setByLang((prev) => ({
+          ...prev,
+          [targetLang]: {
+            ...prev[targetLang],
+            regionalStatus: prev[targetLang].regionalTraditions ? 'ready' : 'error',
+          },
+        }));
+      }
+    );
+
+    const dykPromise = archiveApi.getDidYouKnow(targetLang).then(
+      (res) => {
+        if (syncSequenceRef.current[targetLang] !== seq) return;
+        setByLang((prev) => ({
+          ...prev,
+          [targetLang]: {
+            ...prev[targetLang],
+            didYouKnow: res.results.length > 0 ? res.results : prev[targetLang].didYouKnow,
+            didYouKnowStatus: 'ready',
+            lastSyncedAt: Date.now(),
+          },
+        }));
+      },
+      () => {
+        if (syncSequenceRef.current[targetLang] !== seq) return;
+        setByLang((prev) => ({
+          ...prev,
+          [targetLang]: {
+            ...prev[targetLang],
+            didYouKnowStatus: prev[targetLang].didYouKnow ? 'ready' : 'error',
+          },
+        }));
+      }
+    );
+
+    return Promise.allSettled([
+      textsPromise,
+      traditionsPromise,
+      shlokasPromise,
+      regionalPromise,
+      dykPromise,
+    ]);
   }, []);
 
   // Pre-warm live archive content at initial boot and whenever the active language changes.
@@ -188,6 +257,10 @@ export const ArchiveDataProvider: React.FC<{ children: React.ReactNode }> = ({ c
         textsStatus: activeSlice.textsStatus,
         traditions: activeSlice.traditions,
         traditionsStatus: activeSlice.traditionsStatus,
+        regionalTraditions: activeSlice.regionalTraditions,
+        regionalStatus: activeSlice.regionalStatus,
+        didYouKnow: activeSlice.didYouKnow,
+        didYouKnowStatus: activeSlice.didYouKnowStatus,
         shlokas: activeSlice.shlokas,
         shlokasStatus: activeSlice.shlokasStatus,
         refreshArchive,

@@ -1,0 +1,20 @@
+# Ram Navami
+Category: common_festivals
+Region: All India
+Also known as: Rama Navami, Sri Rama Navami, Chaitra Shukla Navami
+Last updated: December 2026
+
+## Overview
+Ram Navami celebrates the birth of Lord Rama, the seventh avatar of Vishnu and the revered ideal of righteous conduct (*Maryada Purushottama*) immortalized in the *Ramayana*. Falling on the ninth day (*Navami*) of the bright fortnight (*Shukla Paksha*) in the Hindu lunar month of *Chaitra* (March–April), the festival also marks the culmination of the nine-day spring cycle of *Chaitra Navratri*. Observed through home worship, scriptural recitals, fasting, chariot processions, and charitable distributions, Ram Navami brings communities together in reflection on truth, dharma, and spring renewal across India.
+
+## Origins and Legends
+The festival's foundational narrative appears in the *Bala Kanda* of Valmiki's *Ramayana*. Distressed by having no heirs to continue the Ikshvaku dynasty of Ayodhya, King Dasharatha performed the grand *Putrakameshti Yajna* under Sage Vashistha and Sage Rishyasringa. From the sacred sacrificial fire emerged a divine messenger bearing a golden vessel of *payasam* (celestial milk pudding), which Dasharatha distributed among his queens—Kaushalya, Kaikeyi, and Sumitra. Queen Kaushalya received the primary share and gave birth to Rama at noon on *Chaitra Shukla Navami* under *Punarvasu Nakshatra* and Cancer ascendant (*Karka Lagna*), with five planets positioned in exaltation; Bharata, Lakshmana, and Shatrughna were born soon after. Celebrated as the exemplar of filial duty, compassion, and just rule, Rama's birth anniversary also holds literary renown in North India, where the sixteenth-century saint-poet Tulsidas is traditionally believed to have begun composing the *Ramcharitmanas* in Ayodhya on Ram Navami.
+
+## Rituals and Traditions
+Devotees begin early by cleaning prayer altars, bathing, and observing partial or strict daytime fasts (*vrat*), taking only fruit, milk, or *sattvik* dishes until noon prayers or the following morning. At midday—honored as Rama's birth hour—households and temples bathe miniature idols of infant *Ram Lalla*, dress them in yellow silk or fresh garments, and rock them in flower-adorned cradles amid ringing bells, conch shells, and joyful *bhajans*. Many families and neighborhood groups host continuous recitals (*Akhand Path*) of the *Ramcharitmanas*, *Valmiki Ramayana*, or *Sundarakanda*, while streets fill with vibrant *Shobha Yatras* featuring tableaux of Rama, Sita, Lakshmana, and Hanuman. Across North and Central India, Ram Navami frequently overlaps with *Kanya Pujan* (*Kanjak*) concluding Chaitra Navratri, where families wash the feet of young girls and serve *sooji halwa*, spiced black chickpeas (*kala chana*), and *pooris*, alongside public *bhandaras* offering meals and cool water to passersby.
+
+## Regional Variations Across India
+Regional devotion expresses Ram Navami through distinct local lenses across the country. In Uttar Pradesh—especially Ayodhya, Rama's birthplace—pilgrims bathe in the Sarayu River before visiting Kanak Bhavan and the Ram Mandir for midday birth celebrations and temple illumination. In Telangana's historic Bhadrachalam temple along the Godavari River, as well as across Andhra Pradesh, Tamil Nadu, and Karnataka, the day is celebrated with equal fervor as *Sri Rama Navami Kalyanotsavam* (*Thirukalyanam*), commemorating the celestial wedding of Rama and Sita through grand temple rituals and music recitals. To counter the climbing April heat, South Indian families and roadside *pandals* serve *Panakam*—a spiced jaggery cooler made with dry ginger (*sukku*), black pepper, cardamom, and *tulsi* leaves—alongside soaked split moong dal (*vaddapappu* or *kosambari*) and salted buttermilk (*neer mor*). In Bihar, Odisha, and Maharashtra, *kirtans*, temple fairs, and folk *Ramlila* enactments carry the festivities late into the evening.
+
+## Related Pages
+See also: Chaitra Navratri, Hanuman Jayanti, Vijayadashami, Diwali

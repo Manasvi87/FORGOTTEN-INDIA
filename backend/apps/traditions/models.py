@@ -287,3 +287,87 @@ class GuideEndpointConfig(models.Model):
     def __str__(self) -> str:
         status_label = "active" if self.is_active else "inactive"
         return f"{self.name} ({status_label}): {self.api_url or 'unset'}"
+
+
+class RegionalTradition(models.Model):
+    """State/UT-specific or pan-Indian rituals, food, clothing, and cultural overviews."""
+
+    class Domain(models.TextChoices):
+        RITUALS = "rituals", "Rituals"
+        FOOD = "food", "Food"
+        CLOTHING = "clothing", "Clothing"
+        OVERVIEW = "overview", "Overview"
+
+    slug = models.SlugField(max_length=160, unique=True)
+    domain = models.CharField(max_length=24, choices=Domain.choices, db_index=True)
+    region = models.CharField(max_length=120, db_index=True)
+    title = models.CharField(max_length=220)
+    title_hi = models.CharField(max_length=220, blank=True)
+    also_known = models.CharField(max_length=300, blank=True)
+    overview = models.TextField()
+    overview_hi = models.TextField(blank=True)
+    sections = models.JSONField(default=list, blank=True)
+    sections_hi = models.JSONField(default=list, blank=True)
+    related_pages = models.CharField(max_length=500, blank=True)
+    source_file = models.CharField(max_length=250, blank=True)
+    order = models.PositiveIntegerField(default=0)
+
+    class Meta:
+        ordering = ["domain", "region", "order", "id"]
+        verbose_name = "Regional Tradition"
+        verbose_name_plural = "Regional Traditions"
+
+    def __str__(self) -> str:
+        return f"{self.title} ({self.region})"
+
+
+class DidYouKnowFact(models.Model):
+    """Curated, source-grounded cultural and historical facts served on Home & Search."""
+
+    slug = models.SlugField(max_length=160, unique=True)
+    title = models.CharField(max_length=220)
+    title_hi = models.CharField(max_length=220, blank=True)
+    category = models.CharField(max_length=80, default="Heritage")
+    category_hi = models.CharField(max_length=80, blank=True)
+    region = models.CharField(max_length=120, default="Pan-Indian")
+    fact = models.TextField()
+    fact_hi = models.TextField(blank=True)
+    detail = models.TextField(blank=True)
+    detail_hi = models.TextField(blank=True)
+    source_label = models.CharField(max_length=300)
+    source_label_hi = models.CharField(max_length=300, blank=True)
+    order = models.PositiveIntegerField(default=0)
+
+    class Meta:
+        ordering = ["order", "id"]
+        verbose_name = "Did You Know Fact"
+        verbose_name_plural = "Did You Know Facts"
+
+    def __str__(self) -> str:
+        return f"{self.title} [{self.region}]"
+
+
+class KnowledgeChunk(models.Model):
+    """Indexed knowledge-base passages from content/knowledge/ for 24/7 Postgres RAG."""
+
+    class Scope(models.TextChoices):
+        TRADITIONS = "traditions", "Traditions"
+        WEBSITE = "website", "Website"
+
+    slug = models.SlugField(max_length=180, unique=True)
+    scope = models.CharField(max_length=24, choices=Scope.choices, default=Scope.TRADITIONS, db_index=True)
+    domain = models.CharField(max_length=80, db_index=True)
+    region = models.CharField(max_length=120, blank=True, db_index=True)
+    title = models.CharField(max_length=220)
+    section_heading = models.CharField(max_length=220, blank=True)
+    source_label = models.CharField(max_length=250)
+    content = models.TextField()
+    order = models.PositiveIntegerField(default=0)
+
+    class Meta:
+        ordering = ["order", "id"]
+        verbose_name = "Knowledge Chunk"
+        verbose_name_plural = "Knowledge Chunks"
+
+    def __str__(self) -> str:
+        return f"[{self.domain}] {self.title} - {self.section_heading}"

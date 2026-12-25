@@ -1,0 +1,26 @@
+# Traditional Clothing of Kerala
+Category: clothing
+Region: Kerala
+Also known as: Kasavu, Mundum Neriyathum, Set Mundu, Mundu, Chatta and Mundu
+Last updated: December 2026
+
+## Overview
+Framed by the Arabian Sea, tropical backwaters, and the lush Western Ghats, Kerala's traditional clothing is defined by serene simplicity and breathable elegance. Unlike the bright jewel tones of neighboring states, classic Malayali dress favors unbleached, cream, or off-white handloom cotton edged with shimmering *kasavu*—real or metallic gold-and-silver *zari* borders. Rooted in humid monsoon practicality, royal Travancore and Kochi patronage, and centuries of maritime trade along the Malabar Coast, Kerala's attire unites Hindu, Muslim, and Christian communities under shared aesthetic motifs alongside distinct community garments.
+
+## Women's Traditional Attire
+The hallmark of Malayali women's attire is the two-piece *Mundum Neriyathum* (commonly called *Set Mundu*), which predates the single-piece *Kerala Kasavu Saree*. It consists of a lower *mundu* wrapped around the waist and an upper *neriyathu* draped diagonally across the torso over a blouse, either tucked at the waist or flowing over the left shoulder. Historically, upper-body coverings carried deep social significance, culminating in 19th-century struggles such as the *Channar* movement for equal sartorial dignity. Community traditions also enrich Kerala's wardrobe: *Syrian Christian (Nasrani)* women traditionally wore the seamless white *Chatta* (a V-necked, three-quarter-sleeved bodice) with a seven-yard pleated *mundu* featuring a fan-like back fold (*njori*) and an outer *kavani* shawl. In Malabar, *Mappila* women historically wore a colored or bordered wrap (*kachi thuni*) paired with a modest *kuppayam* tunic and a *thattam* headscarf.
+
+## Men's Traditional Attire
+For men across Kerala, the *mundu* is an enduring daily and ceremonial staple. An unstitched rectangular cotton cloth—often white or cream with a narrow colored or gold *kara* (border)—is wrapped around the waist and folded up to knee length (*madakki kuthal*) in warm weather or practical work, and worn full-length at temples, weddings, and formal gatherings. For auspicious occasions, men pair a gold-bordered *kasavu mundu* with a crisp white shirt or kurta and drape a matching *melmundu* (shoulder cloth) across the shoulders. Everyday coastal and rural wear also features checkered or dark-toned *kaili* (lungis).
+
+## Headgear, Jewellery, and Handloom Textiles
+Kerala's traditional handloom excellence is safeguarded by Geographical Indication (GI) tags across major weaving clusters. *Balaramapuram*, settled in the early 19th century by Travancore Maharaja Balarama Varma with *Chaliyan* weavers, is revered for ultra-fine unbleached cotton and pure *kasavu* borders. *Kuthampully* in Thrissur, founded by weavers brought from Karnataka for the Kochi royal palace, produces dense gold-bordered *set mundus* and sarees, while *Chendamangalam* near Ernakulam is renowned for delicate extra-weft (*isyen*) weaves that were famously revived by community effort after the 2018 floods. Breaking the cream-and-gold norm, northern *Kasaragod* GI-tagged sarees—woven by the *Saliya* community—feature vibrant, colorfast vat-dyed checks and stripes influenced by coastal Karnataka. Traditional Kerala jewellery relies heavily on 22-karat gold: the Lakshmi-coin *Kasumala*, deep-green leaf-shaped *Palakka Mala*, cobra-hood *Nagapadam* necklace, and *Poothali* floral collars.
+
+## Wedding and Bridal Attire
+Kerala brides in Hindu weddings traditionally wear an ivory or off-white *Kasavu* silk saree or two-piece *Set Mundu* bordered in gleaming gold *zari*, though crimson and jewel-toned silks also appear at grand ceremonies. Kerala brides from Syrian Christian communities traditionally wore the pristine white *Chatta and Mundu* with a *kavani* shawl or today choose ivory lace-worked sarees, whereas *Mappila* Muslim brides favor jewel-toned silk sarees or embroidered *lehengas* paired with a matching *thattam* headscarf. Kerala brides wear lavish 22-karat gold ornaments layered across the neckline, most notably the Lakshmi-coin *Kasumala*, green-stone *Palakka Mala*, cobra-hood *Nagapadam*, floral *Poothali* collar, and broad *Vala* bangles. Kerala brides finish their bridal silhouette with fragrant white jasmine garlands wrapped thickly around braided hair, complemented by delicate white net veils among Christian brides or ornate *thattam* drapes and forehead pieces among *Mappila* brides. Kerala brides stand beside grooms dressed in a gold-bordered *kasavu mundu* with a *melmundu* shoulder cloth or crisp white shirt, while Christian and Muslim grooms frequently wear tailored suits or embroidered kurtas.
+
+## Contemporary Usage
+During *Onam*, *Vishu*, and traditional weddings, *Kasavu* sarees, *Set Mundus*, and *kasavu mundus* remain virtually universal across Kerala and the global Malayali diaspora. On cultural forums and shopping discussions, buyers frequently compare handloom cooperative weaves from Balaramapuram and Kuthampully against cheaper power-loom imitations that substitute synthetic plastic threads for genuine metallic *kasavu*.
+
+## Related Pages
+See also: Traditional Clothing of Tamil Nadu, Traditional Clothing of Karnataka, Food of Kerala, Festivals of Kerala, Onam

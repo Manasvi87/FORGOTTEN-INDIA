@@ -2,7 +2,15 @@
 
 from typing import Literal
 
-from .models import Claim, ShlokaOfDay, TextCollection, Tradition, VerseEntry
+from .models import (
+    Claim,
+    DidYouKnowFact,
+    RegionalTradition,
+    ShlokaOfDay,
+    TextCollection,
+    Tradition,
+    VerseEntry,
+)
 
 SiteLang = Literal["en", "hi"]
 
@@ -143,4 +151,31 @@ def serialize_shloka(shloka: ShlokaOfDay, lang: SiteLang = "en") -> dict:
         "sanskritLine": shloka.sanskrit_line,
         "meaning": _loc(shloka, "meaning", lang),
         "context": _loc(shloka, "context", lang),
+    }
+
+
+def serialize_regional_tradition(entry: RegionalTradition, lang: SiteLang = "en") -> dict:
+    sections = entry.sections_hi if lang == "hi" and entry.sections_hi else entry.sections
+    return {
+        "id": entry.slug,
+        "domain": entry.domain,
+        "region": entry.region,
+        "title": _loc(entry, "title", lang),
+        "alsoKnown": entry.also_known,
+        "overview": _loc(entry, "overview", lang),
+        "sections": sections if isinstance(sections, list) else [],
+        "relatedPages": entry.related_pages,
+        "sourceFile": entry.source_file,
+    }
+
+
+def serialize_did_you_know(item: DidYouKnowFact, lang: SiteLang = "en") -> dict:
+    return {
+        "id": item.slug,
+        "title": _loc(item, "title", lang),
+        "category": _loc(item, "category", lang),
+        "region": item.region,
+        "fact": _loc(item, "fact", lang),
+        "detail": _loc(item, "detail", lang),
+        "source": _loc(item, "source_label", lang),
     }

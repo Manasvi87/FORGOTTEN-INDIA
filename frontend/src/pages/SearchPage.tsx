@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { BookOpen, Compass, Scale, Search } from 'lucide-react';
+import { BookOpen, Compass, MapPin, Scale, Search, Sparkles } from 'lucide-react';
 import { ArchiveSearchResponse, archiveApi } from '../api/client';
 import { INITIAL_DEBATE_THREADS } from '../data/guideAndDebates';
 import { TEXT_COLLECTIONS } from '../data/texts';
@@ -120,7 +120,15 @@ export const SearchPage: React.FC<SearchPageProps> = ({
         }))
       : fallbackDebates;
 
-  const totalMatches = matchingTraditions.length + matchingTexts.length + matchingDebates.length;
+  const matchingRegional = apiSearch?.regionalTraditions ?? [];
+  const matchingDyk = apiSearch?.didYouKnow ?? [];
+
+  const totalMatches =
+    matchingTraditions.length +
+    matchingRegional.length +
+    matchingDyk.length +
+    matchingTexts.length +
+    matchingDebates.length;
 
   return (
     <div className={lang === 'hi' ? 'devanagari-text' : ''}>
@@ -180,6 +188,74 @@ export const SearchPage: React.FC<SearchPageProps> = ({
                   {item.shortSummary}
                 </p>
               </button>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {matchingRegional.length > 0 && (
+        <section style={{ marginBottom: 28 }}>
+          <h2
+            className="section-heading"
+            style={{ fontSize: '1.35rem', display: 'flex', alignItems: 'center', gap: 8 }}
+          >
+            <MapPin size={18} />{' '}
+            {lang === 'hi'
+              ? `राज्य एवं क्षेत्रीय परंपराएँ (${matchingRegional.length})`
+              : `Regional Traditions & Food/Clothing (${matchingRegional.length})`}
+          </h2>
+          <div className="two-col-grid">
+            {matchingRegional.map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                className="paper-card paper-card--interactive"
+                style={{ padding: '18px 20px', textAlign: 'left', cursor: 'pointer' }}
+                onClick={() => onOpenTradition(item.id)}
+              >
+                <span className="ev-badge ev-badge--neutral" style={{ marginBottom: 8 }}>
+                  {item.region} • {item.domain}
+                </span>
+                <div style={{ fontWeight: 600, fontSize: '1.03rem', color: 'var(--ink)' }}>
+                  {item.title}
+                </div>
+                <p style={{ margin: '6px 0 0', fontSize: '0.89rem', color: 'var(--muted)' }}>
+                  {item.overview.replace(/\*+/g, '').slice(0, 145)}...
+                </p>
+              </button>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {matchingDyk.length > 0 && (
+        <section style={{ marginBottom: 28 }}>
+          <h2
+            className="section-heading"
+            style={{ fontSize: '1.35rem', display: 'flex', alignItems: 'center', gap: 8 }}
+          >
+            <Sparkles size={18} />{' '}
+            {lang === 'hi'
+              ? `क्या आप जानते हैं? (${matchingDyk.length})`
+              : `Did You Know? (${matchingDyk.length})`}
+          </h2>
+          <div className="two-col-grid">
+            {matchingDyk.map((item) => (
+              <div key={item.id} className="paper-card" style={{ padding: '18px 20px' }}>
+                <span className="ev-badge ev-badge--neutral" style={{ marginBottom: 8 }}>
+                  {item.category} • {item.region}
+                </span>
+                <div style={{ fontWeight: 600, fontSize: '1.02rem', color: 'var(--ink)' }}>
+                  {item.title}
+                </div>
+                <p style={{ margin: '6px 0 6px', fontSize: '0.89rem', color: 'var(--ink)' }}>
+                  {item.fact}
+                </p>
+                <div className="claim-citation">
+                  <strong>{t.search.citationLabel}</strong>
+                  <span>{item.source}</span>
+                </div>
+              </div>
             ))}
           </div>
         </section>

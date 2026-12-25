@@ -1,0 +1,23 @@
+# Bhakti and Regional Spiritual Literature
+Category: spiritual_texts
+Region: Pan-Indian
+Also known as: Bhakti Sahitya, Sant Vani, Vernacular Devotional Literature
+Last updated: December 2026
+
+## Overview
+Between the 6th and 17th centuries CE, the Bhakti movement transformed Indian spirituality by shifting religious expression from elite Sanskrit scholarship into vibrant regional tongues—including Tamil, Kannada, Marathi, Awadhi, Braj Bhasha, Bengali, Punjabi, Gujarati, and Assamese. Centered on intense, personal devotion (bhakti) to the Divine rather than complex ritualism or birth privilege, poet-saints (sants) across castes and genders composed hymns, epics, and aphorisms that democratized philosophy and laid the literary foundations of modern Indian languages. Today, this regional literature remains one of the most intimately lived strands of Indian cultural heritage.
+
+## South Indian Roots: Alvars, Nayanars, and Vachanas
+The devotional wave first crystallized in Tamilakam between the 6th and 9th centuries CE through two celebrated groups of Tamil poet-saints. The twelve Vaishnava Alvars—among them Nammalvar and the female mystic Andal, famed for her bridal mysticism in the Tiruppavai—composed ecstatic hymns compiled into the Nalayira Divya Prabandham, revered as the "Dravida Veda." Simultaneously, the sixty-three Shaiva Nayanars produced the Thirumurai (including the Tevaram), anchoring Tamil Shaiva Siddhanta devotion. By the 12th century, this vernacular energy sparked a social revolution in Karnataka through Kannada Vachanas: sharp, rhythmic prose-poems authored by Virashaiva and Lingayat reformers such as Basavanna, Allama Prabhu, and Akka Mahadevi, who rejected temple orthodoxy and caste inequality in favor of direct inner surrender to Shiva.
+
+## Regional Epics: Valmiki, Kamban, and Tulsidas
+Bhakti poets did not merely translate Sanskrit epics; they reimagined them through regional aesthetics and devotional theology. Where Valmiki's ancient Sanskrit Ramayana portrays Rama primarily as an exemplary dharma-bound hero and king, the 12th-century Tamil poet Kamban infused his Kamba Ramayanam (Iramavataram) with classical Sangam poetic conventions and ecstatic Vaishnava devotion. Four centuries later in North India, Goswami Tulsidas composed the Ramcharitmanas in everyday Awadhi, weaving Advaita philosophy into heartfelt narrative so ordinary listeners could sing Rama's story. Tulsidas's epic reshaped Gangetic cultural life, inspiring annual Ramlila folk theatre, just as Dnyaneshwar's Marathi Dnyaneshwari unlocked the Bhagavad Gita, Krittibas Ojha's Ramayan shaped Bengal, and Srimanta Sankardev's Assamese Bargeets anchored Vaishnava monasteries.
+
+## Sant Poetry, Abhangs, and Nirguna vs. Saguna Voices
+Across western and northern India, Bhakti literature branched into Saguna devotion (worship of a personal deity with form and attributes) and Nirguna devotion (contemplation of a formless, transcendent Divine). In Maharashtra, Warkari saints including Dnyaneshwar, Namdev, Eknath, Janabai, and Tukaram poured forth lyrical Marathi abhangs ("unbroken" verses) addressing Vithoba of Pandharpur as parent, friend, and confidant. In the North and West, Saguna poets like Surdas in Braj Bhasha and Rajput princess Mirabai—whose Rajasthani and Braj bhajans defied royal patriarchy for Krishna—contrasted with Nirguna sants like the weaver-poet Kabir and Ravidas. Writing in earthy Sadhukkadi, Kabir's biting couplets (dohas) mocked empty ritualism and sectarian hypocrisy in both orthodox Hinduism and Islam.
+
+## Contemporary Performance and Living Traditions
+Unlike archived classical treatises, Bhakti literature survives primarily through voice, music, and pilgrimage. Every year during Ashadhi Ekadashi, hundreds of thousands of Warkari pilgrims walk to Pandharpur in the Wari procession, singing Tukaram and Dnyaneshwar's abhangs in rhythmic unison. Across North India, families recite the Ramcharitmanas during Navaratri and Tuesday gatherings, while South Indian temples and December Margazhi music festivals resonate with Tiruppavai and Tevaram hymns. Folk singers such as Malwa's Kabir bhajan lineages preserve Nirguna verses orally, and online communities like r/hinduism routinely turn to these vernacular saints to bridge intellectual Vedanta with everyday emotional resilience.
+
+## Related Pages
+See also: Ramayana, Bhagavad Gita, Puranas, Upanishads

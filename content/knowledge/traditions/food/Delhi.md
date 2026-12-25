@@ -1,0 +1,23 @@
+# Food of Delhi
+Category: food
+Region: Delhi
+Also known as: Dilli ka Khana, Dehlnavi Cuisine, Purani Dilli Zayka
+Last updated: December 2026
+
+## Overview
+Positioned along the Yamuna floodplains at the crossroads of the Indo-Gangetic belt and Rajasthan's arid fringe, Delhi's cuisine is an urban palimpsest shaped by centuries of imperial courts, merchant settlements, and post-1947 migrations. Hot summers, brief monsoons, and foggy winters dictate distinct seasonal menus rooted in wheat, pulses, mustard oil, and dairy, while the spice profile balances delicate royal aromatics—mace, green cardamom, saffron, and rosewater—with sharp street-side tang from *amchur* (dried mango powder), *hing* (asafoetida), black salt, and roasted cumin. Rather than a single homogeneous tradition, Dehlnavi food weaves together Mughal *karkhanas* of Shahjahanabad, strictly vegetarian Baniya and Jain households, syncretic Kayastha kitchens, rustic Jat and Gujjar village hearths on the urban fringe, and Punjabi refugee influences that reshaped modern Delhi.
+
+## Staple Everyday Meals
+In traditional Shahjahanabadi and older Delhi households, everyday meals revolve around seasonal *sabzis*, slow-simmered *dals*, and freshly griddled wheat *rotis* or *parathas*, accompanied by plain curd, *boondi raita*, and crisp homemade *achaar*. Morning breakfasts in historic *mohallas* often feature *bedmi poori*—puffed fried flatbreads stuffed with coarsely ground, spiced *urad dal*—ladled with thin, tangy *aloo ki sabzi* spiced with fennel and *hing*, or crisp *nagori* semolina puris paired with *sooji halwa*. In Old Delhi's Muslim neighborhoods, mornings begin at neighborhood *tandoor* bakeries picking up fermented *khameeri roti*, *sheermal*, or flaky *baqarkhani* alongside *nihari* or *paya* broth, while outer rural settlements historically favored hearty *bajra* rotis, fresh *makkhan*, and buttermilk.
+
+## Signature Dishes and Regional Specialties
+Old Delhi's culinary fame rests on both courtly Mughlai lineages and inventive street specialties. Beyond ubiquitous *butter chicken*—whose modern tomato-butter gravy took shape in mid-century Daryaganj refugee kitchens—heritage Purani Dilli tables prize overnight-simmered *mutton nihari* finished with bone marrow, smoky *seekh* and *shami kebabs*, nutty *badam pasanda*, and layered *yakhni pulao*. Equally vital yet less heralded outside specialist circles is Delhi's Kayastha cuisine, practiced by families who served as Mughal and colonial scribes; their kitchens marry Hindu festival customs with Persianate slow-cooking in dishes like *keema-bhare karele* (spiced minced meat stuffed into bitter gourd), *kaleji*, and complex *potli masala* curries. Vegetarian Baniya and Jain traditions of Kinari Bazaar and Chawri Bazaar shine in *Paranthe Wali Gali*'s ghee-fried stuffed parathas (ranging from radish and *rabri* to lemon and mint), *raswali matar*, sun-dried *mangodi* curries, and refreshing un-fried *kulle ki chaat*—hollowed-out cucumbers, tomatoes, potatoes, or oranges filled with chickpeas, pomegranate seeds, and black salt—alongside crisp *aloo tikki* and *dahi bhalla papdi*.
+
+## Festive and Ritual Foods
+Festivals and winter chill transform Delhi's streets and domestic kitchens alike. On crisp January mornings, Chandni Chowk vendors whip sweetened raw milk left under overnight dew into cloud-like *daulat ki chaat* crowned with saffron, *khoya*, and silver *varq*, while Mughal-era *shahi tukda*—ghee-fried bread soaked in syrup and blanketed with saffron *rabri*—graces Eid tables alongside *sheer khurma*. At the Dargah of Hazrat Nizamuddin Auliya, Sufi Basant brings offerings of yellow mustard blossoms and saffron-tinted *zarda* sweet rice. Holi and late winter feature spiced *gujiyas* and sun-fermented *kanji vadas*, while Diwali and wedding feasts in Old Delhi highlight *karachi halwa*, *sohan halwa*, and ghee-laden *jalebis*.
+
+## Cooking Techniques and Beverages
+Dehlnavi culinary craft relies heavily on patience and heat control: slow *dum* steaming in sealed copper *degs*, overnight simmering on low coal embers for *nihari* and *haleem*, and intense radiant baking inside clay *tandoors* for *khameeri* breads. Traditional Baniya kitchens preserve summer surpluses as sun-dried *mangodis* and *papads*, while winter markets celebrate probiotic *kali gajar ki kanji*—dark purple carrots fermented with crushed mustard seeds in earthenware *matkas*. Alongside *kulhad masala chai* and saffron-almond *badam milk*, warm weather revives rose-infused *sharbat-e-mohabbat*, tart *shikanji*, and *bel* (wood-apple) coolers.
+
+## Related Pages
+See also: Festivals of Delhi, Rituals of Delhi, Traditional Clothing of Delhi, Food of Haryana, Food of Uttar Pradesh

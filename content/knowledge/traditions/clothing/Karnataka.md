@@ -1,0 +1,26 @@
+# Traditional Clothing of Karnataka
+Category: clothing
+Region: Karnataka
+Also known as: Ilkal Saree, Mysore Silk, Panche, Kodava Kupya, Kasuti
+Last updated: December 2026
+
+## Overview
+Spanning the mist-draped Western Ghats, the Karavali coast, the royal plateau of Mysuru, and the semi-arid plains of North Karnataka, Karnataka's traditional clothing reflects striking ecological and cultural diversity. Shaped by Chalukya, Vijayanagara, and Wadiyar royal patronage alongside distinct regional communities—from North Karnataka weavers to the martial Kodavas of Kodagu and nomadic Lambanis—Kannadiga dress unites minimalist mulberry silk elegance, rugged agrarian cottons, and intricate hand-counted embroidery.
+
+## Women's Traditional Attire
+Women across most of Karnataka wear the saree in a six-yard *Nivi* drape, though regional weaves and blouses define local character. In North Karnataka, women pair rustic cotton-and-silk *Ilkal* sarees with traditional *Guledgudda Khana* (khun) blouses featuring small dobby-weave motifs. Coastal Karavali women favor breathable, checkered *Udupi* handloom cottons, while Mysuru and Bengaluru weddings showcase lustrous *Mysore Silk* or three-shuttle *Molakalmuru* silk sarees. In the hill district of Kodagu (Coorg), Kodava women follow a wholly unique drape: the pleats are tucked neatly at the *back* of the waist rather than the front, and the *pallu* is brought over the right shoulder and pinned, traditionally accompanied by a patterned headscarf (*vastra* or *joplata*) during ceremonies. Elsewhere, Sandur Lambani women wear vibrant red or blue *phetiya* skirts and bodices encrusted with geometric needlework, cowrie shells, and mirrors.
+
+## Men's Traditional Attire
+Traditional Kannadiga menswear revolves around the *panche* (dhoti), an unstitched white or cream cotton wrap fastened around the waist, worn with a crisp *angi* (shirt) or kurta and a woven *angavastra* draped over the shoulder. For weddings, *Dasara* festivities, and temple rituals, men wear silk *pattu panches* with fine gold *zari* borders. In Kodagu, Kodava men wear an iconic ceremonial ensemble: a dark wrap-around coat called the *kupya*, tied tightly at the waist with a gold-embroidered crimson sash (*chale*) into which an ornate ancestral dagger (*peeche kathi*) is tucked, paired with a flat turban.
+
+## Headgear, Jewellery, and Handloom Textiles
+No garment symbolizes royal Karnataka more vividly than the *Mysore Peta*, a gold-laced silk turban historically worn by the Wadiyar kings and courtiers that today honors scholars, artists, and dignitaries across the state. Karnataka's Geographical Indication (GI)-protected textiles span the breadth of the state: pure mulberry-silk and real gold-zari *Mysore Silk* (manufactured since 1912); *Ilkal* sarees famed for the *tope teni* looping technique that joins cotton bodies to silk pallus; sturdy, multi-striped *Patteda Anchu* cottons; *Molakalmuru* silks with temple-chariot motifs; coastal *Udupi* sarees; and *Guledgudda Khana* blouse fabric. Two renowned embroideries—*Kasuti* of Dharwad, worked entirely by counting threads without knots so both sides look identical with temple *gopura* and chariot motifs, and *Sandur Lambani* mirror-work—hold GI recognition. Traditional jewellery includes *Kasu Haar* coin necklaces, serpent-shaped *Vanki* armlets, *Putli Haar* bead necklaces, *Mundale* forehead ornaments, and *Bugadi* upper-ear studs.
+
+## Wedding and Bridal Attire
+Karnataka brides traditionally wear rich mulberry *Mysore Silk*, *Ilkal*, or *Kanchipuram* sarees in auspicious greens, reds, golds, or creams, while traditional Brahmin ceremonies often call for a nine-yard *navari*-style drape. Karnataka brides of the Kodava community in Kodagu follow a distinct martial heritage by wearing vibrant red or maroon silk sarees with pleats tucked at the back, the *pallu* pinned over the right shoulder, and a sheer *musku* veil. Karnataka brides showcase intricate gold ornaments including *Kasu Haar* coin necklaces, *Vanki* armlets, *Putli Haar* strands, *Bugadi* upper-ear studs, green glass bangles, and community-specific wedding pendants such as the Kodava *Pathaak* coin medallion. Karnataka brides wear a delicate *Mundale* forehead ornament along the hair parting and a traditional *Bashinga* coronet crafted from pith, beads, or flowers to ward off the evil eye during *muhurtha* rituals. Karnataka brides are matched by grooms wearing a cream *pattu panche* with a gold *angavastra* and ceremonial *Mysore Peta* turban, or, in Kodava weddings, a dark *kupya* coat cinched by a crimson *chale* sash holding an ancestral *peeche kathi* dagger.
+
+## Contemporary Usage
+While Western attire and salwar suits dominate daily urban life in Bengaluru, Mysuru, and Mangaluru, handloom sarees and *panches* remain indispensable during Mysuru Dasara, Ugadi, and weddings. Younger generations increasingly revive *Ilkal* cottons, *Guledgudda Khana* jackets, and knotless *Kasuti* stoles for everyday ethnic fashion while supporting cooperative looms against power-loom imitations.
+
+## Related Pages
+See also: Traditional Clothing of Kerala, Traditional Clothing of Tamil Nadu, Food of Karnataka, Festivals of Karnataka, Mysuru Dasara

@@ -152,6 +152,13 @@ GOOGLE_OAUTH_CLIENT_ID = os.environ.get("GOOGLE_OAUTH_CLIENT_ID", "").strip()
 CHATBOT_API_URL = os.environ.get("CHATBOT_API_URL", "").strip().rstrip("/")
 CHATBOT_REGISTER_SECRET = os.environ.get("CHATBOT_REGISTER_SECRET", "").strip()
 CHATBOT_TIMEOUT_SECONDS = int(os.environ.get("CHATBOT_TIMEOUT_SECONDS", "45"))
+GROQ_API_KEY = os.environ.get("GROQ_API_KEY", "").strip()
+GROQ_MODEL = os.environ.get("GROQ_MODEL", "llama-3.1-8b-instant").strip()
+GROQ_TIMEOUT_SECONDS = int(os.environ.get("GROQ_TIMEOUT_SECONDS", "30"))
+GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "").strip()
+GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "gemini-3.5-flash-lite").strip()
+OPENROUTER_API_KEY = os.environ.get("OPENROUTER_API_KEY", "").strip()
+OPENROUTER_MODEL = os.environ.get("OPENROUTER_MODEL", "meta-llama/llama-3.3-70b-instruct:free").strip()
 
 
 def postgres_db_config() -> dict:

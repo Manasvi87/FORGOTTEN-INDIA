@@ -1,0 +1,22 @@
+# Rituals of Rajasthan
+Category: rituals
+Region: Rajasthan
+Also known as: Vivah Dastoor, Gangaur, Kuan Pujan, Pabuji ki Phad, Mausar
+
+## Overview
+Across the Thar Desert, the Aravalli hills, and the eastern plains of Mewar, Marwar, and Hadoti, Rajasthan's rituals weave Vedic *sanskars* together with pastoral resilience, Rajput courtly etiquette, and deep ecological reverence. Life in an arid landscape shapes ceremonies that honor water, livestock, and clan deities (*Kuldevi*), from desert hamlets to historic havelis. Communities as varied as Rajputs, Marwari merchants, Jats, Meenas, Bhils, and the conservationist Bishnois maintain living traditions rich in folk balladry, vibrant textiles, and communal solidarity.
+
+## Birth, Naming, and Coming-of-Age Rites
+Childbirth customs in Rajasthan surround mother and infant with warmth, protection, and gratitude to water. Expectant mothers traditionally return to their maternal home (*pehar*) for their first delivery. Immediately after birth, *Jatakarma* is observed by touching honey or ghee to the newborn's lips, followed by *Chhatti* and *Namkaran* around the eleventh day, when an astrologer selects an auspicious name from the *kundali* and elders whisper it into the baby's ear. In arid settlements, one of the most cherished post-natal customs is *Kuan Pujan* ("worship of the well"): dressed in festive *leheriya* or *poshak*, the recovered mother leads womenfolk singing folk songs to a local well or stepwell, offering vermilion, turmeric, and grain to thank water deities for sustaining both household and newborn. *Jhadula* (first hair tonsure) is later performed at a shrine of the family *Kuldevi* or *Bheruji*.
+
+## Marriage Customs and Wedding Rituals
+Rajasthani weddings (*Vivah Dastoor*) unfold over days of ceremonial pageantry and kinship obligations. After *Sagai* and *Ganpati Sthapana*, women apply *Pithi* (turmeric-sandalwood paste) while singing teasing *banna-banni* folk songs. A defining emotional milestone is *Mahira* or *Bhaat*, in which the maternal uncle (*mama*) arrives with ceremonial gifts, textiles, and ornaments for his sister's family, reaffirming lifelong maternal support. When the groom's *baraat* reaches the bride's threshold—often riding a mare and wearing a *safa* turban—he performs the iconic *Toran* ritual, striking a wooden emblem hung above the doorway with a neem branch or sword to signify protection and readiness. Inside the *mandap*, *Kanyadaan* and seven circumambulations (*Pheras*) around the sacred fire bind the couple, while tribal Bhil and Garasia communities preserve distinct customs including negotiated bride-wealth (*dapa*) and partner-choice fairs.
+
+## Household, Temple, and Seasonal Rituals
+Household devotion centers on ancestral *Kuldevis*—such as Karni Mata, Naganechi Ji, or Jeen Mata—honored during *Navratri* and major life transitions. Among desert communities, *Bhopa* priest-bards unfurl the painted cloth scroll of *Pabuji ki Phad* at night, playing the bowed *ravanhattha* to invoke the fourteenth-century folk hero for cattle protection and healing. Women anchor the seasonal calendar through *Gangaur*, crafting and worshipping clay idols of Gauri and Isar for marital harmony before grand water immersions, and *Teej*, welcoming monsoon rains on floral swings in green *leheriya* attire. Uniquely, the Bishnoi community of western Rajasthan treats the protection of *Khejri* trees and wildlife as sacred daily dharma under Guru Jambheshwar's twenty-nine tenets.
+
+## Funeral and Ancestral Rites
+Funeral practices combine solemn Vedic protocol with enduring community bonds. Adults are cremated with the eldest son lighting the pyre, and ashes are later immersed at Pushkar, Haridwar, or the Baneshwar confluence, though the Bishnoi community traditionally practices burial in respect for trees and non-violence. Mourning concludes on the twelfth day (*Barahvin*) with purification prayers, *Shraddha* offerings to *pitris*, and *Pagri Dastoor*, where the heir receives a white or colored turban from maternal kin. Historically, many rural communities also held *Mausar* (or *Nukta*)—a large memorial feast honoring departed elders—though contemporary Rajasthani reform movements increasingly discourage extravagant *Mausar* spending to spare bereaved families debt.
+
+## Related Pages
+See also: Traditional Clothing of Rajasthan, Food of Rajasthan, Rituals of Gujarat, Gangaur, Teej

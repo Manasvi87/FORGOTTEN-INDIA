@@ -578,9 +578,8 @@ class TextsAudioViewTests(APITestCase):
 
 
 class GuideEndpointTests(APITestCase):
-    def test_guide_ask_proxies_colab_endpoint_and_falls_back_to_archive(self) -> None:
-        from apps.accounts.models import User
-        from apps.traditions.models import GuideEndpointConfig
+    def test_guide_ask_uses_groq_rag_and_falls_back_to_archive(self) -> None:
+        from apps.traditions.models import DidYouKnowFact, KnowledgeChunk, RegionalTradition
 
         tradition = Tradition.objects.create(
             slug="diya-lighting",
@@ -601,67 +600,110 @@ class GuideEndpointTests(APITestCase):
             citation="Ashvalayana Grhyasutra 1.9",
             verification_status=Claim.VerificationStatus.VERIFIED,
         )
-
-        # Unauthenticated registration fails, staff succeeds
-        unauth = self.client.post(
-            "/api/guide/register/",
-            {"api_url": "https://demo-colab.trycloudflare.com"},
-            format="json",
+        RegionalTradition.objects.create(
+            slug="rituals-kerala",
+            domain=RegionalTradition.Domain.RITUALS,
+            region="Kerala",
+            title="Rituals of Kerala",
+            overview="Kerala's ritual heritage includes nilavilakku lamps, sarpakkavu groves, and Onam.",
+            sections=[{"heading": "Household Rituals", "body": "Onam and Vishu anchor seasonal rites."}],
         )
-        self.assertEqual(unauth.status_code, status.HTTP_403_FORBIDDEN)
-
-        staff = User.objects.create_user(
-            full_name="Staff Admin",
-            email="staff@example.com",
-            password="Password123!",
-            is_staff=True,
+        DidYouKnowFact.objects.create(
+            slug="dyk-mundaka-test",
+            title="National Motto",
+            category="Texts & Ideas",
+            region="Pan-Indian",
+            fact="Satyameva Jayate originates from Mundaka Upanishad 3.1.6.",
+            detail="Adopted beneath the Ashoka Lion Capital.",
+            source_label="Mundaka Upanishad 3.1.6",
         )
-        self.client.force_authenticate(user=staff)
-        reg = self.client.post(
-            "/api/guide/register/",
-            {"api_url": "https://demo-colab.trycloudflare.com"},
-            format="json",
+        KnowledgeChunk.objects.create(
+            slug="chunk-kerala-onam",
+            scope=KnowledgeChunk.Scope.TRADITIONS,
+            domain="rituals",
+            region="Kerala",
+            title="Rituals of Kerala",
+            section_heading="Seasonal Rituals",
+            source_label="Rituals of Kerala",
+            content="Onam is Kerala's harvest festival celebrated with Pookkalam and Sadya.",
         )
-        self.assertEqual(reg.status_code, status.HTTP_200_OK)
-        self.assertEqual(
-            GuideEndpointConfig.objects.get(name="default").api_url,
-            "https://demo-colab.trycloudflare.com",
-        )
-        self.client.force_authenticate(user=None)
 
-        # Successful Colab forwarding
-        with patch(
-            "apps.traditions.guide._call_colab_chat",
-            return_value={
-                "question": "Why light a lamp?",
-                "answer": "Lighting a diya marks sacred attentiveness before study or prayer.",
-                "mode": "colab",
-                "intent": "tradition_question",
-                "confidence": 0.95,
-                "sources": ["Everyday Practices"],
-                "tradition": "",
-                "today": "",
-                "claims": [],
-            },
-        ) as mock_colab:
-            resp = self.client.post(
-                "/api/guide/ask/",
-                {"question": "Why light a lamp?", "lang": "en"},
-                format="json",
-            )
-            self.assertEqual(resp.status_code, status.HTTP_200_OK)
-            self.assertEqual(resp.data["mode"], "colab")
-            self.assertEqual(resp.data["intent"], "tradition_question")
-            mock_colab.assert_called_once()
+        # Successful Groq RAG flow
+        with self.settings(GROQ_API_KEY="gsk_test_dummy", GEMINI_API_KEY="", OPENROUTER_API_KEY=""):
+            with patch(
+                "apps.traditions.guide._call_groq_chat",
+                return_value={
+                    "question": "What is Kerala's famous festival?",
+                    "answer": "Onam is Kerala's signature harvest festival featuring Pookkalam and Sadya.",
+                    "mode": "groq",
+                    "intent": "tradition_question",
+                    "confidence": 0.92,
+                    "sources": ["Rituals of Kerala"],
+                    "tradition": "",
+                    "today": "",
+                    "claims": [],
+                },
+            ) as mock_groq:
+                resp = self.client.post(
+                    "/api/guide/ask/",
+                    {"question": "What is Kerala's famous festival?", "lang": "en"},
+                    format="json",
+                )
+                self.assertEqual(resp.status_code, status.HTTP_200_OK)
+                self.assertEqual(resp.data["mode"], "groq")
+                self.assertEqual(resp.data["intent"], "tradition_question")
+                mock_groq.assert_called_once()
+                self.assertTrue(len(mock_groq.call_args.kwargs["chunks"]) >= 1)
 
-        # Automatic fallback to live DB archive if Colab fails/times out
-        with patch("apps.traditions.guide._call_colab_chat", side_effect=TimeoutError("timed out")):
-            fallback = self.client.post(
-                "/api/guide/ask/",
-                {"question": "Lighting a Lamp", "lang": "en"},
-                format="json",
-            )
-            self.assertEqual(fallback.status_code, status.HTTP_200_OK)
-            self.assertEqual(fallback.data["mode"], "archive_fallback")
-            self.assertIn("Lighting a Lamp", fallback.data["sources"])
-            self.assertEqual(len(fallback.data["claims"]), 1)
+        # Automatic fallback to Gemini when Groq is absent/fails, then to live DB archive
+        with self.settings(GROQ_API_KEY="", GEMINI_API_KEY="AIza_test_dummy", OPENROUTER_API_KEY=""):
+            with patch(
+                "apps.traditions.guide._call_gemini_chat",
+                return_value={
+                    "question": "What is Kerala's famous festival?",
+                    "answer": "Onam is Kerala's harvest festival celebrated with Pookkalam and Sadya.",
+                    "mode": "gemini",
+                    "intent": "tradition_question",
+                    "confidence": 0.92,
+                    "sources": ["Rituals of Kerala"],
+                    "tradition": "",
+                    "today": "",
+                    "claims": [],
+                },
+            ) as mock_gemini:
+                gem_resp = self.client.post(
+                    "/api/guide/ask/",
+                    {"question": "What is Kerala's famous festival?", "lang": "en"},
+                    format="json",
+                )
+                self.assertEqual(gem_resp.status_code, status.HTTP_200_OK)
+                self.assertEqual(gem_resp.data["mode"], "gemini")
+                mock_gemini.assert_called_once()
+
+        with self.settings(GROQ_API_KEY="gsk_test_dummy", GEMINI_API_KEY="", OPENROUTER_API_KEY=""):
+            with patch("apps.traditions.guide._call_groq_chat", side_effect=TimeoutError("timed out")):
+                fallback = self.client.post(
+                    "/api/guide/ask/",
+                    {"question": "Lighting a Lamp", "lang": "en"},
+                    format="json",
+                )
+                self.assertEqual(fallback.status_code, status.HTTP_200_OK)
+                self.assertEqual(fallback.data["mode"], "archive_fallback")
+                self.assertIn("Lighting a Lamp", fallback.data["sources"])
+                self.assertEqual(len(fallback.data["claims"]), 1)
+
+        # Regional traditions and Did You Know endpoints serve DB records cleanly
+        reg_resp = self.client.get("/api/regional-traditions/", {"domain": "rituals", "region": "Kerala"})
+        self.assertEqual(reg_resp.status_code, status.HTTP_200_OK)
+        self.assertEqual(reg_resp.data["count"], 1)
+        self.assertEqual(reg_resp.data["results"][0]["region"], "Kerala")
+
+        dyk_resp = self.client.get("/api/did-you-know/")
+        self.assertEqual(dyk_resp.status_code, status.HTTP_200_OK)
+        self.assertEqual(dyk_resp.data["count"], 1)
+        self.assertEqual(dyk_resp.data["results"][0]["id"], "dyk-mundaka-test")
+
+        # Global search covers RegionalTradition and DidYouKnowFact too
+        search_resp = self.client.get("/api/search/", {"q": "Kerala"})
+        self.assertEqual(search_resp.status_code, status.HTTP_200_OK)
+        self.assertEqual(len(search_resp.data["regionalTraditions"]), 1)

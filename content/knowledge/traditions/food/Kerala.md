@@ -1,0 +1,22 @@
+# Food of Kerala
+Category: food
+Region: Kerala
+Also known as: Malayali Bhakshanam, Nadan Food, Malabar Cuisine, Sadya
+
+## Overview
+Positioned along the Arabian Sea between lush coastal backwaters and the spice-covered Western Ghats, Kerala possesses a cuisine shaped equally by tropical abundance and centuries of maritime exchange with Arab, Jewish, and European traders. Coconut permeates every layer of the kitchen—pressed into aromatic cooking oil, freshly grated into stir-fries, or extracted into thick and thin milk—alongside red parboiled *matta* rice, tapioca (*kappa*), plantains, and abundant freshwater and marine fish. Native black pepper, cardamom, cloves, curry leaves, shallots, fresh ginger, and smoky *kudampuli* (Malabar tamarind or brindle berry) define a flavor profile that spans delicate coconut-milk stews to deeply fiery coastal curries.
+
+## Staple Everyday Meals
+A traditional *nadan* (homestyle) Kerala lunch centers on a hearty mound of steaming red *matta choru* (rice) accompanied by *kootan*—liquid gravies such as yogurt-based *pulissery*, *moru curry*, or *sambar*—alongside finely chopped, coconut-tossed vegetable stir-fries (*thoran*) and thick mixed-vegetable *avial* finished with raw coconut oil and curd. Non-vegetarian households pair rice with tangy, bright-red *meen mulakittathu* fish curry, while boiled tapioca (*kappa*) mashed with turmeric and eaten with fiery shallot-and-*kudampuli* fish curry remains a cherished comfort staple across backwater villages. Mornings feature *puttu*—steamed cylinders of coarse rice flour layered with grated coconut—served with black chickpea *kadala* curry or ripe banana, alongside lacy *appam*, string hoppers (*idiyappam*), and crisp *dosa*.
+
+## Signature Dishes and Regional Specialties
+Kerala's food varies vividly across northern Malabar, central Syrian Christian (*Nasrani*) communities, and southern Travancore. Influenced by centuries of Indian Ocean trade, Malabar's Moplah kitchens excel in delicate *Thalassery biryani* layered with fragrant short-grain *kaima* rice, crisp deep-fried cumin-and-shallot *neypathal* flatbreads, meat-stuffed layered *irachi pathil* crepes, sweet plantain-and-coconut *unnakaya* dumplings, and popular tea-shop *kozhi kaal* fritters. Across Kottayam and the Kuttanad backwaters, Syrian Christian cuisine leans boldly on vinegar, black pepper, and dark roasted spices in *tharavu roast* (slow-cooked duck roast), creamy coconut-milk *duck mappas* paired with toddy-fermented *kallappam*, and banana-leaf-wrapped *karimeen pollichathu* (pearl spot fish). Southern Travancore blends rich coconut-and-yam *erissery* and *kootu* curries with rustic, raw-mango-infused coastal seafood.
+
+## Festive and Ritual Foods
+The grand vegetarian *Onam Sadya*, served on a fresh green banana leaf, brings together more than twenty seasonal dishes in a prescribed sequence. Across central and southern Kerala, diners begin with *parippu* (yellow moong dal), ghee, and crisp *pappadam* before moving to *sambar*, delicate ash-gourd *olan* simmered in coconut milk, tangy ginger-tamarind *puli inji*, and *vellarikka* (yellow cucumber) or bitter-gourd *pachadi*—whereas northern Malabar sadyas often omit *parippu* or incorporate community-specific meat courses. Feasts culminate in rich *payasams*, led by caramelized jaggery-and-coconut-milk *ada pradhaman* and rosy, slow-reduced milk *palada payasam*. During *Vishu* (the Malayalam New Year), families prepare comforting *vishu kanji*—rice porridge simmered with coconut milk and cumin—and ghee-fried banana-and-jaggery *unniyappam*.
+
+## Cooking Techniques and Beverages
+Heirloom Kerala kitchens depend on porous clay *manchatti* pots and soapstone *kalchatti* vessels, prized for mellowing *kudampuli* acidity and retaining slow, even heat in fish curries. Wide, heavy bell-metal *urulis* simmer large batches of *avial* and *payasam* without scorching, while vertical *puttu kutti* cylinders steam breakfast cakes atop copper or steel water pots. Beverages soothe the humid tropical climate and balance rich feasts: *sambharam*—diluted buttermilk infused with crushed shallots, green chillies, ginger, and curry leaves—aids digestion after a *Sadya*, while caffeine-free *chukku kaapi* brews dried ginger (*chukku*), black peppercorns, coriander seeds, and palm jaggery into a warming monsoon and Ayurvedic tonic.
+
+## Related Pages
+See also: Traditional Clothing of Kerala, Festivals of Kerala, Rituals of Kerala, Food of Tamil Nadu, Food of Karnataka

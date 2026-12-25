@@ -1,0 +1,22 @@
+# Rituals of Jammu and Kashmir
+Category: rituals
+Region: Jammu and Kashmir
+Also known as: Kashmiriyat Traditions, Dogra Reeti-Riwaj, Kashur Sanskar
+
+## Overview
+The rituals of Jammu and Kashmir reflect a layered cultural geography spanning the Kashmir Valley, the Shivalik hills and plains of Jammu, and high-altitude pastoral pastures. Across Kashmiri Muslim, Kashmiri Pandit, Dogra Hindu, and semi-nomadic Gujjar and Bakerwal communities, spiritual life blends scriptural observance with deeply rooted indigenous folklore (*Kashmiriyat* and Dogri heritage). Music, sacred culinary hospitality, ancestral deity veneration, and seasonal shrines bind households across diverse valleys and faiths.
+
+## Birth, Naming, and Coming-of-Age Rites
+Welcoming a child carries distinct regional cadences across the Union Territory. In Kashmiri Muslim and Gujjar-Bakerwal households, an elder whispers the *Adhan* into the newborn's ear and touches honey or sugar to the lips (*tahneek*), followed by congratulatory neighbor visits (*gaawh*), *Aqiqah* thanksgiving feasts, and *Sunnat* rites for boys. Among Kashmiri Pandits, purification culminates in sixth-day *Zanana* baths where female elders bless the baby, later followed by *Wisawun* (*Mundan*), in which the child's first shaved hair is weighed against silver or gold donated to charity, and *Yagnopavit* (sacred thread initiation). In the Jammu plains and hills, Dogra families mark births with celebratory sweets, *Namkaran* horoscopes prepared by family priests, and *Mundan* pilgrimages to local *Kuldevta* shrines.
+
+## Marriage Customs and Wedding Rituals
+Weddings across Jammu and Kashmir are multi-day social and musical spectacles. In the Kashmir Valley, both Muslim and Pandit weddings echo with **Wanvun**—polyphonic chorus songs sung in circles by women wearing *pherans* to bless the couple and ward off misfortune. Kashmiri Muslim weddings progress through *Mehendiraat* (*Maenzraat*), the *Nikah* contract, *Rukhsati*, and the monumental **Wazwan** feast, where master *Wazas* prepare multi-course meat dishes served four-to-a-plate on large copper *tramis*. Kashmiri Pandit weddings (*Kashur Vivah*) begin with *Kasamdry* vows, ritual house-cleaning (*Livun*), and floral doorway *Krool*, followed by *Maenziraat*, the sacred **Devgon** *havan* invoking *Kuldevtas* to transition into householder life, and *Lagan* featuring *Posh Puja*, where kin shower flower petals over a red cloth covering the couple. In Jammu, Dogra weddings revolve around *Rokka*, maternal-uncle purification rites (*Saant*), *Suhaag* and *Ghorian* folk songs, *Barat* processions, and *Paani Vaarna* threshold welcomes, while Gujjar-Bakerwal weddings follow tribal *Rivaj* custom with community feasts and *Lehri* folk music.
+
+## Household, Temple, and Seasonal Rituals
+Devotional life in Jammu and Kashmir centers on ancestral deities, Sufi shrines, and mountain festivals. For Kashmiri Pandits, **Herath** (Shivaratri, observed on *Trayodashi* rather than *Chaturdashi*) is the supreme household festival: earthen pots (*vatuk*) representing Shiva, Parvati, and Bhairava retinues are worshipped with soaked walnuts later shared as *prasad*, followed by *Salam* visits from Muslim neighbors. Across the Valley, reverence for Sufi saints at historic *ziarats*—such as Hazratbal and Charar-e-Sharif—joins daily mosque prayers. In Jammu's middle hills, Dogra farmers revere their *Kulkuldevta* and perform the nocturnal **Kud** folk dance around bonfires with *dhol*, flutes, and *narsinghas* to thank *Gramdevtas* for protecting crops and cattle, alongside vibrant community *mailas* (shrine fairs).
+
+## Funeral and Ancestral Rites
+Final rites follow each community's sacred injunctions with deep neighborly solidarity. Kashmiri Muslims and Gujjar-Bakerwals perform *Ghusl* (ritual washing), *Kafan* shrouding, collective *Namaz-e-Janaza*, and burial in local *mazaars*; neighbors supply meals during three days of *Pursah* condolences, culminating in graveyard *Fateha* prayers on the fourth day (*Chaharum*) and subsequent tenth- and fortieth-day (*Chehlam*) observances. Kashmiri Pandits and Dogras conduct Vedic cremation near local rivers, immerse ashes (*Asthi Visarjan*) in sacred waters, and observe thirteen-day *Shraddha* rites and annual ancestral offerings.
+
+## Related Pages
+See also: Festivals of Jammu and Kashmir, Traditional Clothing of Jammu and Kashmir, Food of Jammu and Kashmir, Rituals of Ladakh, Rituals of Himachal Pradesh

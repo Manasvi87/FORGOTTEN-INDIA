@@ -1,0 +1,22 @@
+# Food of Chandigarh
+Category: food
+Region: Chandigarh
+Also known as: Chandigarh Cuisine, Tricity Dhaba Food, Punjabi-Haryanvi Cuisine
+
+## Overview
+Nestled at the foothills of the Shivalik range with blistering summers, brief monsoons, and crisp, sunny winters, Chandigarh possesses a culinary identity shaped by its dual role as the shared capital of Punjab and Haryana and its planned modernist layout. While the grid-planned sectors designed by Le Corbusier reflect an urban, cosmopolitan sensibility, the Union Territory's kitchens and historic villages—such as Burail, Mani Majra, and Attawa—remain deeply anchored in agrarian North Indian foodways. Wheat, basmati rice, maize, mustard greens, chickpeas, and abundant dairy form the backbone of the pantry. Flavor profiles favor warming whole spices like cumin, coriander, dry ginger, black cardamom, and garam masala, mellowed generously with fresh white butter (*safed makhan*), clarified butter (*desi ghee*), and tangy dried pomegranate seeds (*anardana*) or raw mango (*amchoor*).
+
+## Staple Everyday Meals
+In Chandigarh households, everyday eating balances Punjabi richness with rustic Haryanvi simplicity. Mornings typically begin with stuffed whole-wheat *parathas* filled with spiced mashed potato (*aloo*), grated radish (*mooli*), or cauliflower (*gobhi*), accompanied by homemade white butter, tangy mango or lemon pickle, and cool yogurt. Midday and evening meals center on freshly rolled *phulkas* or *tandoori rotis* served alongside slow-simmered lentils such as yellow *moong-masoor dal*, creamy *dal makhani* made from whole black gram (*urad*) and kidney beans, or tangy *kadhi pakora*. In Haryanvi-influenced homes and older rural pockets, winter lunches frequently feature coarse *bajra* (pearl millet) or *makki* (maize) flatbreads paired with *sarson da saag* (mustard and bathua greens), *kachri ki chutney* made from wild desert melons, and bowls of freshly churned curd.
+
+## Signature Dishes and Regional Specialties
+Beyond home kitchens, Chandigarh's culinary fame rests on its Tricity (Chandigarh, Mohali, and Panchkula) *dhaba* and street-food ecosystem. Classic institutions such as Pal Dhaba in Sector 28 draw generations of diners for smoky *tandoori* chicken, rich butter chicken, and slow-cooked mutton curries. Equally iconic are crisp *Amritsari kulchas*—tandoor-baked flatbreads stuffed with spiced potato or paneer and served with dark, spiced *pindi chole* and tamarind-onion chutney. Everyday local favorites include morning *bharwa chole kulche* near college gates in Sector 10, late-night *aloo-pyaz parathas* sold from handcarts (*rehris*) near Sector 16, and spicy *chaat* and *golgappas* at longtime stalls in Sector 34 and Sector 22. Panjab University's Student Centre (StuC) and Sector 15's bustling market add a vibrant youth-driven layer of cold coffee frappes, *bun samosas*, and localized Indo-Chinese noodles.
+
+## Festive and Ritual Foods
+Seasonal harvests and community festivals structure Chandigarh's celebratory cooking. During *Lohri* in mid-winter, families gather around bonfires tossing puffed rice, popcorn, peanuts, and sesame-jaggery *revri* and *gajak* into the flames, while kitchens prepare batches of *pinni* (dense roasted wheat-flour, *gond*, and nut laddoos) and crumbly *panjiri*. On *Baisakhi*, which marks the spring wheat harvest, *meethe chawal* (saffron-and-cardamom-scented sweet yellow rice) and *kadhi chawal* grace festive tables. Monsoon *Teej* brings the mandatory pairing of *kheer* (slow-simmered rice pudding) and *pudas* (fennel-and-jaggery sweet pancakes), alongside community *langar* meals served at local gurdwaras during *Gurpurabs*.
+
+## Cooking Techniques and Beverages
+Traditional cooking relies heavily on clay *tandoors* fired with charcoal, slow-simmering in heavy brass or cast-iron pans, and vigorous *tadka* (tempering onions, ginger, garlic, and tomatoes in ghee). No meal is complete without *lassi*—freshly churned yogurt served in tall steel or brass tumblers, either salted with roasted cumin or sweetened with rosewater and topped with clotted *malai*. Summer afternoons also feature spiced *chaas* (buttermilk) and lemon *shikanji*, while winters invite *doodh patti* (milk-simmered tea) and warm turmeric-and-almond milk.
+
+## Related Pages
+See also: Traditional Clothing of Chandigarh, Food of Punjab, Food of Haryana, Rituals of Chandigarh, Teej

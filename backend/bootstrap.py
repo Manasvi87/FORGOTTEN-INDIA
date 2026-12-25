@@ -189,6 +189,7 @@ def run_bootstrap(*, force: bool = False, if_db_ready: bool = False) -> int:
     call_command("seed_archive")
     call_command("seed_debates")
     call_command("import_content", publish_traditions=True)
+    call_command("import_knowledge")
 
     _save_stamp_via_django(expected_stamp)
     elapsed = time.perf_counter() - started

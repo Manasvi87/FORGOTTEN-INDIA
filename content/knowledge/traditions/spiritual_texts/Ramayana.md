@@ -1,0 +1,20 @@
+# The Ramayana
+Category: spiritual_texts
+Region: Pan-Indian
+Also known as: Valmiki Ramayana, Adikavya, Chaturvimshati Sahasri Samhita, Ramcharitmanas
+Last updated: December 2026
+
+## Overview
+The Ramayana, traditionally attributed to the sage Valmiki (*Adikavi*, the first poet), is celebrated as *Adikavya*—India's first ornate poem—and a foundational *itihasa*. Composed in Sanskrit in roughly 24,000 verses (*Chaturvimshati Sahasri Samhita*), a number traditionally linked to the 24 syllables of the Gayatri Mantra, its core narrative likely took shape in the mid-to-late first millennium BCE before expanding into its classical form. Following Prince Rama of Ayodhya through palace exile, the abduction of Sita by Ravana, the alliance with Hanuman and the Vanaras, and the war in Lanka, the epic became a shared ethical and literary touchstone across South and Southeast Asia.
+
+## Structure and Critical Scholarship
+Valmiki's epic is organized into seven books (*kandas*) spanning over 500 chapters (*sargas*): *Bala Kanda* (childhood), *Ayodhya Kanda* (courtly intrigue and exile), *Aranya Kanda* (forest life and Sita's abduction), *Kishkindha Kanda* (alliance with Sugriva and Hanuman), *Sundara Kanda* (Hanuman's leap to Lanka), *Yuddha* or *Lanka Kanda* (the war), and *Uttara Kanda* (Rama's later reign). Following a rigorous manuscript methodology similar to BORI's, the Oriental Institute of the Maharaja Sayajirao University of Baroda produced the Critical Edition of the Valmiki Ramayana by comparing Northern and Southern recensions. As scholars and readers on *r/IndianHistory* frequently note, linguistic and thematic evidence indicates that Books 2 through 6 form the earliest stratum—depicting Rama primarily as an exemplary, steadfast human prince (*maryada purushottam*)—whereas the *Bala* and *Uttara Kandas* show signs of later expansion emphasizing his full cosmic divinity and subsequent episodes.
+
+## Regional Bhakti Masterpieces and Plural Traditions
+As the story traveled across languages, regional poets reinterpreted rather than merely translated Valmiki. In 12th-century Tamil Nadu, Kamban composed the *Ramavataram* (*Kamba Ramayanam*), merging classical Tamil poetics with devotional grandeur. In the 15th century, Krittivasa Thakur's *Krittivasi Ramayana* rooted the epic in Bengali domestic customs and riverine landscapes, Gona Budda Reddy's Telugu *Ranganatha Ramayana* popularized singable *dwipada* couplets, and Kumara Valmiki's Kannada *Torave Ramayana* rendered the tale in lyrical *Bhamini Shatpadi* meter. During the 16th-century Bhakti surge, Goswami Tulsidas wrote the Awadhi *Ramcharitmanas*, bringing the narrative to everyday North Indian households as a hymn to Rama as *Saguna Brahman*, while Thunchaththu Ezhuthachan's Malayalam *Adhyatma Ramayanam Kilipattu* framed the story as a parrot's song blending Advaita philosophy with devotion. Beyond Hindu traditions, Jain poet Vimalasuri's Prakrit *Paumacariya* (1st–3rd century CE) and the Buddhist Pali *Dasaratha Jataka* reshaped the characters to highlight non-violence, karma, and detachment.
+
+## Living Practice and Cultural Engagement
+Across India today, the Ramayana remains deeply woven into seasonal rituals and community life. Every autumn, *Ramlila* folk enactments—inscribed by UNESCO in 2008 as Intangible Cultural Heritage, with iconic stagings in Ramnagar (Varanasi) and Ayodhya—draw on Tulsidas's *Ramcharitmanas* ahead of Dussehra, while spring *Ramnavami* celebrates Rama's birth. In Kerala, the monsoon month of *Karkidakam* (July–August) is observed as *Ramayana Masam*, with families reading Ezhuthachan's *Kilipattu* at dusk. Devotees nationwide perform *Sundara Kanda Parayana* (reciting the fifth book) for courage and auspiciousness, and in Chhattisgarh, the egalitarian *Ramnami Samaj*—founded in the late 19th century—tattoos Rama's name across their bodies and garments as a caste-transcending expression of devotion.
+
+## Related Pages
+See also: The Mahabharata, Bhakti and Regional Literature, The Puranas, Diwali

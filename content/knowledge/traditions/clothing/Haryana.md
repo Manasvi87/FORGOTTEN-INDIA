@@ -1,0 +1,26 @@
+# Traditional Clothing of Haryana
+Category: clothing
+Region: Haryana
+Also known as: Haryanvi Pehnawa, Deshwali Veshbhusha
+Last updated: December 2026
+
+## Overview
+The traditional clothing of Haryana reflects the state's resilient agrarian lifestyle across the semi-arid plains of the Ghaggar-Yamuna basin, where scorching summers and brisk winters demand breathable yet sturdy garments. Rooted in rural village life among Jat, Ahir, Ror, Rajput, and Gujjar communities, Haryanvi attire balances pragmatic comfort for fieldwork with vivid colors and heavy silver ornaments that celebrate prosperity. While men historically prized crisp, unadorned white cotton as a mark of dignity, women embraced bold hues, shimmering borders, and folk embroidery that stood out vibrantly against dusty fields.
+
+## Women's Traditional Attire
+The quintessential ensemble of rural Haryanvi women consists of the *daman*, *kurti*, and *chunder*. The *daman* (also called *ghagra* or *ghaggri* in older local usage) is an ankle-length, generously flared pleated skirt stitched from yards of bright, patterned cotton or coarse handloom cloth, allowing effortless movement during agricultural chores and folk dances. Paired with it is a short, waist-length *kurti*—typically in a lighter or contrasting shade—or a closer-fitting bodice known as an *angia* in Ahir and southern belts. Completing the outfit is the *chunder* (or *odhni*), a long, lightweight veil bordered with *gota-patti* lace, sequins, or block prints; women traditionally tuck one corner into the front waistband of the *daman* and pull the upper fold over the head as a mark of respect before village elders.
+
+## Men's Traditional Attire
+For Haryanvi men, pristine white attire traditionally signified honor, cleanliness, and social standing. The classic outfit pairs a loose white cotton *kurta* with a *dhoti* wrapped neatly around the waist and legs for ventilation in intense summer heat, or straight-cut *pajamas* for travel and formal visits. During festivals, *panchayat* gatherings, and folk performances, men layer a sleeveless *kamri* (waistcoat) or traditional side-tied *angarkha* over the *kurta*. In winter, farmers and elders drape a thick handwoven woollen *chaddar* or an embroidered regional wrap known as a *deuti* over one shoulder for warmth.
+
+## Headgear, Jewellery, and Handloom Textiles
+No element of Haryanvi dress carries greater cultural weight than the *pagri*—also called *khandwa* or *safa*—a tightly wound turban that embodies *maan-samman* (personal and family honor), with distinct tying styles historically identifying Jat, Rajput, Brahmin, and Ahir communities. Women's traditional jewellery favors solid, durable silver designed to withstand farm labor while serving as family *stridhan* (wealth): a spherical *borla* at the hairline, a rigid silver collar called a *hansli*, a multi-tiered jingling *tagdi* waist belt, heavy *kadula* anklets, and *boojhni* ear ornaments. Both genders wear handcrafted leather *juttis*. On the textile front, northern districts such as Ambala, Kurukshetra, and Karnal share the Geographical Indication (GI) tag for *Phulkari* embroidery—granted jointly across Punjab, Haryana, and Rajasthan in 2010—while Panipat, celebrated as the "City of Weavers," sustains centuries-old traditions of heavy double-cloth *khes* wraps, *reza* fabric, and flat-woven cotton *durries*.
+
+## Wedding and Bridal Attire
+Haryanvi brides traditionally dress in a richly flared, multi-panelled wedding *daman* (*ghagra*) crafted from vibrant satin, crepe, or patterned cotton alongside a contrasting *kurti* or fitted *angia* bodice. Haryanvi brides drape a bright, *gota-patti*-trimmed or tie-dyed *chunder* (*odhni*) over the head and draw it forward in a modest *ghunghat* during sacred marriage rites, while yellow red-bordered *peeliya* wraps gifted in the *bhaat* ritual bless the wedding celebrations. Haryanvi brides adorn themselves with solid silver and gold heirloom jewellery including a rigid *hansli* collar, a jingling *tagdi* waist belt, *boojhni* earrings, and heavy *kadula* anklets. Haryanvi brides crown their foreheads with the signature spherical *borla* suspended along the hair parting by a delicate chain. Haryanvi brides are matched by grooms wearing crisp white or cream *dhoti-kurtas* or tailored *sherwanis* topped with a bright *pagri* or *khandwa* turban and a floral or beaded *sehra* veil.
+
+## Contemporary Usage
+In everyday urban hubs like Gurugram, Faridabad, and Panchkula, Western clothing and *salwar-kameez* have largely replaced the traditional *daman-kurti* and *dhoti*. However, elderly villagers across rural districts still wear white *kurta-pajama* with a *khandwa* and *chaddar* daily. Among younger generations, heritage revival flourishes at Teej celebrations, weddings, *Ragini* folk concerts, and university youth festivals, where Haryanvi women proudly pair vintage family *hansli* and *borla* heirlooms with contemporary *daman* ensembles.
+
+## Related Pages
+See also: Festivals of Haryana, Food of Haryana, Rituals of Haryana, Traditional Clothing of Punjab, Traditional Clothing of Rajasthan

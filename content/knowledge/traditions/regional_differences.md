@@ -1,0 +1,20 @@
+# Regional Differences in Indian Traditions
+Category: traditions
+Region: Pan-Indian
+Also known as: Desachara, Regional Customs of India, Unity in Diversity
+Last updated: December 2026
+
+## Overview
+Although Indian civilization shares deep philosophical texts, epics, and seasonal rhythms, lived traditions transform dramatically across the country's coastlines, river plains, plateaus, and mountain valleys. Geography, monsoon patterns, and local histories shape how communities track time, celebrate major festivals, cook daily staples, and drape unstitched garments from Kashmir to Kanyakumari and Gujarat to Assam.
+
+## Lunar vs. Solar Calendars and Amanta vs. Purnimanta
+Traditional Indian almanacs (*Panchangas*) rely on both solar and lunisolar timekeeping. Regions following solar calendars—including Tamil Nadu, Kerala, Odisha, West Bengal, and Assam—track the sun's passage through zodiac signs, keeping events like Makar Sankranti and regional New Years close to fixed mid-January or mid-April Gregorian dates. By contrast, lunisolar calendars track moon phases and periodically insert an extra intercalary month (*Adhika Masa*) to stay aligned with the seasons, causing Diwali, Holi, and Navratri to shift dates each year. Even among lunar calendars, two naming conventions split the map: the *Amanta* system, where each month ends on the New Moon (*Amavasya*), predominates in Maharashtra, Karnataka, Andhra Pradesh, and Telangana, whereas the *Purnimanta* system, ending on the Full Moon (*Purnima*), governs Uttar Pradesh, Bihar, Punjab, and Rajasthan—shifting month names during the dark fortnight by fifteen days.
+
+## Regional Festival Emphasis and Harvest Variations
+Regions also emphasize different focal festivals across the year. Eastern India reaches its cultural peak during West Bengal's artistic *Durga Puja*, Odisha's *Jagannath Rath Yatra*, and Bihar's *Chhath Puja*. Southern India shines during Kerala's *Onam*—featuring *Pookkalam* flower carpets, *Sadya* banana-leaf feasts, and snake-boat races—and Tamil Nadu's *Pongal*. Northern India concentrates spectacle around autumn *Ramleela*, *Diwali*, and winter *Lohri*, while Northeastern states celebrate tribal and agrarian rhythms through Assam's three *Bihus*, Nagaland's *Hornbill Festival*, and Meghalaya's drum-filled *Wangala*. Even when all regions mark the sun's northward turn (*Uttarayana*) in mid-January, each gives it an unmistakable local form: Tamil families boil fresh rice and jaggery until the pot overflows (*Pongal*), Assamese villages burn bamboo *Meji* structures during *Bhogali Bihu*, Punjab gathers around *Lohri* bonfires, Gujarat fills the sky with *Uttarayan* kites, and Karnataka exchanges sesame-jaggery *Yellu Bella* for sweet speech.
+
+## Staple Grains and Traditional Drapes
+Climate and soil shape India's kitchens and wardrobes just as vividly. Heavy-rainfall river basins in Bengal, Odisha, Assam, and Kerala center meals on rice—paired with freshwater or coastal fish (*Maach-Bhat*) in the east and fermented batters like *idli*, *dosa*, and *appam* in the south—while dryland pockets of Karnataka, Maharashtra, and Rajasthan sustain resilient millets such as *ragi*, *jowar*, and *bajra*. By contrast, the wheat-growing northern plains build meals around flatbreads (*roti*, *paratha*) and dairy. Traditional unstitched garments reflect similar regional adaptation. While the six-yard *Nivi* sari drape is widespread today, Maharashtra's nine-yard *Nauvari* (*Kashta*) and Tamil Nadu's *Madisar* pass pleats between the legs for mobility; Gujarat and Uttar Pradesh wear the embroidered *pallu* forward (*Seedha Pallu*); Bengal wraps twice without front pleats, tying household keys to the *pallu*; Kerala wears the two-piece *Mundum Neriyathum*; and Assamese women wear the woven *Mekhela Chador*. Men's draped lower garments parallel this diversity, shifting from northern *Dhoti* to Tamil *Veshti*, Kerala *Mundu*, Kannada-Telugu *Panche*, and coastal *Lungi*.
+
+## Related Pages
+See also: Festivals of Gujarat, Festivals of West Bengal, Makar Sankranti, Traditional Clothing of Maharashtra, Traditional Clothing of Assam

@@ -1,0 +1,23 @@
+# Food of Punjab
+Category: food
+Region: Punjab
+Also known as: Punjabi Khana, Punjab da Swaad, Five-Rivers Cuisine
+Last updated: December 2026
+
+## Overview
+Set across the lush alluvial plains of the five rivers, Punjab's cuisine radiates agricultural abundance, rich dairy, and bold, comforting flavors. Scorching summers, crisp monsoons, and foggy winters nurture bountiful crops of wheat, basmati rice, maize, mustard, and pulses, while water-buffalo and cattle rearing supplies generous milk, curd, *makkhan* (fresh white butter), and *desi ghee*. Contrary to restaurant stereotypes built on heavy cream, authentic Punjabi home cooking relies on slow-braised *tadka* bases of onion, ginger, garlic, and tomato accented by whole cumin, coriander, *garam masala*, dried fenugreek leaves (*kasuri methi*), and tangy *amchur* or *anardana*. Shaped by Sikh traditions of equality, rural village hearths, and post-1947 urban *dhaba* and refugee ingenuity, Punjabi food balances everyday rustic wholesomeness with celebratory warmth.
+
+## Staple Everyday Meals
+In Punjabi villages and households, daily sustenance follows the seasons closely. Summer and monsoon meals center on crisp whole-wheat *phulkas*, *tawa parathas*, and stuffed flatbreads paired with *tadka* yellow *moong* or *masoor* dal, bottle gourd (*ghiya*), okra, or yogurt-based *kadhi pakora*. Winter transforms the rural table with Punjab's quintessential pairing: *sarson da saag* and *makki di roti*. True village *saag* blends mustard leaves with spinach, *bathua*, and fenugreek, slow-simmered for hours in an earthen *matka*, thickened with maize flour (*aani*), and hand-churned with a wooden *madhani* before receiving a sizzling ginger-garlic-ghee tempering. Because cornmeal lacks gluten, *makki di roti* is skillfully patted between wet palms, cooked over a *chulha*, and served hot with a mound of fresh *safed makkhan*, *gud* (jaggery), and crisp raw onions.
+
+## Signature Dishes and Regional Specialties
+Beyond globally famous *dal makhani*—slow-simmered whole black *urad* lentils enriched with butter—and *Amritsari kulcha* baked crisp in a clay *tandoor* with spiced potato stuffing and tangy tamarind *chhole*, rural and urban Punjab cherish lesser-known seasonal and heirloom treasures. During brief late-winter harvests, tender green chickpeas (*chholiyan*) are cooked into vibrant *haryali chholiyan* or fragrant *chholiyan pulao*. Summer preservation yields hand-shaped *wadiyan*—sun-dried spiced *urad* or *moong dal* nuggets crumbled into rustic *wadiyan-aloo* curries—alongside crumbling *rotis* mashed with *desi ghee* and *shakkar* into nostalgic *roti di choori*. Urban winter mornings in Amritsar and Patiala also feature gelatinous slow-cooked *paya* (*kharode*, goat trotters) and *bhuna bheja* with soft *kulchas*, while *chole bhature* remains a beloved Sunday staple.
+
+## Festive and Ritual Foods
+Food in Punjab is deeply woven into harvest cycles and Sikh communal devotion. Every Gurdwara sustains *langar*, the sacred free community kitchen serving simple, nourishing vegetarian meals of *langar wali dal*, *sabzi*, *roti*, and *kheer* to all visitors sitting together as equals, preceded by *karah prasad*—velvety *halwa* prepared in equal parts coarse wheat flour, *desi ghee*, and sugar while reciting *Gurbani*. Winter celebrations peak at *Lohri* in mid-January, when families gather around bonfires tossing sesame *revri*, *gajak*, peanuts, and puffed rice while feasting on *sarson da saag* and *makki di roti*. Spring's *Baisakhi* harvest ushers in saffron-scented *meethe chawal* and *jalebis*, while winter households prepare *panjiri* and *attay di pinni*—nutrient-dense wheat-and-ghee spheres studded with edible gum (*gond*), almonds, and dry ginger (*sonth*).
+
+## Cooking Techniques and Beverages
+Traditional Punjabi kitchens harness two iconic hearths: the sunken clay *tandoor*—which lends charred smokiness to *rotis*, *naans*, and *Amritsari kulchas*—and the wood-fired *chulha* that simmers *saag* and *kaali dal* patiently on dying embers. Sun-drying *wadiyan*, *papads*, and *aam ka achaar* bridges seasonal gaps across the year. Refreshing drinks mirror the climate: tall brass tumblers (*galaans*) of thick, cream-topped sweet or salted *lassi* cool summer afternoons, probiotic *kali gajar ki kanji* (black carrots fermented with crushed mustard seeds in earthenware *matkas*) sharpens winter and Holi appetites, and almond-peppercorn *sardai* revives energy in peak heat.
+
+## Related Pages
+See also: Festivals of Punjab, Rituals of Punjab, Traditional Clothing of Punjab, Vaisakhi, Food of Haryana

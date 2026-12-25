@@ -1,0 +1,22 @@
+# Rituals of Dadra and Nagar Haveli and Daman and Diu
+Category: rituals
+Region: Dadra and Nagar Haveli and Daman and Diu
+Also known as: Warli-Kokna Sanskar, Damanese Catholic Customs, Kharva Coastal Rites
+
+## Overview
+Formed by uniting forested inland tracts with historic Arabian Sea enclaves, Dadra and Nagar Haveli and Daman and Diu houses an extraordinary convergence of tribal, maritime, and Indo-Portuguese traditions. In Dadra and Nagar Haveli, indigenous Warli (Varli), Kokna, and Dhodia communities sustain animist and agrarian rituals rooted in forest ecology and ancestral guardianship. Along the coasts of Daman and Diu, Gujarati seafaring Kharva and Macchi castes, small historic Parsi households, and Roman Catholic families shaped by over four centuries of Portuguese rule preserve distinct domestic and public ceremonies.
+
+## Birth, Naming, and Coming-of-Age Rites
+Childbirth customs across the territory balance protective seclusion with community celebration. Among tribal and Gujarati-influenced Hindu households in Dadra and Nagar Haveli, Daman, and Diu, *Chhatthi* on the sixth night honors *Vidhata*—the Goddess of Destiny—with a lit oil lamp, clean paper, and pen placed beside the newborn so a fortunate future may be inscribed. Purification baths for mother and infant conclude early confinement before *Namkaran* naming and cradle blessings. In Daman and Diu's coastal Catholic parishes, newborns are welcomed through church baptisms sponsored by godparents inside historic fort-era chapels. Zoroastrian Parsi families living near the southern Gujarat border historically mark childhood maturity through the sacred *Navjote* initiation, investing youngsters with the white *sedreh* undershirt and *kushti* cord.
+
+## Marriage Customs and Wedding Rituals
+Weddings reflect the union territory's dual inland-and-coastal character. For the Warli tribe, no marriage is complete without the sacred **chauk**: married women paint mud walls with rice-flour paste on a red-ochre and cow-dung base, framing *Palaghata*, the Mother Goddess of fertility. Guided by elderly female ritualists (*davleri*), couples tie garments, circle a sacred post, and celebrate amid *dhol* drums and winding *tarpa* wind-instrument dances. Kokna and Dhodia alliances observe strict *kul* (clan) exogamy and formal toddy-and-gift exchanges. In contrast, Daman and Diu Catholic *Casamento* weddings span weeks: three consecutive Sunday church banns precede *Ros*, an exuberant pre-wedding anointing with coconut milk and turmeric, followed by a Nuptial Mass, ballroom music, and coastal feasts.
+
+## Household, Tribal, and Seasonal Rituals
+Seasonal life follows both monsoon agriculture and maritime tides. Inland Warli, Kokna, and Dhodia villagers refuse to taste newly harvested rice or millets until offering first-fruits to *Kansari*, the Goddess of Agriculture, decorating granaries with *toran* leaf arches. Festivals such as *Divaso*, *Barash* (thanking farm cattle alongside Diwali lamps), and the nocturnal masked dance-drama **Bohada** (*Bhavada*) around *Chaitra Purnima* fill villages with carved deity masks, *Tur-Thali* brass-plate percussion, and energetic *Dholo* drumming. Along the beaches of Daman and Diu, Kharva and Macchi fisherfolk observe **Nariyal Purnima** every *Shravana* full moon—painting wooden boats, worshipping Sea God Varuna, and tossing coconuts into the waves for safe passage before reopening the fishing season.
+
+## Funeral and Ancestral Rites
+Death and remembrance rites underscore enduring bonds between the living and departed. Most Warli, Kokna, Dhodia, and Hindu Kharva families perform cremation accompanied by purification baths and ancestral food offerings, reserving burial for specific infectious conditions. Uniquely, the **Kokna** community honors departed elders by erecting carved wooden or stone memorial pillars—known as **Chira**, **Patli**, or **Virkhamb**—etched with sun, moon, and tiger-deity motifs, coloring deceased figures in vermilion alongside uncolored living kin to form multi-generational shrines. Meanwhile, Catholic communities in Daman and Diu gather overnight for Rosary wakes before holding a Requiem Mass, parish cemetery burial, and memorial prayers on the seventh and thirtieth days.
+
+## Related Pages
+See also: Festivals of Dadra and Nagar Haveli and Daman and Diu, Traditional Clothing of Dadra and Nagar Haveli and Daman and Diu, Food of Dadra and Nagar Haveli and Daman and Diu, Rituals of Gujarat, Rituals of Maharashtra

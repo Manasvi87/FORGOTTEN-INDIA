@@ -1,0 +1,20 @@
+# About Forgotten India
+Category: website
+Region: Pan-Indian / Platform
+Also known as: Forgotten India Mission, About the Platform, Cultural Knowledge Ethos
+Last updated: December 2026
+
+## Overview
+Forgotten India is an interactive cultural and textual archive built around a clear promise: "Know the why behind what we do and what we read." Across Indian households, everyday gestures such as lighting a brass or earthen diya at dusk, removing footwear before entering a sanctum, tying a sacred red kalava thread around the wrist, or touching the feet of elders (charan sparsh) are often passed down through habit alone. At the same time, social media forwards and WhatsApp messages frequently attach fabricated "scientific" explanations to old customs. Forgotten India bridges that gap by pairing living family memories with verifiable Sanskrit, Prakrit, and vernacular primary sources, helping readers appreciate heritage with honesty rather than mythmaking.
+
+## Evidence-Based Cultural and Textual Research
+Rather than treating Indian heritage as either blind dogma or hidden futuristic technology, Forgotten India evaluates cultural claims through transparent evidence grading. Every entry in the Traditions archive separates documented historical practice ("Then") from contemporary adaptation ("Now"), and assigns explicit Evidence Badges: `Supported` for practices grounded in cited primary texts or established scholarship, `Uncertain / Interpretation` for later symbolic readings or contested philosophical claims, and `Unsupported / Debunked` for modern pseudo-scientific assertions. In its Myth Check panels, the platform addresses viral claims directly—such as assertions that burning cow-ghee lamps generates atmospheric oxygen (combustion in fact consumes oxygen and emits carbon dioxide and fine particulates) or that ancient stone temples sit on a global magnetic energy grid (temple siting historically followed water access, stone availability, sacred geography, and Vastu or Agama conventions). Honoring a ritual's psychological, aesthetic, and communal meaning does not require disguising it as modern physics.
+
+## Primary Sources and Open-Access Heritage
+To keep textual references accountable, Forgotten India draws its core scriptural citations from trusted print editions of Geeta Press, Gorakhpur—founded in 1923 by Jayadayal Goyandka and Hanuman Prasad Poddar—whose affordable Hindi and Sanskrit publications made texts like the Shrimad Bhagavad Gita and Goswami Tulsidas's Ramcharitmanas staples of Indian home libraries. Alongside Geeta Press editions, the platform consults academic critical editions such as the Bhandarkar Oriental Research Institute (BORI) recensions and open-access primary repositories. Where texts diverge across centuries or schools of thought, Forgotten India highlights those differences openly, comparing Valmiki's Sanskrit Ramayana with Tulsidas's 16th-century Awadhi Ramcharitmanas, or contrasting Adi Shankara's Advaita commentary on the Bhagavad Gita with Ramanuja's Vishishtadvaita reading. Visual culture across the site relies on archival artwork, temple photography, and palm-leaf or miniature manuscript folios curated from Wikimedia Commons under CC0, CC BY-SA, and public-domain designations.
+
+## Bilingual Accessibility and Living Heritage
+Because cultural memory lives across languages, Forgotten India provides an `EN/HI` Eclipse toggle in the top-right corner of the navigation bar to switch between English and Hindi, classical Sanskrit verse and word audio in Ancient Texts, and interactive Q&A guidance in Ask the Guide with visitor notes in English, Hindi, Tamil, and French. By uniting classical textual philology, transparent myth-checking, and everyday household oral histories, the platform invites students, families, diaspora readers, and curious travelers to explore Indian traditions without exaggeration or erasure.
+
+## Related Pages
+See also: Pages and Navigation of Forgotten India, Living Stories and Community Debates, Frequently Asked Questions, Myths and Misconceptions

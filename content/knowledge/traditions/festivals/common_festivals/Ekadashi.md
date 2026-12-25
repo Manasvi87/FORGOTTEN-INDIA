@@ -1,0 +1,20 @@
+# Ekadashi
+Category: common_festivals
+Region: Pan-Indian
+Also known as: Ekadasi, Hari Vasara, Gyaras, Vaikuntha Ekadashi, Ashadhi Ekadashi
+Last updated: December 2026
+
+## Overview
+Ekadashi, meaning "the eleventh," falls on the eleventh lunar day (*tithi*) of both the waxing (*Shukla Paksha*) and waning (*Krishna Paksha*) fortnights of every Hindu lunar month. Occurring twenty-four times in a standard year—and twenty-six during an intercalary *Adhika Masa*—it is revered as *Hari Vasara*, the day of Lord Vishnu. For millions of devotees across India, Ekadashi functions as a recurring spiritual and bodily reset, combining fasting (*vratam*), scriptural recitation, and charitable giving.
+
+## Origins and Sacred Ekadashis
+According to the *Padma Purana*, Ekadashi originated as a feminine divine energy born from Lord Vishnu's yogic form to slay the demon Mura, earning Vishnu's boon that anyone fasting on her day would attain purification and spiritual merit. While every Ekadashi bears a distinct name and narrative, several hold extraordinary pan-Indian stature. *Nirjala Ekadashi*, falling in the scorching month of Jyeshtha (May–June), is modeled on the Mahabharata story of Pandava brother Bhima; advised by Sage Vyasa, Bhima observed one complete fast without even water to earn the merit of all twenty-four Ekadashis. *Devshayani* or *Ashadhi Ekadashi* (June–July) marks Lord Vishnu entering cosmic sleep and inaugurates *Chaturmas*, the four-month monsoon period of heightened restraint, while *Prabodhini* or *Kartiki Ekadashi* (October–November) celebrates his awakening ahead of *Tulsi Vivah*. *Mokshada Ekadashi* in Margashirsha coincides with *Gita Jayanti*, commemorating Krishna's discourse to Arjuna, and *Vaikuntha Ekadashi* in December–January is revered across South Indian Vaishnava temples.
+
+## Fasting Rules, Foods, and Breaking the Fast
+Observance varies widely according to health, age, and family *sampradaya*. Strict practitioners follow *nirjala* (no food or water) or *jalahara* (water only), whereas most households observe *phalahara* or *farali* fasting, abstaining completely from rice, wheat, lentils, legumes, onions, garlic, and regular table salt. Traditional Ekadashi kitchens rely on *sattvik* alternatives such as *sabudana khichdi* (tapioca pearls sautéed with peanuts, cumin, and potatoes), *kuttu* (buckwheat) or *singhara* (water chestnut) flour *puris*, sweet potatoes, milk sweets, seasonal fruits, and rock salt (*sendha namak*). Devotees spend the day chanting the *Vishnu Sahasranama*, reading the *Bhagavad Gita*, and offering *bhog* crowned with *Tulsi* (holy basil) leaves, which are never plucked on Ekadashi itself. Equally important is *Parana*—breaking the fast on the following morning (*Dwadashi*) within a prescribed almanac window by sipping *Tulsi*-infused water, eating a simple meal, and offering food or *dana* to the needy.
+
+## Regional Traditions Across India
+In Maharashtra, Ekadashi shapes one of India's grandest living pilgrimages: the *Pandharpur Wari*. Ahead of Ashadhi and Kartiki Ekadashi, hundreds of thousands of *Warkari* devotees walk hundreds of kilometers on foot behind ceremonial palanquins carrying the *padukas* of saints like Sant Dnyaneshwar from Alandi and Sant Tukaram from Dehu. Singing *abhangs* along the way, pilgrims bathe in the Chandrabhaga River and queue for *darshan* of Lord Vitthal, depicted standing on a brick waiting for his devotee Pundalik. In Tamil Nadu, Andhra Pradesh, Telangana, and Karnataka, *Vaikuntha Ekadashi* draws massive crowds to temples such as Srirangam's Sri Ranganathaswamy Temple and Tirumala, where devotees pass through the ceremonial *Vaikuntha Dwaram* ("Gate to Heaven") opened only during this season. Across North Indian towns, *Gyaras* brings evening temple *kirtans*, community *bhajans*, and quiet domestic discipline that threads devotion into everyday lunar time.
+
+## Related Pages
+See also: Tulsi Vivah, Kartik Purnima, Dev Deepawali, Krishna Janmashtami, Akshaya Tritiya

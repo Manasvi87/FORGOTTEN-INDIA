@@ -1,0 +1,22 @@
+# Rituals of Jharkhand
+Category: rituals
+Region: Jharkhand
+Also known as: Sarna Rites, Adivasi Sanskaras, Chotanagpur Folk Traditions
+
+## Overview
+Set across the forested plateaus and river valleys of Chotanagpur and Santhal Parganas, the ritual life of Jharkhand is anchored in indigenous Adivasi worldviews alongside Sadan and regional Hindu customs. Communities including the Santhal, Munda, Oraon (Kurukh), Ho, and Kharia center their spirituality on the *Sarna*—a sacred sal grove where village guardian deities and ancestral spirits reside—rather than stone-built temples. Across seasons and life stages, Jharkhand's rituals affirm a covenant of reciprocity between human clans (*killi* or *gotra*), forests, cattle, and departed ancestors, sustained through communal drumming on *mandar* and *nagada* drums and offerings of fermented rice beer (*handia* or *tapan*).
+
+## Birth, Naming, and Coming-of-Age Rites
+Among the Santhal, Munda, and Ho communities, childbirth initiates a brief period of household seclusion and ritual restriction (*bhitar-chhut*) lasting three to nine days. This concludes with *Janam Chhatiar* (or *Chhattiyaari*), a purification and naming rite overseen by the village midwife and clan elders. The house is plastered fresh with cow dung and water, male relatives shave their heads, and mother and infant undergo a ceremonial bath before the child is formally inducted into the father's clan. Names are frequently chosen by divination—dropping rice grains or oil into water—or bestowed after a paternal grandparent, a birth-day deity, or an agricultural festival. Many communities also celebrate *Kaan Chhedan* (ear-piercing) and seasonal youth gatherings in the village *akhra* dancing ground as informal passages into social responsibility.
+
+## Marriage Customs and Wedding Rituals
+Jharkhand's tribal marriages, known as *Bapla* among Santhals and *Arandi* among Mundas, uphold strict clan exogamy while permitting diverse customary pathways—including negotiated alliances, mutual consent, and traditional service marriages. Negotiations involve go-betweens (*raibar*) and the exchange of *handia*, culminating in the payment of *gonong* or *ponn* (customary bride-price) rather than dowry. Wedding rituals center on community courtyards and the *akhra* rather than Vedic fire altars. Symbolic rites include washing the feet of guests, applying turmeric paste, and *Sindradan*, in which the groom marks the bride's forehead and hair parting with vermilion—often five times—under a sal-leaf canopy to legally seal the marriage before feasts and collective *jhumar* dancing.
+
+## Household, Temple, and Seasonal Rituals
+Agricultural and ecological cycles govern Jharkhand's great seasonal rites. In spring, *Sarhul* (called *Baha Parab* by Santhals and *Khaddi* by Oraons) celebrates the blossoming of sal (*sakhua*) trees; the village priest (*Pahan* or *Naike*) offers sal flowers, vermilion, a rooster, and *tapan* inside the *Sarna* grove, symbolizing the union of Earth and Sun before plowing begins. During monsoon, *Karma* sees young women plant branches of the sacred *karam* tree in the *akhra*, fasting for their brothers' welfare through all-night songs. Post-harvest *Sohrai* (*Bandna*) honors cattle with oil, vermilion, earthen lamps for *Gaurea*, and geometric mud-relief *Sohrai* wall murals, while *Tusu Parab* marks mid-winter harvests with decorated *choudal* frames immersed in rivers. Meanwhile, *Pathalgadi* stone monoliths continue to record Munda clan autonomy and customary law.
+
+## Funeral and Ancestral Rites
+Death rites in Jharkhand reflect enduring reverence for ancestral presence. While cremation is practiced in some regions and Hinduized households, Munda, Ho, and Oraon traditions historically favor burial in clan burial grounds (*sasan*). Following interment, families perform *Umbul Ader* ("calling back the shadow") on an odd-numbered day, bringing soil or ashes in an earthen vessel to welcome the deceased's spirit into the *ading*—the sacred inner ancestral hearth—to join the *ora-bongas*. Later, a *Bhandan* memorial feast concludes mourning, and large flat megalithic slabs called *Sasan Diri* are laid over Munda and Ho graves as enduring monuments of clan lineage and ancestral land rights.
+
+## Related Pages
+See also: Festivals of Jharkhand, Food of Jharkhand, Traditional Clothing of Jharkhand, Rituals of Bihar, Rituals of Odisha

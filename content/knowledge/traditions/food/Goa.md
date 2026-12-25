@@ -1,0 +1,23 @@
+# Food of Goa
+Category: food
+Region: Goa
+Also known as: Goan Cuisine, Konkani Kitchen, Xit-Kodi Cuisine
+Last updated: December 2026
+
+## Overview
+Wedged between the verdant Western Ghats and the Arabian Sea, Goa possesses a coastal cuisine shaped by red laterite soils, heavy monsoons, lush coconut groves, and 450 years of Portuguese rule layered over ancient Konkani roots. Its dual culinary identity flows through two distinct yet overlapping streams: indigenous Goan Hindu (prominently Gaud Saraswat Brahmin) pesco-vegetarian cooking and Indo-Portuguese Goan Catholic gastronomy. While rice, freshly grated coconut, kokum (*amsol*), tamarind, cashew, and *teppal* (Sichuan pepper) form the shared backbone, Hindu kitchens build nuanced sourness with kokum and raw mango without land meats, whereas Catholic kitchens embrace toddy vinegar, pork, beef, and oven-baked breads. Together they create a vibrant tradition uniting mild temple stews and fiery, aromatic coastal curries.
+
+## Staple Everyday Meals
+Across both communities, the heart of daily dining is *xit kodi*—steamed parboiled red *ukde* rice accompanied by coconut fish curry (*hooman* in Hindu homes, *koddi* in Catholic ones) made with mackerel, kingfish, pomfret, or sardines. Saraswat everyday plates also highlight *uddamethi*, a distinctive dark curry of roasted *urad dal* and fenugreek seeds simmered with mackerel, alongside *alsande tondak* (black-eyed pea curry) and *kismur*, a crunchy side relish of dried prawns, crisp onions, grated coconut, and oil. Mornings across Goa begin with the bicycle horn of the local *poder* (baker) delivering warm, hollow whole-wheat *poi* baked on wood-fired oven floors, soft *pao*, and crisp *kankon* bread rings dipped in sweet milky tea.
+
+## Signature Dishes and Regional Specialties
+Goan Catholic kitchens are celebrated for complex, vinegar-brightened classics adapted from Portuguese preservation traditions: *pork sorpotel* simmered with parboiled liver and toddy vinegar; fiery *vindaloo* evolved from *vinha d'alhos* (wine and garlic); deeply roasted *xacuti* spiced with poppy seeds, star anise, and coconut; and *peixe recheado*, whole pomfret or mackerel slit and stuffed with crimson *rechado* chili-vinegar paste before pan-frying. Equally cherished are milder everyday dishes like *caldinho* (a soothing golden coconut-milk curry scented with turmeric, cumin, and green chilies) and cured *choris* pork sausages stuffed into casings with toddy vinegar and Kashmiri chilies. On the Saraswat side, *khatkhate* stands as a masterwork—a thick, comforting medley of up to twenty seasonal vegetables, lentils, fresh coconut, jaggery, and aromatic *teppal* cooked without onion or garlic.
+
+## Festive and Ritual Foods
+Monsoon and winter festivals bring Goa's most cherished heritage delicacies. During *São João*, *Nag Panchami*, and *Ganesh Chaturthi*, households across faiths prepare *patoleo*—soft rice-flour dough spread over fresh, aromatic turmeric leaves, filled with grated coconut, palm jaggery, and cardamom, then folded and steamed until fragrant. Goan Catholic weddings and feasts pair rich *sorpotel* with *sannas*, spongy steamed rice cakes traditionally fermented with sweet palm toddy. Christmas tables glow with *neureo* (crispy coconut-stuffed pastry crescents) and two labor-intensive showstoppers: *bebinca*, a multi-layered pudding of coconut milk, egg yolks, flour, sugar, and ghee baked painstakingly layer by layer over glowing coals, and *dodol*, a glossy, dark coconut-and-black-jaggery fudge stirred continuously for hours.
+
+## Cooking Techniques and Beverages
+Traditional Goan kitchens prize patient wet-grinding of fresh coconut and whole spices on flat stone *rogdo* or *pato* slabs, wood-fired masonry bakery ovens, and earthen clay pots (*budkulo*) that impart subtle earthiness to fish curries. Seasonal preservation ranges from sun-drying salted mackerel (*kharo bangdo*) and kokum rinds to curing *choris* sausages. In drinks, cooling pink *solkadhi*—blending fresh coconut milk with tangy kokum, garlic, and green chili—aids digestion after rich meals. Artisanal distillation thrives during the spring cashew harvest: *urrak*, the cloudy, fruity first distillate of fermented cashew apples, is savored fresh over ice with lime and slit green chili, while further distillation yields Goa's celebrated *feni*—specifically *cashew feni* (awarded Geographical Indication protection in 2009) alongside traditional palm-sap *coconut feni*.
+
+## Related Pages
+See also: Festivals of Goa, Rituals of Goa, Traditional Clothing of Goa, Food of Maharashtra, Food of Karnataka

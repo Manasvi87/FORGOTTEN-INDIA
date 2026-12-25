@@ -1,0 +1,26 @@
+# Traditional Clothing of Ladakh
+Category: clothing
+Region: Ladakh
+Also known as: Ladakhi Goncha, Ladakhi Pehnawa, Bhoti Attire
+Last updated: December 2026
+
+## Overview
+Ladakh's traditional clothing evolved to sustain life in one of the world's highest inhabited cold deserts, where trans-Himalayan winds, intense solar radiation, and sub-zero winters govern daily existence. Positioned along historic Silk Road and Tibetan trade routes, Ladakhi dress blends indigenous sheep- and yak-wool weaving with Central Asian silks, brocades, and turquoise adornment. Distinct styles also thrive among regional and nomadic communities—from Leh's central valleys to remote Zanskar, the Changthang plateau, and the Dard-Aryan Brokpa villages of Dha-Hanu.
+
+## Women's Traditional Attire
+In central Ladakh and Zanskar, women traditionally wear the *sulma* (or *goncha*), a full-length, flared woollen or silk robe fitted at the waist over a long-sleeved blouse (*tilin*) and cinched with a colorful woven sash (*skeyraks*). Everyday *sulmas* use sturdy homespun *nambu* wool in deep maroon, brown, or black, whereas wedding and *Losar* robes showcase imported silk brocades. Draped across the shoulders is the *lokpa* (or *yogor*), a thick rectangular cape lined with sheepskin or goat fleece and backed with vibrant wool or felt appliqué to shield the spine from freezing winds. In the high-altitude Changthang plateau, nomadic Changpa women wear heavy raw sheepskin cloaks (*kos kar*), while women of the Brokpa (Dard) community in Dha-Hanu wear belted woollen tunics adorned with intricate silver chains, cowrie shells, and striking floral headdresses (*montho*) studded with coins and fresh orange *shoklo* blossoms.
+
+## Men's Traditional Attire
+Ladakhi men wear the *goncha* (also called *kos*), a thick, calf-length double-breasted woollen coat folded across the chest and fastened on the right side with brass or silver clasps and tied with a bright *skeyraks* sash. The generous upper fold creates a practical pouch for carrying bowls, prayer beads, or dried apricots on mountain journeys. Underneath, men wear loose woollen trousers and a warm undershirt, adding a sheepskin-lined *kos kar* coat in severe winter camps across Changthang and Zanskar. Ceremonial *gonchas* worn by grooms, monastic patrons, and folk performers feature rich velvet or silk brocade with contrasting cuffs and collars.
+
+## Headgear, Jewellery, and Handloom Textiles
+Ladakhi headgear and ornaments carry deep social and spiritual symbolism. The most iconic is the *perak*—a ceremonial leather headdress encrusted with rows of turquoise, coral, and lapis lazuli that curves from the forehead down the back like a cobra hood, passed down across generations as family wealth. Everyday caps include upturned felt and brocade *tipis*—such as the yellow *serpo tipi* of Zanskar—and fur-lined *tsar-sha* winter hats. Both men and women wear a *gau* (or *kau*), a sacred silver-and-gold amulet box inset with turquoise that holds protective mantras, alongside heavy silver bangles and coral beads. Traditional footwear consists of *pabu*, knee-high handmade boots with yak-leather soles and *thikma* tie-dyed woollen uppers. Between 2023 and 2026, Ladakh secured Geographical Indication (GI) protection for its core wearable heritage, including *Pashmina Wool of Ladakh*, *Ladakh Pashmina Textile*, *Ladakh Nambu Textile*, *Ladakh Challi Textiles*, *Ladakh Thigma*, and *Pabu of Ladakh*.
+
+## Wedding and Bridal Attire
+Ladakhi brides wear sumptuous wedding *sulmas* tailored from imported silk brocade or plush velvet over a long-sleeved *tilin* blouse and cinched tightly at the waist with a vivid woven *skeyraks* sash. Ladakhi brides drape a ceremonial *bok* or *lokpa* cape—lined with sheepskin and trimmed with brocade and rainbow tassels—across their shoulders for warmth and grandeur. Ladakhi brides crown their outfits with the iconic *perak*, a cobra-hooded leather headdress encrusted with rows of turquoise, coral, and lapis lazuli that cascades down the back as a treasured family heirloom. Ladakhi brides adorn their necks and wrists with protective *gau* amulet boxes, heavy coral and turquoise bead necklaces, silver bangles, and decorative *thikma*-trimmed *pabu* boots. Ladakhi brides are accompanied by grooms dressed in richly brocaded ceremonial *gonchas* secured with colorful *skeyraks* sashes and topped with upturned brocade or fur-trimmed *tipi* hats.
+
+## Contemporary Usage
+While modern parkas, fleece jackets, and trousers are widespread in Leh's bazaars and offices, traditional *gonchas*, *sulmas*, and *pabu* boots remain deeply practical during harsh winter months and indispensable at monastery *cham* festivals, *Losar*, archery tournaments, and weddings. Young Ladakhis and women-led cooperatives such as Looms of Ladakh actively revitalize *nambu*, *thikma* tie-dye, and hand-spun *pashmina*, turning GI-certified heritage crafts into contemporary scarves, coats, and sustainable mountain fashion.
+
+## Related Pages
+See also: Festivals of Ladakh, Food of Ladakh, Rituals of Ladakh, Traditional Clothing of Jammu and Kashmir, Traditional Clothing of Himachal Pradesh

@@ -1,0 +1,26 @@
+# Traditional Clothing of Manipur
+Category: clothing
+Region: Manipur
+Also known as: Phanek-Innaphi, Potloi, Moirang Phee
+Last updated: December 2026
+
+## Overview
+Nestled between the lush Imphal valley and surrounding hill ranges, the traditional clothing of Manipur reflects a centuries-old fusion of Meitei courtly refinement and bold hill-tribe weaving. Guided by a mild monsoon climate and deep mythological symbolism, weaving has long been central to Manipuri womanhood—practiced on both throw-shuttle looms in the valley and portable backstrap loin looms among Tangkhul, Mao, Kabui, and Kuki communities. Beyond aesthetics, Manipuri textiles embody social solidarity, royal honor, and classical dance heritage, anchored by three celebrated Geographical Indication (GI) registered weaves.
+
+## Women's Traditional Attire
+The cornerstone of Manipuri women's dress is the *phanek*, a versatile handwoven sarong wrapped securely around the waist or above the bust. Everyday cotton *phaneks* feature subtle stripes, whereas the iconic *Mayek Naibi* displays bold horizontal stripes anchored by richly hand-embroidered *khoi* (hook) or floral borders along the hem. In Meitei society, the *phanek* carries deep cultural sanctity and became a potent emblem of women's collective strength during historic movements such as *Nupi Lan* and *Meira Paibi*. Over a fitted blouse, women drape the *innaphi*, a sheer, airy upper shawl woven from fine cotton or silk. For Meitei brides and performers of the classical *Ras Lila* dance, the centerpiece is the *potloi*—a rigid, cylindrical skirt crafted from rich satin or velvet and encrusted with mirrors, sequins, and geometric bands. Across the hills, Tangkhul women wear the boldly striped *kashan* wrap-around in vibrant reds, blacks, and whites.
+
+## Men's Traditional Attire
+Traditional Meitei menswear revolves around crisp, dignified drapes suited to rituals and valley life. For everyday utility, men wear the *khudei*, a shorter checkered or plain cotton lower wrap, while formal ceremonies, weddings, and *Pung Cholom* performances call for the *pheijom*—a fine white or bordered *dhoti* paired with a tailored *kurta* and shoulder cloth. Historically, the highest mark of royal distinction was the *khamen chatpa*, a block-printed or hand-painted silk or cotton *dhoti* bearing sacred scroll motifs, granted exclusively by Manipuri kings to nobles and brave warriors. Completing formal male dress is the *kokyet*, an intricately folded ceremonial turban worn by grooms, priests (*maibas*), and elders during *Lai Haraoba*. In the hill districts, Tangkhul and Naga men wear striking woven wraps and shawls such as *ningkham* and *samjin* accented with red, black, and white tribal motifs.
+
+## Headgear, Jewellery, and Handloom Textiles
+Bridal and dance regalia shine with the *kajenglei*, a distinctive Manipuri headdress of brass, red felt, and upright ornamental strips framing the face, complemented by traditional gold and bead necklaces (*karei*, *marei*, *heibi mapan*) and *sanarembi* bangles. Manipur achieved landmark legal protection in December 2011 when three heritage textiles received GI tags: *Moirang Phee*, distinguished by its continuous triangular *Moirang Pheejin* temple-like border symbolizing the fangs of the divine serpent-god *Pakhangba*; *Wangkhei Phee*, a gossamer-fine, semi-transparent white cotton textile once woven exclusively for royalty; and *Shaphee Lanphee*, a black-and-red needle-embroidered warrior shawl historically presented as *mana phee* (gift of honor) bearing sun, moon, star, elephant, horse, and spear motifs.
+
+## Wedding and Bridal Attire
+Manipuri brides wear the iconic *potloi*, a rigid cylindrical skirt fashioned from crimson, pink, or emerald velvet and satin richly embellished with mirrors, sequins, and metallic borders, paired with a fitted velvet blouse and a gossamer *innaphi* wrap. Manipuri brides often have the structured *potloi* carefully stitched around their waist just before the ceremony so it maintains its distinctive barrel silhouette. Manipuri brides accessorize with refined traditional gold ornaments—including *karei*, *marei*, and *pari-thoiding* necklaces, *sanarembi* bangles, matching earrings, and delicate waistbands—rather than overly heavy sets. Manipuri brides wear the luminous *kajenglei* crown of brass strips, red flannel, and pearls framing their face like a halo, with fresh *kundo* blossoms tucked into a neat bun. Manipuri brides are contrasted by grooms dressed in pristine white symbolizing sacred purity, wearing a crisp *pheijom* *dhoti*, white *kurta*, shoulder shawl, and hand-wrapped *kokyet* turban.
+
+## Contemporary Usage
+Unlike many regions where traditional wear is reserved for holidays, the *phanek* and *innaphi* remain genuine daily attire for women across Imphal's markets, offices, colleges, and civic gatherings. Meanwhile, young Manipuri designers and sustainable labels adapt *Moirang Phee*, *Khamen Chatpa*, and hill-tribe weaves into modern Nehru jackets, blazers, stoles, and streetwear, keeping artisan handlooms competitive against factory imitations.
+
+## Related Pages
+See also: Festivals of Manipur, Food of Manipur, Rituals of Manipur, Traditional Clothing of Assam, Traditional Clothing of Nagaland

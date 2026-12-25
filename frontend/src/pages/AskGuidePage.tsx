@@ -67,7 +67,7 @@ interface GuideThreadItem extends GuideExchange {
   id: string;
   answerText?: string;
   sources?: string[];
-  mode?: 'colab' | 'archive_fallback' | 'preview';
+  mode?: 'groq' | 'gemini' | 'openrouter' | 'colab' | 'archive_fallback' | 'preview';
   isLoading?: boolean;
 }
 

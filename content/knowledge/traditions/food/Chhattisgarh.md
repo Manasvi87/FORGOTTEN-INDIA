@@ -1,0 +1,22 @@
+# Food of Chhattisgarh
+Category: food
+Region: Chhattisgarh
+Also known as: Chhattisgarhi Cuisine, Bastar Tribal Food, Dhan Ka Katora Cuisine
+
+## Overview
+Celebrated as India's *Dhan Ka Katora* ("Rice Bowl"), Chhattisgarh combines the fertile alluvial plains of the Mahanadi basin with the dense *sal* and *saja* forests of Bastar and Surguja. Its warm, humid tropical climate and deeply rooted agrarian and indigenous communities—including the Gond, Maria, Muria, Baiga, and Halba—have shaped a cuisine centered almost entirely on rice, minor millets like *kodo* and *kutki*, black gram, and foraged forest produce. Unlike heavier North Indian cooking, Chhattisgarhi food uses minimal oil and restrained spices, allowing subtle fermented tang, wild greens (*bhajis*), bamboo shoots, tamarind, mustard seeds, curry leaves, and fiery green chillies to shine.
+
+## Staple Everyday Meals
+Rice in varied textures anchors every Chhattisgarhi meal, from morning gruel to evening supper. The state's most cherished everyday dish is *bore baasi*—cooked rice soaked overnight in water or starchy rice-water (*torani* or *pej*) and eaten the next morning with raw onion, green chilli, salt, and dry-roasted tomato or coriander chutney; prized as a natural probiotic coolant against summer heat, it is even honored with a dedicated *Bore Baasi Day*. Daily lunches pair steamed rice with lightly spiced lentil broths and an extraordinary variety of seasonal leafy greens known locally as *bhajis*—such as *chowlai*, *kanda*, *bohar* blossoms, *kochai patta* (taro leaves), and tender pumpkin shoots—alongside crisp *chila* (savory rice-flour pancakes) and *muthiya* (steamed spiced rice dumplings).
+
+## Signature Dishes and Regional Specialties
+Chhattisgarh's culinary repertoire shines through its oil-light, rice-and-lentil specialties and forest-foraged Bastar dishes. *Fara* (or *pitha*) consists of hand-rolled rice-flour cylinders steamed over water and lightly tempered with mustard seeds, sesame, and curry leaves, while *doodh fara* simmers sweet rice dumplings in cardamom-scented milk. *Dubki kadhi* replaces fried *besan* pakoras with raw paste of soaked *urad* dal dropped directly ("dipped") into simmering spiced buttermilk-and-gram-flour curry. In southern Bastar, indigenous kitchens prepare *aamat*—often called Bastar's signature stew—simmering mixed vegetables, lentils, and fermented bamboo shoots (*karil*) in tamarind broth, traditionally cooked inside a hollow green bamboo stem over open flames. Other forest delicacies include tender *karil* curries, wild mushrooms (*phutu*), *kodo* millet porridge, and Bastar's famously zesty *chaprah*, a chutney ground from red weaver ants, eggs, salt, and chillies.
+
+## Festive and Ritual Foods
+Chhattisgarh's festivals follow the paddy calendar closely. *Hareli*, the monsoon's first agricultural festival honoring farm tools and cattle, centers on freshly made *chila* (including jaggery-sweetened *gurha chila*), *bore baasi*, and wild monsoon *bhajis*. During *Pola* and *Teeja*, women prepare crisp savory *thethri* (intricately twisted, spiced gram-flour snacks) alongside sweet, crunchy *khurmi* (wheat-and-jaggery biscuits with sesame), puffed rice-flour *sohari* and *chausela* puris, and *urad dal bada*. *Navakhai* offers newly harvested paddy rice to family deities before eating, while post-harvest *Cherchera* sees youths gathering grain door-to-door for shared community feasts. *Diwali* and *Holi* bring *dehrori*—fermented coarse-rice-and-curd discs fried golden and soaked in syrup, fondly termed Chhattisgarh's "rice gulab jamun."
+
+## Cooking Techniques and Beverages
+Traditional kitchens rely on steaming in earthen or brass pots, griddle-roasting, slow simmering over wood-fired *chulhas*, and natural fermentation of rice and bamboo shoots. In Bastar, cooking *aamat* inside green bamboo tubes infuses stews with delicate woodland smoke. Indigenous beverages hold deep social and ritual significance: *sulfi*, the crisp, mildly effervescent sap tapped fresh from fishtail palm trees (*Caryota urens*); *landa* (or *handia*), a traditional rice beer fermented using herbal *ranu* starter cakes; and distilled *mahua* spirit brewed from sun-dried *Madhuca longifolia* blossoms, shared respectfully during weekly *haats*, weddings, and *Bastar Dussehra*.
+
+## Related Pages
+See also: Traditional Clothing of Chhattisgarh, Food of Madhya Pradesh, Food of Odisha, Rituals of Chhattisgarh, Regional Festivals of Chhattisgarh

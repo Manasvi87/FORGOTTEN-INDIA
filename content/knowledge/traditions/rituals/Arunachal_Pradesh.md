@@ -1,0 +1,23 @@
+# Rituals of Arunachal Pradesh
+Category: rituals
+Region: Arunachal Pradesh
+Also known as: Donyi-Polo Sanskar, Tani Reeti-Riwaj, Monpa Buddhist Rites
+Last updated: December 2026
+
+## Overview
+Arunachal Pradesh, India's easternmost Himalayan frontier, hosts over twenty-six major indigenous tribes whose ritual traditions mirror its rugged valleys and high passes. Across the central belts, Tani communities—including the Nyishi, Adi, Apatani, and Galo—and Mishmi groups practice animistic and nature-centered faiths, largely formalized as **Donyi-Polo** (reverence for the Sun and Moon as cosmic truth). In contrast, the Monpa and Sherdukpen of West Kameng and Tawang follow Tibetan Mahayana Buddhism, while eastern tribes such as the Khamti practice Theravada Buddhism alongside indigenous customs. Throughout these communities, life-cycle ceremonies and seasonal festivals share a commitment to ecological balance, spirit appeasement, clan reciprocity, and exuberant hospitality over shared *apong* (rice beer).
+
+## Birth, Naming, and Coming-of-Age Rites
+Welcoming a newborn in Arunachal Pradesh blends spiritual protection with lineage integration. Among the Nyishi, elders immediately claim the newborn's soul by uttering *nageke* ("it is mine") so wandering forest spirits (*wiyus*) cannot lay claim to it, followed by the **Ku aming mingnam** naming ceremony invoking Donyi-Polo for a bright future. Apatani parents observe strict post-birth taboos while elders pray for the infant's health and kinship strength, and Adi families consult *Miri* shamans to ward off illness. Among the Idu Mishmi, an *Igu* priest chants protective verses tracing ancestral lines for the child. In Monpa Buddhist households, families invite a *lama* soon after birth to consult Tibetan astrological charts, cast a horoscope, and bestow an auspicious name.
+
+## Marriage Customs and Wedding Rituals
+Traditional Arunachali marriages follow strict clan exogamy and are validated through elder diplomacy, reciprocal gifts, and communal feasts rather than solitary vows. In Nyishi society, marriages involve formal negotiations and substantial bride-wealth—traditionally *mithun* (semi-domesticated gaur), heirloom Tibetan beads, and brass vessels—paired with ancestral spirit blessings. Apatani and Adi weddings celebrate mutual consent and inter-clan alliances with singing, *Ponung* circle dances, and generous hospitality. Among the Monpa, *lamas* examine astrological compatibility before solemnizing unions with monastic prayers, white ceremonial scarves (*khata*), and joyful village banquets.
+
+## Household, Village, and Seasonal Rituals
+Agrarian cycles and spirit appeasement anchor community life across Arunachal Pradesh, turning seasonal harvests into major cultural reunions where urban youth return home. The Nyishi celebrate **Nyokum** in February, gathering around communal altars to invoke earth and sky spirits while holding hands in vast human circles for a famine-free year. In April, the Galo honor Goddess Mopin Ane during **Mopin** by smearing *popir* rice flour on one another's faces for purity and good fortune. On July 5, the Apatani observe **Dree**, offering prayers to deities such as *Tamu*, *Danyi*, and *Harniang* to shield paddy fields from pests amid *Daminda* dances. In September, the Adi mark **Solung** over five days with ritual sacrifices and women's *Ponung* ballads recounting creation myths, while the Idu Mishmi celebrate **Reh** through intricate *Igu* chants and *yu* rice beer. In Tawang and West Kameng, the Monpa welcome spring at **Losar** by cleaning homes, lighting monastery butter lamps, hoisting prayer flags, and staging *Cham* masked monk dances.
+
+## Funeral and Ancestral Rites
+Mortuary customs distinguish carefully between natural old-age passing and sudden or accidental death, which traditional Tani beliefs attribute to malevolent spirits (*wiyus* or *orums*). In Nyishi villages, mourners gather over twenty-four to seventy-two hours while priests construct *Yunu Sibu* funeral altars and offer sacrifices to escort the soul safely to *Urom* (*Nyubu*), the ancestral realm. Apatani and Adi burials place everyday tools and belongings beside the deceased alongside severance chants so the spirit rests peacefully. In Buddhist Monpa communities, *lamas* recite scriptures including the *Bardo Thodol* to guide consciousness through the intermediate state (*bardo*), selecting cremation, water burial, or sky burial based on astrological charts.
+
+## Related Pages
+See also: Festivals of Arunachal Pradesh, Traditional Clothing of Arunachal Pradesh, Food of Arunachal Pradesh, Rituals of Assam, Rituals of Nagaland

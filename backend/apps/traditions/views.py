@@ -12,10 +12,20 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from .guide import ask_guide
-from .models import GuideEndpointConfig, ShlokaOfDay, TextCollection, Tradition, VerseEntry
+from .models import (
+    DidYouKnowFact,
+    GuideEndpointConfig,
+    RegionalTradition,
+    ShlokaOfDay,
+    TextCollection,
+    Tradition,
+    VerseEntry,
+)
 from .search import search_archive
 from .serializers import (
     resolve_lang,
+    serialize_did_you_know,
+    serialize_regional_tradition,
     serialize_shloka,
     serialize_text_collection,
     serialize_tradition,
@@ -93,6 +103,41 @@ class ShlokaListView(APIView):
         lang = resolve_lang(request.query_params.get("lang"))
         qs = ShlokaOfDay.objects.all()
         results = [serialize_shloka(item, lang) for item in qs]
+        return Response({"count": len(results), "results": results}, status=status.HTTP_200_OK)
+
+
+class RegionalTraditionListView(APIView):
+    """List state/UT and pan-Indian traditions across rituals, food, clothing, and guides."""
+
+    permission_classes = [permissions.AllowAny]
+
+    def get(self, request):
+        lang = resolve_lang(request.query_params.get("lang"))
+        domain = (request.query_params.get("domain") or "").strip().lower()
+        region = (request.query_params.get("region") or "").strip()
+
+        qs = RegionalTradition.objects.all()
+        if domain and domain != "all":
+            qs = qs.filter(domain=domain)
+        if region and region.lower() != "all":
+            qs = qs.filter(region__iexact=region)
+
+        results = [serialize_regional_tradition(item, lang) for item in qs]
+        return Response({"count": len(results), "results": results}, status=status.HTTP_200_OK)
+
+
+class DidYouKnowListView(APIView):
+    """List curated, sourced Did You Know cultural and historical facts from the database."""
+
+    permission_classes = [permissions.AllowAny]
+
+    def get(self, request):
+        lang = resolve_lang(request.query_params.get("lang"))
+        category = (request.query_params.get("category") or "").strip()
+        qs = DidYouKnowFact.objects.all()
+        if category and category.lower() != "all":
+            qs = qs.filter(category__iexact=category)
+        results = [serialize_did_you_know(item, lang) for item in qs]
         return Response({"count": len(results), "results": results}, status=status.HTTP_200_OK)
 
 

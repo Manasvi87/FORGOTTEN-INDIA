@@ -10,9 +10,11 @@ from django.db.models.functions import Greatest
 from apps.community.models import DebateThread
 from apps.community.serializers import serialize_debate_thread
 
-from .models import ShlokaOfDay, TextCollection, Tradition
+from .models import DidYouKnowFact, RegionalTradition, ShlokaOfDay, TextCollection, Tradition
 from .serializers import (
     SiteLang,
+    serialize_did_you_know,
+    serialize_regional_tradition,
     serialize_shloka,
     serialize_text_collection,
     serialize_tradition,
@@ -67,6 +69,26 @@ SHLOKA_SEARCH_FIELDS = (
     "context_hi",
 )
 
+REGIONAL_SEARCH_FIELDS = (
+    "title",
+    "title_hi",
+    "region",
+    "also_known",
+    "overview",
+)
+
+DYK_SEARCH_FIELDS = (
+    "title",
+    "title_hi",
+    "category",
+    "region",
+    "fact",
+    "fact_hi",
+    "detail",
+    "detail_hi",
+    "source_label",
+)
+
 DEBATE_SEARCH_FIELDS = (
     "main_heading",
     "main_heading_hi",
@@ -115,6 +137,16 @@ def _fallback_icontains_search(qs: QuerySet, query: str, fields: tuple[str, ...]
     return qs.filter(predicate).distinct()
 
 
+def _dedupe_by_pk(items):
+    seen = set()
+    unique = []
+    for obj in items:
+        if obj.pk not in seen:
+            seen.add(obj.pk)
+            unique.append(obj)
+    return unique
+
+
 def search_archive(query: str, lang: SiteLang = "en") -> dict:
     cleaned = (query or "").strip()
     if not cleaned:
@@ -123,12 +155,16 @@ def search_archive(query: str, lang: SiteLang = "en") -> dict:
             "engine": "postgres_fts_trgm" if is_postgres_backend() else "sqlite_icontains",
             "count": 0,
             "traditions": [],
+            "regionalTraditions": [],
+            "didYouKnow": [],
             "texts": [],
             "shlokas": [],
             "debates": [],
         }
 
     traditions_base = Tradition.objects.filter(status=Tradition.Status.PUBLISHED).prefetch_related("claims")
+    regional_base = RegionalTradition.objects.all()
+    dyk_base = DidYouKnowFact.objects.all()
     texts_base = TextCollection.objects.prefetch_related("verses")
     shlokas_base = ShlokaOfDay.objects.all()
     debates_base = DebateThread.objects.prefetch_related("posts", "posts__user_votes")
@@ -139,6 +175,18 @@ def search_archive(query: str, lang: SiteLang = "en") -> dict:
             cleaned,
             TRADITION_SEARCH_FIELDS,
             ("title", "title_hi", "sanskrit_or_local_term", "short_summary", "short_summary_hi"),
+        )
+        regional_qs = _postgres_fts_and_trigram_search(
+            regional_base,
+            cleaned,
+            REGIONAL_SEARCH_FIELDS,
+            ("title", "region", "also_known", "overview"),
+        )
+        dyk_qs = _postgres_fts_and_trigram_search(
+            dyk_base,
+            cleaned,
+            DYK_SEARCH_FIELDS,
+            ("title", "title_hi", "fact", "fact_hi", "region"),
         )
         texts_qs = _postgres_fts_and_trigram_search(
             texts_base,
@@ -161,21 +209,34 @@ def search_archive(query: str, lang: SiteLang = "en") -> dict:
         engine = "postgres_fts_trgm"
     else:
         traditions_qs = _fallback_icontains_search(traditions_base, cleaned, TRADITION_SEARCH_FIELDS)
+        regional_qs = _fallback_icontains_search(regional_base, cleaned, REGIONAL_SEARCH_FIELDS)
+        dyk_qs = _fallback_icontains_search(dyk_base, cleaned, DYK_SEARCH_FIELDS)
         texts_qs = _fallback_icontains_search(texts_base, cleaned, TEXT_SEARCH_FIELDS)
         shlokas_qs = _fallback_icontains_search(shlokas_base, cleaned, SHLOKA_SEARCH_FIELDS)
         debates_qs = _fallback_icontains_search(debates_base, cleaned, DEBATE_SEARCH_FIELDS)
         engine = "sqlite_icontains"
 
-    traditions = [serialize_tradition(t, lang) for t in traditions_qs]
-    texts = [serialize_text_collection(c, lang) for c in texts_qs]
-    shlokas = [serialize_shloka(s, lang) for s in shlokas_qs]
-    debates = [serialize_debate_thread(d, lang) for d in debates_qs]
+    traditions = [serialize_tradition(t, lang) for t in _dedupe_by_pk(traditions_qs)]
+    regional_traditions = [serialize_regional_tradition(r, lang) for r in _dedupe_by_pk(regional_qs)[:12]]
+    did_you_know = [serialize_did_you_know(d, lang) for d in _dedupe_by_pk(dyk_qs)[:8]]
+    texts = [serialize_text_collection(c, lang) for c in _dedupe_by_pk(texts_qs)]
+    shlokas = [serialize_shloka(s, lang) for s in _dedupe_by_pk(shlokas_qs)]
+    debates = [serialize_debate_thread(d, lang) for d in _dedupe_by_pk(debates_qs)]
 
     return {
         "query": cleaned,
         "engine": engine,
-        "count": len(traditions) + len(texts) + len(shlokas) + len(debates),
+        "count": (
+            len(traditions)
+            + len(regional_traditions)
+            + len(did_you_know)
+            + len(texts)
+            + len(shlokas)
+            + len(debates)
+        ),
         "traditions": traditions,
+        "regionalTraditions": regional_traditions,
+        "didYouKnow": did_you_know,
         "texts": texts,
         "shlokas": shlokas,
         "debates": debates,

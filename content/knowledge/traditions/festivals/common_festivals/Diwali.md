@@ -1,0 +1,20 @@
+# Diwali
+Category: common_festivals
+Region: Pan-Indian
+Also known as: Deepavali, Festival of Lights, Kali Puja, Bandi Chhor Divas, Mahavira Nirvana
+Last updated: December 2026
+
+## Overview
+Diwali, widely known as Deepavali—from the Sanskrit for "row of earthen lamps"—is India's most widely celebrated festival of lights. Occurring over five days around the new moon (*Amavasya*) of the Hindu lunar month of Kartika (October–November), it marks the triumph of light over darkness, knowledge over ignorance, and righteousness over tyranny. Observed across Hindu, Sikh, Jain, and several Buddhist communities, Diwali blends domestic renewal, ancestor remembrance, mercantile new-year customs, and shared neighborhood feasts into a richly varied pan-Indian celebration.
+
+## Origins and Diverse Legends
+Across India, Diwali carries distinct mythological and historical roots rather than a single narrative. In much of northern and central India, the Amavasya night celebrates Lord Rama, Sita, and Lakshmana returning to Ayodhya after fourteen years of exile and defeating Ravana, welcomed by citizens lighting rows of clay *diyas*. In Vaishnava and Puranic lore, the day also commemorates the emergence of Goddess Lakshmi during the churning of the cosmic ocean (*Samudra Manthan*). In southern India, the central legend is Lord Krishna, Satyabhama, and Goddess Kali slaying the tyrant Narakasura on *Naraka Chaturdashi*. For Jains, Diwali marks the sacred *Nirvana* (final liberation) attained by the 24th Tirthankara, Lord Mahavira, at Pawapuri in 527 BCE. For Sikhs, the same day is *Bandi Chhor Divas* ("Day of Liberation"), honoring the 1619 release of the sixth Guru, Guru Hargobind Sahib Ji, from Gwalior Fort alongside fifty-two imprisoned rulers.
+
+## Household Rituals, Puja, and Festivities
+Preparations begin weeks earlier with rigorous deep-cleaning, whitewashing, and decluttering of homes to welcome auspiciousness. Thresholds are adorned with intricate *rangoli*, *kolam*, or *alpana* patterns using rice flour, colored powders, and marigold garlands. The five-day cycle typically opens with *Vasubaras* or *Dhanteras* (honoring cattle, wealth, and health) and concludes with *Bhai Dooj* celebrating sibling bonds. On the main night of *Lakshmi Pujan*, families worship Goddess Lakshmi and Lord Ganesha with lotus flowers, sweets, coins, and ledger offerings, lighting clay lamps powered by mustard oil or ghee along windowsills and courtyards. Kitchens hum with seasonal *faral* and snacks—Maharashtrian *chivda*, *karanji*, and *chakli*, South Indian *murukku* and *mysore pak*, and northern *kaju katli* and *gujiya*—exchanged among neighbors. Friends and relatives gather for festive dinners, late-night card games (*taash*), and fireworks, alongside growing urban shifts toward quieter, low-smoke celebrations.
+
+## Regional Variations Across India
+Regional customs vary markedly in timing and focal deity. In Tamil Nadu, Karnataka, and Andhra Pradesh, the main celebration peaks before dawn on *Naraka Chaturdashi* rather than on Amavasya night. Families wake around three or four in the morning for *Ganga Snan*, rubbing warm sesame oil infused with pepper or betel leaves before bathing, taking a spoonful of digestive *Deepavali Marundhu* herbal tonic, wearing new clothes, and bursting the day's first crackers at sunrise. In West Bengal, Assam, and Tripura, Amavasya night centers on *Kali Puja* in grand community *pandals* with *dhak* drums, red hibiscus offerings, and midnight *nishith* rituals, preceded by *Bhoot Chaturdashi* when households eat fourteen leafy greens (*chouddo shaak*) and light fourteen lamps (*chouddo prodip*) for ancestors. In Gujarat, business families perform *Chopda Pujan*—inaugurating red-bound account books with *Shubh* and *Labh* inscriptions—before welcoming the Gujarati New Year (*Bestu Varas*) the next morning. In Odisha, families perform *Kaunriya Kathi* (*Bada Badua Daka*), burning jute stalks toward the night sky to invite and guide ancestral spirits back in light.
+
+## Related Pages
+See also: Dhanteras, Naraka Chaturdashi, Govardhan Puja, Bhai Dooj, Dev Deepawali

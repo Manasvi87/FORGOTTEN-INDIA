@@ -1,0 +1,22 @@
+# The Puranas
+Category: spiritual_texts
+Region: Pan-Indian
+Also known as: Panchama Veda (Fifth Veda), Puranic Literature
+
+## Overview
+The Puranas, whose Sanskrit name literally means "ancient" or "old," form an expansive genre of Hindu and Jain sacred literature blending cosmology, royal genealogy, mythology, philosophy, pilgrimage lore, and temple ritual. Classified within the Smriti ("that which is remembered") tradition and traditionally attributed to sage Vyasa, the Puranas evolved as encyclopedic compendiums designed to bring Vedic ethical and metaphysical ideals to all communities regardless of gender, caste, or formal Sanskrit scholarship. Consequently, Hindu tradition often honors the Puranic corpus alongside the epics as the Panchama Veda, the "Fifth Veda" open to everyone.
+
+## Composition Era and Classical Structure
+While Puranic storytelling draws on oral bardic (suta) traditions stretching back to the late Vedic period, scholars generally date the written compilation of the oldest surviving core texts between the 3rd and 10th centuries CE, flourishing especially during the Gupta and post-Gupta eras, with regional expansions continuing into early modern times. Hindu tradition counts 18 Mahapuranas (Major Puranas) comprising over 400,000 verses, often grouped around Brahma, Vishnu, Shiva, or Devi, alongside 18 or more Upapuranas (Minor Puranas) such as the Devi Bhagavata Purana and Ganesha Purana. The Skanda Purana is the longest of all, while the Bhagavata Purana (Srimad Bhagavatam) is the most widely revered in devotional life. Classically, a Purana was defined by Panchalakshana—five core subjects: Sarga (primary creation), Pratisarga (periodic dissolution and recreation), Vamsha (genealogies of gods and sages), Manvantara (cosmic epochs), and Vamshanucharita (solar and lunar dynasties)—though extant texts expanded into Dashalakshana encyclopedias covering medicine, architecture, grammar, and dharma.
+
+## Core Themes, Sacred Geography, and Sthala Puranas
+Thematically, the Puranas bridge sectarian boundaries between Vaishnava, Shaiva, and Shakta lineages while elevating bhakti (devotion), vrata (sacred vows), dana (charity), and tirtha yatra (pilgrimage) as accessible paths to spiritual merit. Texts like the Markandeya Purana preserve iconic standalone masterpieces such as the Devi Mahatmya, central to Goddess worship during Navaratri. Equally vital are Sthala Puranas—regional Sanskrit and vernacular chronicles in Tamil, Telugu, Marathi, and Bengali that root universal cosmic myths in local Indian rivers, hills, and shrines. By explaining how a deity manifested at a specific sacred spot (kshetra) or why a local temple festival exists, Sthala Puranas bind pan-Indian mythology directly to everyday regional geography.
+
+## Textual Fluidity and Critical Scholarship
+Unlike the Mahabharata, which underwent decades of manuscript collation at Pune's Bhandarkar Oriental Research Institute (BORI) to produce a landmark Critical Edition, the Puranas have resisted a single unified critical edition across all eighteen texts. Centuries of hand-copying across Bengal, South India, and Western India produced deeply divergent manuscript families. Notable scholarly milestones include the All India Kashiraj Trust in Varanasi—which launched the journal Puranam and published critically collated editions of the Matsya, Vamana, and Kurma Puranas—and international critical work on early Nepalese manuscripts of the Skanda Purana. On forums like r/IndianHistory and r/hinduism, readers frequently contrast strict textual-critical views of late "interpolations" (notably in the heavily layered Bhavishya Purana) with traditional perspectives that see Puranas as intentionally fluid, living encyclopedias.
+
+## Living Practice: Katha, Pravachan, and Saptaha
+For most Hindus today, the Puranas live through communal performance rather than silent reading. Across North, Central, and Western India, week-long Bhagavata Saptaha festivals recreate sage Shuka's seven-day narration of the Bhagavata Purana to King Parikshit through musical kirtan, philosophical discourse (pravachan), and shared community feasts (bhandara). Elsewhere, families host Satyanarayana Katha on auspicious days, recite the Garuda Purana during bereavement rites, and absorb Sthala Puranas through temple pamphlets, animated serials, and pilgrimage guidebooks.
+
+## Related Pages
+See also: Mahabharata, Ramayana, Agamas and Temple Traditions, Bhakti and Regional Literature

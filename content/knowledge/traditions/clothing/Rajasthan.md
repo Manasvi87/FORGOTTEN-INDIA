@@ -1,0 +1,26 @@
+# Traditional Clothing of Rajasthan
+Category: clothing
+Region: Rajasthan
+Also known as: Ghagra Choli, Rajputi Poshak, Angrakha, Pagri, Safa
+Last updated: December 2026
+
+## Overview
+Across the arid Thar Desert, the Aravalli hills, and the fertile eastern plains, Rajasthan's traditional clothing evolved as a vivid cultural counterfoil to a stark, sun-drenched landscape. Designed for ventilation, protection from sandstorms, and unmistakable community signaling, Rajasthani garments combine practical cottons and fine muslins with dazzling color palettes, resist-dyeing, and metallic ornamentation. From feudal royal courts in Mewar, Marwar, and Jaipur to pastoral and indigenous communities such as the Bishnoi, Meena, and Rabari, every drape, motif, and turban fold communicates region, season, caste, and marital status.
+
+## Women's Traditional Attire
+Women's traditional dress centers on the *ghagra choli* and *odhani*, though its cut and layering vary markedly across communities. A full, heavily pleated ankle-length skirt (*ghagra*) is paired with a fitted bodice (*choli*) and a long sheer veil (*odhani* or *chunari*), one end tucked into the waist and the other drawn over the head as a *ghoonghat* for shade and modesty. The aristocratic *Rajputi Poshak* comprises four tailored pieces: a voluminous *ghagra*, a short-sleeved inner bodice (*kanchli*) tied at the back with *dori* cords and fitted with side gussets (*kharaki*), a sleeveless outer *kurti*, and a *gota-patti*-trimmed *odhani*. Among pastoralists and rural tribes, attire takes distinctive forms: Meena women favor multi-paneled bright *ghagras* with orange or pink veils, Bishnoi women wear deep brick-red *bandhani* garments, and Rabari women wear dark black or maroon wool-cotton drapes embellished with mirror work (*abhaa*) and chain-stitch embroidery.
+
+## Men's Traditional Attire
+Traditional Rajasthani menswear pairs airy upper garments with durable lower drapes tailored for desert heat and horseback or agrarian life. The signature upper garment is the *angrakha* ("body protector"), an overlapping jacket or tunic fastened at the chest with fabric ties, seen in waist-length (*kamari*) and knee-length styles. Beneath it, men wear a crisp white cotton *dhoti* wrapped securely around the waist and legs, or fitted trousers such as *churidar* or *pyjama*. During winter or formal occasions, quilted cotton coats, *achkans*, and *jodhpuris* (bandhgala coats) are worn alongside curled-toe leather *mojaris* or *juttis*.
+
+## Headgear, Jewellery, and Textiles
+No element of Rajasthani dress carries greater prestige than the male turban—*pagri* (slender and intricately wound) or *safa* (wider and shorter)—whose colors shift with seasons and social events, from bright saffron and *leheriya* at weddings to muted tones in mourning, in regional styles such as *Mewari Amarshahi* and *Jodhpuri Vijayshahi*. Women's traditional jewellery includes the spherical *borla* or wheel-shaped *rakhdi* on the hair parting, heavy silver *hansli* collars, *nath* nose rings, and auspicious *lac* bangles crafted in Jaipur. Rajasthan's Geographical Indication (GI) textile heritage is unmatched: sheer checked *Kota Doria* (the state's first textile GI), *Chhipa* hand-block *Bagru* and delicate floral *Sanganeri* prints, *Akola* mud-resist *Dabu* printing, *Barmer* Ajrakh and embroidery, alongside tie-dyed *Bandhani* and monsoon wave-striped *Leheriya*.
+
+## Wedding and Bridal Attire
+Rajasthani brides traditionally wear the regal four-piece *Rajputi Poshak*—comprising a voluminous *ghagra* skirt, fitted *kanchli* bodice, sleeveless *kurti*, and sheer *odhani*—or a vibrant *Bandhani* and *gota-patti* embroidered *lehenga* in auspicious shades of crimson, maroon, or saffron. Rajasthani brides showcase opulent *jadau* and *kundan* jewellery featuring rigid *aadh* or *timaniya* chokers, ornate *nath* nose rings, *bajuband* armlets, and stacked *lac* and ivory-style *chooda* bangles. Rajasthani brides wear the signature spherical *borla* or wheel-shaped *rakhdi* forehead ornament suspended along the hair parting by a *sheeshphool* chain. Rajasthani brides drape a *kiran*-trimmed *odhani* veil gracefully over their heads and shoulders to frame the *borla* during sacred marriage vows. Rajasthani brides are accompanied by grooms dressed in structured raw-silk or brocade *achkans* and *sherwanis* paired with *churidar* trousers, layered pearl and gemstone *kanthla* necklaces, embroidered *mojaris*, and a brightly dyed *Bandhani* or *Leheriya* *safa* turban adorned with a jeweled *sarpech* or *kalgi*.
+
+## Contemporary Usage
+While modern shirts, trousers, and synthetic sarees are common in cities like Jaipur, Udaipur, and Jodhpur, traditional attire thrives in rural Marwar and Mewar as everyday wear and surges across urban Rajasthan during Teej, Gangaur, and weddings. Heritage enthusiasts and contemporary designers actively champion authentic hand-block *Dabu*, *Bagru*, and *Kota Doria* yardage over mass-produced imitations, ensuring Rajasthan's artisans remain central to modern Indian fashion.
+
+## Related Pages
+See also: Traditional Clothing of Gujarat, Food of Rajasthan, Rituals of Rajasthan, Gangaur, Teej

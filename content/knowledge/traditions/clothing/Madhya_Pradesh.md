@@ -1,0 +1,26 @@
+# Traditional Clothing of Madhya Pradesh
+Category: clothing
+Region: Madhya Pradesh
+Also known as: Chanderi, Maheshwari, Bagh Print, Lugda, Dhoti-Bandi
+Last updated: December 2026
+
+## Overview
+Known as the "Heart of India," Madhya Pradesh encompasses distinct cultural regions—Malwa, Nimar, Bundelkhand, Baghelkhand, and the forested Gondwana belt—producing a textile heritage that bridges royal Maratha and Mughal patronage with resilient indigenous tribal traditions. Warm summers, a pronounced monsoon, and abundant cotton cultivation fostered feather-light handlooms, natural vegetable-dyed block prints, and practical draped garments suited to agrarian and forest life.
+
+## Women's Traditional Attire
+Women's traditional clothing showcases remarkable regional contrast between handloom sarees and tribal drapes. Across urban centers and Malwa-Nimar, women favor airy handwoven *Chanderi* and *Maheshwari* sarees, traditionally draped in the standard *nivi* style or the regional *kachhota* tucked drape in older rural practice. Among rural and indigenous communities—especially the Bhil, Bhilala, and Gond tribes—women traditionally wear a colorful *ghagra* or *lugda* (a sturdy, knee- or calf-length draped skirt-saree) paired with a short *choli* or *polkha* and a head-covering *odhani* or *lugra*. Bhil women famously wear dark indigo or madder-dyed *Nandana* block-printed skirts whose extended front cord can be pulled between the legs and tucked at the waist, converting the skirt into a flexible trouser-like garment during field work.
+
+## Men's Traditional Attire
+Traditional male attire in Madhya Pradesh prioritizes breathability, simplicity, and durability. In rural Malwa, Bundelkhand, and Baghelkhand, men wear a crisp white or coarse cotton *dhoti* wrapped around the waist and legs, paired with a short-sleeved collarless tunic (*saluka*) or a traditional *kurta*. A sleeveless or short-sleeved quilted waistcoat (*bandi*) or tied tunic (*mirzai*) is layered on top during cooler mornings and festive occasions. Among Bhil and Gond men, everyday dress historically consisted of a compact *dhoti* or loincloth (*langoti* or *katchha*) with a simple upper cloth and sturdy leather footwear.
+
+## Headgear, Jewellery, and Textiles
+Men's traditional headgear—the *safa* or *pagri*—serves as a marker of dignity and regional pride, with bright saffron, red, or block-printed turbans worn across Malwa and Bundelkhand during weddings and harvest fairs. Tribal and rural women adorn themselves heavily with chunky silver and white-metal ornaments, most notably the rigid torque necklace (*hansuli*), heavy *kardhani* waistbelts, *payal* anklets, and *bichhiya* toe rings. Madhya Pradesh's Geographical Indication (GI) textile legacy is world-renowned: *Chanderi* from Ashoknagar (the state's first GI tag), celebrated as "woven air" for its glossy, un-degummed silk-cotton sheer texture and coin-shaped *asharfi butis*; *Maheshwari* from the Narmada banks at Maheshwar, patronized by Queen Ahilyabai Holkar and famed for its reversible *bugadi* borders and river-inspired *Narmada* wave and fort-carving motifs; *Bagh Print* of Dhar district in deep alizarin red and black; wax-resist *Bherugarh Batik* of Ujjain; and mud-resist *Nandana* prints of Tarapur in Neemuch.
+
+## Wedding and Bridal Attire
+Madhya Pradesh brides traditionally wear luminous handwoven *Chanderi* or *Maheshwari* silk-cotton sarees enriched with *zari* borders and coin motifs, while brides in Malwa and Nimar also choose vibrant *ghagra-choli* ensembles paired with *Bandhani* or *Bagh*-printed *lugdas*. Madhya Pradesh brides adorn themselves with heirloom gold and silver ornaments including rigid *hansuli* collar necklaces, *nath* nose rings, *kardhani* waistbelts, *payal* anklets, *bichhiya* toe rings, and colorful glass bangles. Madhya Pradesh brides wear a spherical *borla* or *maang tikka* anchored along the center hair parting and, in several regional traditions, a handcrafted *shola* pith or foil *maur* crown during wedding rites. Madhya Pradesh brides drape an embroidered or tie-dyed *odhani* or *lugda* veil neatly over the head and shoulders to signify auspicious grace. Madhya Pradesh brides are accompanied by grooms dressed in a crisp white or cream *dhoti* paired with a silk *kurta* or embroidered *bandi* waistcoat, leather *mojaris*, and a bright vermilion or saffron *safa* turban pinned with a decorative *kalgi*.
+
+## Contemporary Usage
+While modern shirts, trousers, and synthetic ethnic wear prevail in cities like Bhopal, Indore, and Gwalior, Madhya Pradesh's handloom clusters enjoy thriving national and global demand. *Chanderi* and *Maheshwari* sarees and kurtas—supported by heritage collectives such as the *Rehwa Society* in Maheshwar—remain everyday office and festive favorites across India, while tribal *Gond* motifs and *Bagh* natural prints increasingly inspire contemporary sustainable fashion lines.
+
+## Related Pages
+See also: Traditional Clothing of Chhattisgarh, Traditional Clothing of Rajasthan, Food of Madhya Pradesh, Rituals of Madhya Pradesh, Bhagoria Haat

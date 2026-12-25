@@ -1,0 +1,26 @@
+# Traditional Clothing of Andhra Pradesh
+Category: clothing
+Region: Andhra Pradesh
+Also known as: Pancha, Langa Voni, Kalamkari, Dharmavaram Pattu, Mangalagiri Cotton
+Last updated: December 2026
+
+## Overview
+Stretching along the humid Bay of Bengal coast through the fertile Krishna-Godavari deltas to the dry interiors of Rayalaseema, the traditional clothing of Andhra Pradesh balances airy coastal comfort with temple-town opulence. Influenced by dynasties such as the Vijayanagara and Satavahana rulers, alongside centuries-old coastal trade guilds, Andhra dress emphasizes crisp handspun cottons for daily heat and lustrous zari-woven silks for sacred rites. From temple weavers and agrarian villages to pastoral Banjara and Lambadi communities, every textile, border, and ornament carries regional identity and social grace.
+
+## Women's Traditional Attire
+Adult women across Andhra Pradesh traditionally wear the saree in the classic *Nivi* drape—a style historically popularized across India from coastal Andhra—with pleated folds tucked neatly at the waist and the *pallu* swept over the left shoulder. Younger girls and unmarried teenagers wear the *Langa Voni* (half-saree), a vibrant three-piece ensemble comprising a flared ankle-length skirt (*langa*), a fitted blouse (*ravika*), and a lightweight veil (*voni*) pleated across the torso and shoulder to mirror a saree. During weddings and Kuchipudi-inspired cultural festivities, brides wear rich silk *pattu* sarees such as heavy, double-shaded Dharmavaram silk, whereas everyday wear in coastal and Rayalaseema towns favors breathable cottons. Meanwhile, Banjara and Lambadi women in upland districts maintain a strikingly distinct wardrobe: a flared *phetiya* skirt, an embroidered *kanchli* bodice, and a *bayani* veil covered in dense geometric stitches, cowrie shells, and mirror work (*abhaa*).
+
+## Men's Traditional Attire
+Traditional menswear in Andhra Pradesh centers on the *pancha* (dhoti), an unstitched white or cream cotton or silk waist-wrap worn loosely in coastal districts or tucked firmly in Rayalaseema for ease of movement. Everyday wear pairs a plain cotton *pancha* with a light shirt or *lalchi* (kurta), while weddings, *Sankranti* celebrations, and temple visits call for a silk *pattu pancha* edged with gold *zari* borders. An *angavastram* or *uttareeyam*—a matching woven cloth—is draped across one shoulder or folded neatly over the arm as a mark of respect and ceremonial formality.
+
+## Headgear, Jewellery, and Handloom Textiles
+Andhra Pradesh holds an extraordinary concentration of Geographical Indication (GI)-tagged handlooms. Coastal Uppada Jamdani sarees use discontinuous-weft weaving so fine they are famed for folding into a matchbox, while Venkatagiri sarees blend airy cotton or silk with subtle Jamdani motifs and shimmering zari. Mangalagiri pit-loom cottons feature crisp checks and signature *Nizam* temple borders, contrasting with opulent, two-toned Dharmavaram bridal silks. Equally celebrated is *Kalamkari* ("pen work"), practiced in natural-dyed hand-painted *Srikalahasti* mythological scrolls and Persian-influenced block-printed *Machilipatnam* textiles, alongside Ponduru's ultra-fine handspun *khadi*—cleaned with a *valuga attu* fish jawbone and prized since the Swadeshi era—and Chirala's historic handlooms. Traditional ornamentation pairs bridal sarees with *Vaddanam* gold waist belts, *Kasulaperu* Lakshmi-coin necklaces, and deep-red *Kempula* temple jewellery, while Lambadi women wear bold white-metal chokers and chunky bangles.
+
+## Wedding and Bridal Attire
+Andhra brides typically drape lustrous Dharmavaram *pattu*, Kanchipuram, or Gadwal silk sarees in auspicious shades of crimson, maroon, mustard gold, or ivory with rich *zari* borders for the *muhurtham* ceremony. Andhra brides adorn themselves with heirloom temple and *kemp* jewellery, layering Lakshmi-coin *Kasulaperu* necklaces, pearl-fringed *Gundla Haram* chains, an embossed gold *Vaddanam* waist belt, stacked glass and gold bangles, and the sacred *Sutralu* mangalsutra. Andhra brides crown their ceremonial look with a *Papidi Billa* forehead pendant, a thick *Poola Jada* floral braid woven from fragrant jasmine and roses, and the protective *Basikam* forehead ornament tied from turmeric-smeared threads and beads. Andhra brides from traditional families also change into a crisp white-and-red *Madhuparkam* cotton or silk saree during sacred Vedic vows to symbolize purity and fertility. Andhra brides are accompanied at the altar by grooms dressed in an ivory or cream gold-bordered *pattu pancha* and matching *kanduva* shoulder cloth, likewise wearing a protective *Basikam* on the forehead.
+
+## Contemporary Usage
+Across Visakhapatnam, Vijayawada, Tirupati, and the global Telugu diaspora, modern office wear and salwar suits coexist with deep devotion to handloom heritage. During Ugadi, Sankranti, and weddings, families actively seek out GI-tagged Dharmavaram, Uppada, and Mangalagiri weaves—and handloom enthusiasts frequently caution buyers to inspect authentic weaver marks and cooperative outlets to avoid synthetic power-loom imitations.
+
+## Related Pages
+See also: Traditional Clothing of Telangana, Traditional Clothing of Tamil Nadu, Food of Andhra Pradesh, Festivals of Andhra Pradesh, Ugadi

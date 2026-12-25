@@ -36,14 +36,21 @@ interface HomePageProps {
 export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectTradition }) => {
   const { lang } = useSiteLanguage();
   const t = UI_STRINGS[lang];
-  const { shlokas: apiShlokas, traditions: apiTraditions } = useArchiveData();
+  const { shlokas: apiShlokas, traditions: apiTraditions, didYouKnow: apiDidYouKnow } =
+    useArchiveData();
+  const [spotlightMode, setSpotlightMode] = useState<'shloka' | 'dyk'>('shloka');
   const [shlokaIndex, setShlokaIndex] = useState(0);
+  const [dykIndex, setDykIndex] = useState(0);
   const [demoIndex, setDemoIndex] = useState(0);
   const [copied, setCopied] = useState(false);
 
   const shlokaList = apiShlokas ?? SHLOKAS_OF_THE_DAY.map((s) => localizeShloka(s, lang));
   const safeShlokaIdx = shlokaIndex < shlokaList.length ? shlokaIndex : 0;
   const activeShloka = shlokaList[safeShlokaIdx];
+
+  const dykList = apiDidYouKnow ?? [];
+  const safeDykIdx = dykList.length > 0 && dykIndex < dykList.length ? dykIndex : 0;
+  const activeDyk = dykList[safeDykIdx] ?? null;
 
   const sourceTraditions = apiTraditions ?? TRADITIONS.map((item) => localizeTradition(item, lang));
   const heroTraditions = sourceTraditions.slice(0, 3);
@@ -63,7 +70,10 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectTraditio
     : `${activeShloka.devanagariLine} ॥`;
 
   const handleCopyShareCard = async () => {
-    const text = `${activeShloka.devanagariLine}\n${activeShloka.sanskritLine}\n"${activeShloka.meaning}" — ${activeShloka.source}\nvia Forgotten India`;
+    const text =
+      spotlightMode === 'dyk' && activeDyk
+        ? `${activeDyk.title}\n${activeDyk.fact}\n${activeDyk.detail} — ${activeDyk.source}\nvia Forgotten India`
+        : `${activeShloka.devanagariLine}\n${activeShloka.sanskritLine}\n"${activeShloka.meaning}" — ${activeShloka.source}\nvia Forgotten India`;
     try {
       await navigator.clipboard.writeText(text);
       setCopied(true);
@@ -280,15 +290,65 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectTraditio
                     {t.home.didYouKnow} • {activeShloka.dateLabel}
                   </span>
 
-                  <div style={{ display: 'flex', gap: 6 }}>
+                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, alignItems: 'center' }}>
+                    {dykList.length > 0 && (
+                      <div
+                        style={{
+                          display: 'inline-flex',
+                          borderRadius: 999,
+                          padding: 2,
+                          background: 'rgba(250,247,242,0.08)',
+                          border: '1px solid rgba(184,137,59,0.45)',
+                        }}
+                      >
+                        <button
+                          type="button"
+                          onClick={() => setSpotlightMode('shloka')}
+                          style={{
+                            border: 'none',
+                            borderRadius: 999,
+                            padding: '4px 10px',
+                            fontSize: '0.73rem',
+                            fontWeight: 600,
+                            cursor: 'pointer',
+                            background:
+                              spotlightMode === 'shloka' ? 'rgba(250,247,242,0.94)' : 'transparent',
+                            color: spotlightMode === 'shloka' ? '#4A1D3F' : 'rgba(250,247,242,0.88)',
+                          }}
+                        >
+                          {lang === 'hi' ? 'श्लोक' : 'Shloka'}
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setSpotlightMode('dyk')}
+                          style={{
+                            border: 'none',
+                            borderRadius: 999,
+                            padding: '4px 10px',
+                            fontSize: '0.73rem',
+                            fontWeight: 600,
+                            cursor: 'pointer',
+                            background:
+                              spotlightMode === 'dyk' ? 'rgba(250,247,242,0.94)' : 'transparent',
+                            color: spotlightMode === 'dyk' ? '#4A1D3F' : 'rgba(250,247,242,0.88)',
+                          }}
+                        >
+                          {lang === 'hi'
+                            ? `तथ्य (${dykList.length})`
+                            : `Facts (${dykList.length})`}
+                        </button>
+                      </div>
+                    )}
                     <button
                       type="button"
-                      aria-label="Previous shloka"
-                      onClick={() =>
-                        setShlokaIndex(
-                          (i) => (i - 1 + shlokaList.length) % shlokaList.length
-                        )
-                      }
+                      aria-label={spotlightMode === 'dyk' ? 'Previous fact' : 'Previous shloka'}
+                      onClick={() => {
+                        if (spotlightMode === 'dyk' && dykList.length > 0) {
+                          setDykIndex((i) => (i - 1 + dykList.length) % dykList.length);
+                        } else {
+                          setShlokaIndex((i) => (i - 1 + shlokaList.length) % shlokaList.length);
+                        }
+                      }}
                       style={{
                         background: 'rgba(250,247,242,0.1)',
                         border: '1px solid rgba(184,137,59,0.45)',
@@ -306,8 +366,14 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectTraditio
                     </button>
                     <button
                       type="button"
-                      aria-label="Next shloka"
-                      onClick={() => setShlokaIndex((i) => (i + 1) % shlokaList.length)}
+                      aria-label={spotlightMode === 'dyk' ? 'Next fact' : 'Next shloka'}
+                      onClick={() => {
+                        if (spotlightMode === 'dyk' && dykList.length > 0) {
+                          setDykIndex((i) => (i + 1) % dykList.length);
+                        } else {
+                          setShlokaIndex((i) => (i + 1) % shlokaList.length);
+                        }
+                      }}
                       style={{
                         background: 'rgba(250,247,242,0.1)',
                         border: '1px solid rgba(184,137,59,0.45)',
@@ -326,29 +392,89 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectTraditio
                   </div>
                 </div>
 
-                {/* Big 40px+ Devanagari Visual Anchor with Manuscript Margin Rule */}
-                <div className="verse-margin-rule">
-                  <div className="shloka-devanagari-hero" style={{ margin: '0 0 6px' }}>
-                    {shlokaDevanagariDisplay}
+                {spotlightMode === 'dyk' && activeDyk ? (
+                  <div style={{ marginTop: 14 }}>
+                    <div
+                      style={{
+                        display: 'flex',
+                        flexWrap: 'wrap',
+                        gap: 8,
+                        marginBottom: 10,
+                        fontSize: '0.78rem',
+                        color: '#E8CFA0',
+                        fontWeight: 600,
+                      }}
+                    >
+                      <span>{activeDyk.category}</span>
+                      <span>•</span>
+                      <span>{activeDyk.region}</span>
+                      <span>•</span>
+                      <span>
+                        {safeDykIdx + 1} / {dykList.length}
+                      </span>
+                    </div>
+                    <h2
+                      className="section-heading"
+                      style={{
+                        color: '#FFFFFF',
+                        fontSize: 'clamp(1.4rem, 2.2vw, 1.8rem)',
+                        margin: '0 0 10px',
+                        lineHeight: 1.25,
+                      }}
+                    >
+                      {activeDyk.title}
+                    </h2>
+                    <p
+                      style={{
+                        margin: '0 0 10px',
+                        fontWeight: 600,
+                        fontSize: '1.03rem',
+                        color: '#FFFFFF',
+                        lineHeight: 1.5,
+                      }}
+                    >
+                      {activeDyk.fact}
+                    </p>
+                    {activeDyk.detail && (
+                      <p
+                        style={{
+                          margin: 0,
+                          fontSize: '0.89rem',
+                          color: 'rgba(250,247,242,0.84)',
+                          lineHeight: 1.55,
+                        }}
+                      >
+                        {activeDyk.detail}
+                      </p>
+                    )}
                   </div>
-                  <div className="shloka-sanskrit" style={{ margin: 0 }}>
-                    {activeShloka.sanskritLine}
-                  </div>
-                </div>
+                ) : (
+                  <>
+                    {/* Big 40px+ Devanagari Visual Anchor with Manuscript Margin Rule */}
+                    <div className="verse-margin-rule">
+                      <div className="shloka-devanagari-hero" style={{ margin: '0 0 6px' }}>
+                        {shlokaDevanagariDisplay}
+                      </div>
+                      <div className="shloka-sanskrit" style={{ margin: 0 }}>
+                        {activeShloka.sanskritLine}
+                      </div>
+                    </div>
 
-                <p style={{ margin: '0 0 6px', fontWeight: 600, fontSize: '1.04rem', color: '#FFFFFF' }}>
-                  “{activeShloka.meaning}”
-                </p>
-                <p
-                  style={{
-                    margin: 0,
-                    fontSize: '0.88rem',
-                    color: 'rgba(250,247,242,0.82)',
-                    lineHeight: 1.5,
-                  }}
-                >
-                  {activeShloka.didYouKnow} {activeShloka.context}
-                </p>
+                    <p style={{ margin: '0 0 6px', fontWeight: 600, fontSize: '1.04rem', color: '#FFFFFF' }}>
+                      “{activeShloka.meaning}”
+                    </p>
+                    <p
+                      style={{
+                        margin: 0,
+                        fontSize: '0.88rem',
+                        color: 'rgba(250,247,242,0.82)',
+                        lineHeight: 1.5,
+                      }}
+                    >
+                      {activeShloka.didYouKnow} {activeShloka.context}
+                    </p>
+                  </>
+                )}
               </div>
 
               <div
@@ -363,7 +489,8 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectTraditio
                 }}
               >
                 <span style={{ fontSize: '0.84rem', color: '#E8CFA0', fontWeight: 600 }}>
-                  {t.home.sourceLabel} {activeShloka.source}
+                  {t.home.sourceLabel}{' '}
+                  {spotlightMode === 'dyk' && activeDyk ? activeDyk.source : activeShloka.source}
                 </span>
                 <button
                   type="button"
@@ -588,7 +715,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectTraditio
             <button
               type="button"
               onClick={() => {
-                onSelectTradition(TRADITIONS[0].id);
+                onSelectTradition(livingTradition.id);
                 onNavigate('traditions');
               }}
               style={{

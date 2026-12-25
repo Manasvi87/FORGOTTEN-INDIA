@@ -1,0 +1,20 @@
+# Teej
+Category: common_festivals
+Region: All India
+Also known as: Hariyali Teej, Kajari Teej, Hartalika Teej, Teeyan, Bari Teej
+Last updated: December 2026
+
+## Overview
+Teej is a vibrant cluster of monsoon festivals celebrated primarily by women across northern, central, and western India during the lunar months of *Shravana* and *Bhadrapada* (July–September). Named after *Tritiya* (the third lunar day), Teej encompasses three distinct sequential observances—*Hariyali Teej* (*Shravana Shukla Tritiya*), *Kajari Teej* (*Bhadrapada Krishna Tritiya*), and *Hartalika Teej* (*Bhadrapada Shukla Tritiya*). Dedicated to Goddess Parvati, Lord Shiva, and the rejuvenating arrival of monsoon rains, the festival celebrates marital harmony, sisterhood, agrarian fertility, and the lush greenery of the season.
+
+## Origins and Legends
+The spiritual core of Teej lies in Shaiva and Puranic narratives honoring Goddess Parvati's steadfast penance to win Lord Shiva as her husband. According to tradition, Parvati endured 108 rebirths and years of forest austerity before Shiva accepted her devotion on *Hariyali Teej*, making the day an emblem of unwavering commitment. *Hartalika Teej* takes its name from *harat* (abduction) and *alika* (female friend): when Parvati's father, King Himavan, arranged her marriage to Lord Vishnu against her wishes, her loyal companions spirited her away into a dense forest. There, Parvati sculpted a *Shivalinga* from river sand and clay, fasting without food or water until Shiva appeared and agreed to wed her. *Kajari Teej* weaves similar themes of monsoon longing with folk reverence for *Neem Mata*, celebrating resilience and household abundance.
+
+## Rituals and Traditions
+Across Teej celebrations, women dress in vibrant green, red, or saffron attire, wear green glass bangles, apply intricate *mehendi* (henna), and offer *Solah Shringar* (sixteen items of bridal adornment) to Goddess Parvati. Flower-decorated swings (*jhula* or *pingla*) are hung from neem, mango, or banyan branches, where women gather to swing and sing traditional *sawani* and *kajri* monsoon songs. Married daughters frequently return to their parental homes (*pehar* or *maika*) and receive *Sindhara* (*Sinjaare*)—auspicious gift baskets containing sarees, bangles, henna, and seasonal sweets, most famously honeycomb-textured *ghevar* topped with *malai* or *rabri*, alongside *malpua*, *kheer*, and *sattu*. On *Hartalika Teej*, observant women craft clay idols of Shiva and Parvati beneath a floral *phulera* canopy and undertake a rigorous *nirjala vrat* (waterless fast) accompanied by an all-night *jagran* vigil before breaking the fast at dawn. In contemporary urban households and online community forums, celebrations reflect both warm nostalgia for *pehar* reunions and *ghevar* hunts, as well as generational discussions where working women adapt strict waterless fasts into lighter fruit-based *falahar* observances.
+
+## Regional Variations Across India
+Regional customs shape how each Teej unfolds across the subcontinent. In Rajasthan, *Hariyali Teej* reaches royal scale in Jaipur with a centuries-old procession of *Teej Mata* emerging from the City Palace amid caparisoned elephants, folk dancers, and crowds draped in tie-dyed *leheriya* sarees, while Bundi hosts grand fairs for *Kajari* (*Bari*) *Teej*. Across Haryana and Punjab, women celebrate *Teeyan* with *giddha* folk dances, *kheer-puda* feasts, and lively gatherings in village courtyards. In Uttar Pradesh, Bihar, Jharkhand, and Madhya Pradesh, *Kajari Teej* centers on worshipping a neem branch as *Neem Mata* and breaking the fast after moonrise with sweetened *sattu* (roasted gram flour), while *Hartalika Teej* draws huge neighborhood night vigils and offerings of *gujiya* and *thekua*. Beyond India's borders, Nepali Hindu women also observe *Hartalika Teej* with red attire and joyous temple dancing at Kathmandu's Pashupatinath shrine.
+
+## Related Pages
+See also: Karva Chauth, Vat Savitri, Nag Panchami, Raksha Bandhan

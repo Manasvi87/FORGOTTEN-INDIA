@@ -1,0 +1,26 @@
+# Traditional Clothing of Jammu and Kashmir
+Category: clothing
+Region: Jammu and Kashmir
+Also known as: Kashmiri Pheran, Dogri Pehnawa, Koshur Libas
+Last updated: December 2026
+
+## Overview
+The traditional clothing of Jammu and Kashmir reflects two distinct cultural worlds: the snow-bound Kashmir Valley and the subtropical Shivalik foothills of Jammu. Shaped by Silk Road exchange, Persian court styles, and Dogra heritage, the region pairs heavy winter garments with world-renowned handwoven textiles and Geographical Indication (GI)-tagged crafts.
+
+## Women's Traditional Attire
+In the Kashmir Valley, the centerpiece of women's dress is the *pheran*—a loose, long-sleeved woollen or tweed gown falling below the knees, traditionally worn over a lighter inner garment called a *poots* for extra insulation. Women's *pherans* are distinguished by vibrant colors and intricate *aari* (hook) or *sozni* (needle) embroidery framing the collar, cuffs, and hem, worn with a *salwar* and a *kangri* (earthenware firepot in a woven wicker basket) tucked beneath the folds in winter. Headgear traditionally signaled community identity: Kashmiri Pandit women wore the *taranga*, a bright cloth headdress tapering down the back beneath a cap, while Kashmiri Muslim women pinned the red padded *kasaba* with silver ornaments, and unmarried girls wore ornate skullcaps. In the Jammu division, Dogra women traditionally wore a straight-cut *kurta* paired with the *Dogri suthan*—trousers cut generously around the hips that gather into tight, horizontal folds from knee to ankle—completed by an embellished *dupatta* or *chunni*.
+
+## Men's Traditional Attire
+Kashmiri men also rely on the *pheran* during winter, typically tailored in muted earth tones, charcoal, or tweed with minimal border trim, worn over a *kurta-pajama* or *salwar* and paired with a warm woollen skullcap (*karakul* or *kasaba*-style cap in formal settings) or a traditional turban (*dastar*) among religious scholars and elders. In Jammu, Dogra menswear shares kinship with Kangra and Punjab hill traditions: a tailored *kurta* or formal *achkan* layered with a waistcoat (*baskat*), worn alongside *churidar* pajamas or *ghuttana* trousers (roomy at the thigh and pleated snugly at the ankle). The crisp *Dogra safa* or *pagri*, sometimes crowned with a jewelled *kalgi* plume at weddings, remains a prized emblem of martial honor.
+
+## Headgear, Jewellery, and Handloom Textiles
+Traditional ornaments highlight distinct regional aesthetics. Married Kashmiri Pandit women wear the *dejhor*—twin geometric gold pendants suspended from the upper ear cartilage on golden chains or red threads, complemented by *athoor* and *aripota* drops—while Dogra brides adorn themselves with gold *jhumkas*, *choker* necklaces, and *maang tikkas*. Jammu and Kashmir's textile legacy is anchored by world-famous GI-tagged crafts: *Kashmir Pashmina* (registered 2008), hand-spun and hand-woven from ultra-fine *Capra hircus* under-fleece; *Kashmir Sozni* embroidery (2008), renowned for microscopic silk-thread paisleys and *jaal* patterns; the *Kani Shawl* (2008), woven without a shuttle using small wooden spools (*kanis*) to interlock tapestry-like motifs; and *Basohli Pashmina* (2023) from Kathua in Jammu. Shimmering metallic *tilla* couching further enriches bridal *pherans* and shawls.
+
+## Wedding and Bridal Attire
+Jammu and Kashmiri brides reflect distinct valley and plains traditions: Kashmiri Pandit and Muslim brides wear velvet, silk, or raffia wedding *pherans* worked with metallic *tilla* and *kalabattu* embroidery, while Dogra brides wear straight *kurtas* with pleated *Dogri suthans* or embroidered *lehengas*. Jammu and Kashmiri brides wear heirloom gold jewellery, notably the sacred *dejhor* ear pendants on red threads or gold chains alongside *athoor* drops, *jhumkas*, and *choker* necklaces. Jammu and Kashmiri brides distinguish bridal headgear by community: Pandit brides wear a *kalpush* cap beneath a long white starched *taranga* veil, Muslim brides pin a *kasaba* or *tilla*-bordered veil, and Dogra brides drape a *gota*-edged *dupatta* over a *maang tikka*. Jammu and Kashmiri brides often layer handwoven *pashmina* or *kani* shawls in winter. Jammu and Kashmiri brides are accompanied by grooms in formal *pherans*, *pathani* suits, or Dogra *achkans* with *ghuttana* trousers, crowned with a *karakuli* cap or a *kalgi*-plumed *safa* turban.
+
+## Contemporary Usage
+Across Srinagar, Anantnag, and rural Kashmir, the *pheran* remains indispensable every winter, evolving into tailored street-wear worn over jeans, boots, and sweaters by college students and office-goers—despite occasional debates over formal dress codes. Meanwhile, authentic hand-spun *pashmina* and *kani* weaves face stiff competition from power-loom imitations, prompting strict GI QR-code certification. In Jammu, *Dogri suthans* and *safas* appear proudly at weddings, Lohri celebrations, and Dogri cultural festivals.
+
+## Related Pages
+See also: Festivals of Jammu and Kashmir, Food of Jammu and Kashmir, Rituals of Jammu and Kashmir, Traditional Clothing of Ladakh, Traditional Clothing of Himachal Pradesh

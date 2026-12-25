@@ -1,0 +1,22 @@
+# Food of Tamil Nadu
+Category: food
+Region: Tamil Nadu
+Also known as: Tamil Unavu, Ilai Sappadu, Chettinad Cuisine, Kongunadu Food, Nanjil Nadu Meals
+
+## Overview
+From the fertile Cauvery river delta of Thanjavur to the dry inland plains of Kongunadu, the fiery kitchens of Chettinad, and the lush coastal tip of Nanjil Nadu, Tamil Nadu's cuisine draws on Sangam-era principles that balance six tastes (*arusuvai*)—sweet, sour, salty, bitter, pungent, and astringent. Parboiled and raw rice, millets (*thinai*, *kambu*, and *ragi*), lentils, tamarind, sesame oil (*nallennai*), coconut, curry leaves, and black pepper anchor a culinary landscape spanning austere temple vegetarianism and richly spiced regional meat curries.
+
+## Staple Everyday Meals
+Traditional Tamil lunch is celebrated as *ilai sappadu*, served on a fresh green banana leaf (*vazhai ilai*) whose warmth releases subtle herbal aromas. Steamed rice is eaten in a digestive sequence: first with tangy, spice-rich *kuzhambu* (such as *sambar*, sun-dried berry *vatha kuzhambu*, or garlic-heavy *poondu kuzhambu*), paired with coconut-tempered dry vegetables (*poriyal*) and mild lentil-vegetable *kootu*; next with peppery, tamarind-and-cumin *rasam*; and finally with cooling curd rice (*thayir sadam*) and pickle. Breakfast centers on fermented rice-and-black-gram *idli*, crisp *dosa*, and ghee-laced *ven pongal*. Across rural Tamil Nadu, morning sustenance also preserves *pazhaya sadam* (*neeragaram*)—cooked rice soaked and fermented overnight in clay pots of water, whisked with buttermilk and eaten cold with raw shallots, green chillies, and mango pickle as a prized probiotic cooler.
+
+## Signature Dishes and Regional Specialties
+Venturing beyond commercial *idli* and *Chicken Chettinad* reveals deeply distinct micro-cuisines. Chettinad (Sivagangai and Pudukottai) builds complex, sun-dried spice blends featuring *kalpasi* (black stone flower) alongside unique home staples such as sweet, spongy *vellai paniyaram*, dramatic deep-purple *kavuni arisi payasam* cooked from sticky black rice and jaggery, and tangy *mandi*—a comfort stew simmered in saved rice-washing water (*mandineer*) with drumsticks and small onions. Arid Kongunadu (Coimbatore, Erode, Salem) substitutes wet coconut pastes for dry coconut, sesame, and groundnuts in one-pot *arisi paruppu sadam* (rice and toor dal cooked with shallots and cumin), raw unboiled *pacha puli rasam*, wooden-pressed *sandhavai* rice noodles, and strengthening black-urad *ulundu kali*. Coastal Nanjil Nadu (Kanyakumari) cooks in coconut oil for prized paddy-field loach *ayira meen kuzhambu*, crisp-edged lentil *thavala adai*, and peppery *nandu rasam* (crab soup), while Thanjavur preserves aromatic *kalyana sambar* and camphor-scented Thiruvaiyaru *Ashoka halwa*.
+
+## Festive and Ritual Foods
+Seasonal festivals revolve around gratitude and sacred offerings. During the four-day *Pongal* harvest festival, families boil freshly harvested rice, moong dal, jaggery, and ghee outdoors in decorated earthenware pots until the milk brims over, creating rich *sakkarai pongal* alongside savory *ven pongal*. *Deepavali* and *Karthigai Deepam* feature Chola-era *adhirasam*—aged rice-flour and dark jaggery discs fried crisp outside and chewy inside—alongside spiral *murukku* and savory snacks. *Vinayaka Chaturthi* brings steamed rice-flour *kozhukattai* dumplings filled with grated coconut and jaggery, as well as milk-simmered *paal kozhukattai*.
+
+## Cooking Techniques and Beverages
+Traditional Tamil kitchens depend on seasoned clay *man paanai* and *chatti* pots for even, slow heat, soapstone *kalchatti* vessels for tamarind gravies, heavy wooden *sandhavai* noodle presses, and summer sun-drying of spiced vegetables (*vathal*) and lentil crisps (*vadagam*). Beverages are equally iconic: Kumbakonam *degree* filter coffee brewed in a two-tier brass or steel filter and frothed between *dabarah* and tumbler; *Sri Rama Navami* *panagam* spiced with dry ginger (*sukku*), cardamom, and edible camphor; Madurai's chilled *jigarthanda* layered with reduced milk, almond gum (*badam pisin*), and *nannari* sarsaparilla syrup; and warm evening *paruthi paal*, a nourishing drink extracted from cottonseeds, palm jaggery, and dry ginger.
+
+## Related Pages
+See also: Traditional Clothing of Tamil Nadu, Festivals of Tamil Nadu, Rituals of Tamil Nadu, Food of Kerala, Makar Sankranti

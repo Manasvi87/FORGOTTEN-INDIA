@@ -6,7 +6,10 @@ from django.forms.models import BaseInlineFormSet
 from .models import (
     Claim,
     ClaimSource,
+    DidYouKnowFact,
     GuideEndpointConfig,
+    KnowledgeChunk,
+    RegionalTradition,
     ShlokaOfDay,
     Source,
     TextCollection,
@@ -212,3 +215,24 @@ class ClaimSourceAdmin(admin.ModelAdmin):
 class GuideEndpointConfigAdmin(admin.ModelAdmin):
     list_display = ("name", "api_url", "is_active", "updated_at")
     list_filter = ("is_active",)
+
+
+@admin.register(RegionalTradition)
+class RegionalTraditionAdmin(admin.ModelAdmin):
+    list_display = ("title", "domain", "region", "source_file")
+    list_filter = ("domain", "region")
+    search_fields = ("title", "title_hi", "region", "also_known", "overview")
+
+
+@admin.register(DidYouKnowFact)
+class DidYouKnowFactAdmin(admin.ModelAdmin):
+    list_display = ("title", "category", "region", "source_label", "order")
+    list_filter = ("category", "region")
+    search_fields = ("title", "title_hi", "fact", "fact_hi", "source_label")
+
+
+@admin.register(KnowledgeChunk)
+class KnowledgeChunkAdmin(admin.ModelAdmin):
+    list_display = ("title", "scope", "domain", "region", "section_heading")
+    list_filter = ("scope", "domain")
+    search_fields = ("title", "region", "section_heading", "content")

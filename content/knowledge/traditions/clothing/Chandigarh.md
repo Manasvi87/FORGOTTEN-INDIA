@@ -1,0 +1,26 @@
+# Traditional Clothing of Chandigarh
+Category: clothing
+Region: Chandigarh
+Also known as: Punjabi Salwar Kameez, Patiala Suit, Daman-Kurti, Kurta-Pajama, Tehmat
+Last updated: December 2026
+
+## Overview
+Set against the Shivalik foothills with hot summers and crisp winters, Chandigarh has a sartorial identity shaped by its unique position as a planned modernist city serving as the shared capital of Punjab and Haryana. While its grid-planned sectors and university campuses reflect contemporary cosmopolitan style, the Union Territory's traditional wardrobe draws deeply from both Punjabi and Haryanvi rural heritage, visible in historic settlements such as Mani Majra and Burail as well as across festive gatherings. Bright colors, breathable hand-spun cottons, generous silhouettes built for agricultural labor and folk dance, and exuberant embroidery define the city's inherited dress traditions.
+
+## Women's Traditional Attire
+For women in Chandigarh, the quintessential traditional ensemble is the three-piece *salwar kameez*, colloquially called the Punjabi suit, consisting of a knee-length tunic (*kameez*), loose pleated trousers (*salwar*), and a long scarf (*dupatta*) draped across the chest or over the head. The *Patiala salwar*, originating in nearby Patiala, remains especially popular for its dramatic, cascading concertina pleats that require nearly double the yardage of an ordinary salwar and allow effortless movement during *Giddha* performances. Reflecting Chandigarh's Haryanvi heritage, older and folk-costume traditions also feature the *daman* (a heavily flared, ankle-length pleated skirt often trimmed with a contrasting border called *ghiran*), paired with a long-sleeved fitted *kurti* and a bright *chundar* or *odhni* tucked into the waistband.
+
+## Men's Traditional Attire
+Traditional menswear balances cool summer comfort with stately ceremonial flair. Everyday heritage attire centers on a loose cotton *kurta* paired with straight *pajama* trousers, *churidar*, or a crisp white *dhoti*. In older rural pockets and folk contexts, men wear the *tehmat* (in the Punjabi tradition) or *chaadra* (in the Haryanvi tradition)—an unstitched single-piece cloth wrapped neatly around the waist and legs—often accompanied by an embroidered waistcoat (*sadri* or *bandi*) and a shoulder cloth (*chaddar*) during winter. During weddings, Bhangra performances, and Gurpurab celebrations, silk or textured cotton kurtas and tailored *achkans* or *sherwanis* are preferred.
+
+## Headgear, Jewellery, and Textiles
+No traditional ensemble in the region is complete without its signature craft accessories and headgear. Men's turbans—called *pagri* or *pagg* in Punjabi and *khandwa* in Haryanvi—symbolize dignity, honor, and community identity, tied in distinct regional styles from neat peaked Sikh turbans to voluminous rural wraps. The region's crowning textile craft is *Phulkari* ("flower work"), protected under a shared Geographical Indication (GI) registration for Punjab, Haryana, and Rajasthan; traditionally worked from the reverse side using untwisted floss silk (*pat*) on coarse hand-spun *khaddar*, its dense bridal form is known as *bagh* ("garden"). Women braid colorful tasseled *parandas* into their hair and wear gold *tikka*, *jhumkas*, and glass or *chooda* bangles, while both men and women wear handcrafted leather *Punjabi juttis* embroidered with *tilla* metallic thread.
+
+## Wedding and Bridal Attire
+Chandigarh brides traditionally step into marriage ceremonies wearing richly embroidered crimson, maroon, or rose-pink Punjabi *salwar kameez* suits or *lehengas* embellished with *zardozi* and *gota-patti* work, draped beneath a dense silk *phulkari bagh* shawl. Chandigarh brides adorn their wrists with iconic red-and-ivory *chooda* bangles ceremoniously presented by their maternal uncles alongside dangling gold or pearl *kaleere* ornaments. Chandigarh brides complement their wedding ensembles with heirloom gold *nath* nose rings, cascading *jhumkas*, and layered necklaces matched by handcrafted *tilla*-embroidered *juttis*. Chandigarh brides draw a sheer embroidered *dupatta* or *bagh* veil over braided hair woven with colorful *paranda* tassels and anchored at the parting by a gold *maang tikka* or *passa*. Chandigarh brides are accompanied by grooms dressed in tailored silk or brocade *sherwanis* with *churidar* trousers, embroidered *juttis*, a neatly tied *pagri* or *safa* turban pinned with a jeweled *kalgi*, and a floral or beaded *sehra* veil.
+
+## Contemporary Usage
+In everyday Chandigarh, from corporate offices in Sector 17 to Panjab University and PEC campuses, Western casuals and smart Indo-Western fusion—such as short *kurtis* over denim or *phulkari* stoles layered over monochrome outfits—dominate daily life. Historic bazaars in Mani Majra and Sector 22 remain lively hubs where residents commission custom-tailored *Patiala* suits and source *juttis* and bridal *phulkari* dupattas. During Lohri, Baisakhi, Teej, and weddings, handloom *khaddar*, pure silk *salwar* sets, and vibrant *pagris* return enthusiastically to the forefront, keeping regional tailoring and craft traditions vibrant within a modern urban landscape.
+
+## Related Pages
+See also: Traditional Clothing of Punjab, Traditional Clothing of Haryana, Food of Chandigarh, Rituals of Chandigarh, Lohri

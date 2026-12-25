@@ -1,0 +1,26 @@
+# Traditional Clothing of Goa
+Category: clothing
+Region: Goa
+Also known as: Kunbi Saree, Pano Bhaju, Kashti, Nauvari, Chudo
+Last updated: December 2026
+
+## Overview
+Stretching along the Konkan coast between the Western Ghats and the Arabian Sea, Goa's traditional clothing reflects centuries of layered history—from pre-colonial agrarian and forest tribes to Konkani Hindu customs and over four centuries of Indo-Portuguese exchange. Designed for tropical monsoon humidity and coastal living, Goan attire ranges from hardy, ankle-baring handloom cottons woven for paddy cultivation to lace-trimmed ceremonial silks immortalized in *Mando* dance halls. Much of this nearly forgotten sartorial archive was documented and revived in recent decades by late Goan designer Wendell Rodricks through his *Moda Goa* research.
+
+## Women's Traditional Attire
+Goa's most iconic indigenous garment is the *Kunbi saree*, historically worn by women of the Kunbi and Gawda tribal communities. Woven from breathable cotton in bold red-and-white or maroon-and-black checks and stripes using natural dyes, the *Kunbi saree* is deliberately shorter than a standard six-yard drape—ending above the ankles so wearers could wade cleanly through flooded rice fields. Traditionally worn without a blouse or petticoat, it is secured with a signature knot over the shoulder known as the *dentli*, leaving one shoulder and the calves free. Among Goan Hindu communities, festive and bridal attire centers on the nine-yard *Nauvari* saree (often draped in the trouser-like *sakachcha* style shared with neighboring Maharashtra) in auspicious silk or cotton, accompanied by fragrant *mogra* jasmine *gajras* wound around the hair bun (*ambada*). In contrast, Goan Catholic women developed the *Pano Bhaju*, an Indo-Portuguese ceremonial costume combining a wrapped lower sarong (*pano*) with a loose, lace-trimmed, gold-embroidered blouse (*bhaju*) and a fine shoulder stole (*tuvalo*), alongside pioneering India's tradition of white lace bridal gowns.
+
+## Men's Traditional Attire
+Traditional Goan menswear historically prioritized ventilation and ease during fishing, toddy-tapping, and hill farming. Men of the indigenous Kunbi, Gawda, Velip, and Dhangar communities wore the *kashti* (or *kashti kapor*), a minimal cotton loincloth wrapped around the waist and tucked between the legs, paired with a shoulder cloth or bare chest in the coastal heat. In Hindu ceremonial contexts, men wear a crisp white cotton *dhoti* (often bordered in gold or red) with a *kurta* or *sadra* and a folded shoulder shawl (*uparna*), while Goan Catholic men historically adopted tailored Portuguese-influenced linen suits, waistcoats, and felt hats for church services and *Mando* performances.
+
+## Headgear, Jewellery, and Textiles
+Goan heritage jewellery draws deeply from coastal flora, marine life, and Konkani craftsmanship, bridging Hindu and Catholic traditions in remarkable ways. Foremost is the *chudo*—sets of auspicious green glass and gold bangles worn by brides across Hindu and many Catholic communities alike. Traditional gold ornaments include the *galsiri* (or *kasithaali*) necklace of gold coins and coral beads, pearl-studded *pake* ear cuffs, fish-pendant *gizbizle* necklaces, crescent *nath* nose rings, floral *surngavalsar* hair ornaments, and intricately filigreed gold rosaries. On the handloom front, the *Kunbi saree* earned Geographical Indication (GI) recognition, spurring renewed weaving of authentic checkered cottons in natural madder and iron-black dyes.
+
+## Wedding and Bridal Attire
+Goan brides in Hindu Konkani weddings drape rich nine-yard *Nauvari* or six-yard *Kanjeevaram* and *Banarasi* silk sarees in auspicious red, green, or gold, sometimes donning checkered *Kunbi* sarees for pre-wedding rites. Goan brides in Catholic communities walk down the aisle in classic white or ivory lace wedding gowns inspired by Indo-Portuguese heritage, later changing into the traditional red silk *Saddo* saree gifted by the groom's family to symbolize prosperity. Goan brides wear signature heirloom ornaments including auspicious red-and-green *chuddo* glass bangles, the coral-and-gold *kasithaali* necklace, *galsiri* coin strands, pearl-studded *pake* ear cuffs, and crescent *nathani* nose rings. Goan brides frame their foreheads with pearl-and-flower *mundavlya* strings and *mogra* jasmine *gajras* during Hindu ceremonies, or wear sheer lace veils, floral tiaras, and pearls for Catholic nuptials. Goan brides are accompanied by grooms dressed in silk *dhotis* and *kurtas* or structured *bandhgala* jackets with *mundavlya* headbands in Hindu rituals, and sharp tailored tuxedos or formal suits in Catholic weddings.
+
+## Contemporary Usage
+Across modern Panaji, Margao, and coastal villages, everyday wear consists of light shirts, dresses, *salwar-kameez*, and casual tropical attire. Yet revived *Kunbi* sarees are eagerly sought by heritage enthusiasts for *Shigmotsav* and *Sao Joao*, while the *Pano Bhaju* and *Nauvari* remain staples of Konkani weddings, *Ganesh Chaturthi*, and cultural performances.
+
+## Related Pages
+See also: Traditional Clothing of Maharashtra, Food of Goa, Festivals of Goa, Rituals of Goa, Ganesh Chaturthi

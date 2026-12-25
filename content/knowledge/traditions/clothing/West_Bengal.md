@@ -1,0 +1,26 @@
+# Traditional Clothing of West Bengal
+Category: clothing
+Region: West Bengal
+Also known as: Bangali Pehnawa, Tant-Jamdani, Dhoti-Panjabi
+Last updated: December 2026
+
+## Overview
+Spanning the humid, riverine Gangetic delta, lush Sundarbans coast, and misty northern foothills of Darjeeling, the traditional clothing of West Bengal balances tropical breathability with centuries-old textile artistry. Long celebrated by handloom guilds across Nadia, Hooghly, Bankura, and Murshidabad, Bengali dress emphasizes crisp handspun cottons for sultry summers and luminous mulberry and Tussar silks for sacred rituals. Multiple Geographical Indication (GI)-tagged weaves continue to anchor rural *tanti* (weaver) livelihoods and cultural identity.
+
+## Women's Traditional Attire
+The saree is the centerpiece of traditional Bengali women's attire, distinctively draped in the *aatpoure* style—wrapped smoothly across the front without narrow central pleats, with the *pallu* brought over both shoulders and a bunch of household keys historically tied to its trailing corner. For daily wear in humid weather, women favor crisp, airy *tant* cotton sarees with thick woven borders from *Santipur*, *Fulia*, and *Dhaniakhali*. Festive and ritual occasions—especially *Durga Puja* and weddings—feature unbleached off-white and red-bordered *Garad* and richly zari-trimmed *Korial* mulberry silk sarees, delicate extra-weft *Jamdani* muslins rooted in historical Bengal weaving, and storytelling *Baluchari* (or gold-brocaded *Swarnachari*) silks from Bishnupur depicting episodes from the *Ramayana* and *Mahabharata*.
+
+## Men's Traditional Attire
+Traditional Bengali menswear pairs an unstitched white or cream cotton or silk *dhoti* (*dhuti*)—folded cleanly at the front into crisp, fan-like pleats called *koncha*—with a *panjabi*, the Bengali knee-length tunic equivalent of the *kurta*, often accented with subtle collar and placket embroidery. At weddings, *Poila Boishakh*, and formal cultural gatherings, men drape a long bordered silk or cotton scarf known as an *uttorio* gracefully over one shoulder. Across rural villages and riverbanks, farmers and boatmen continue to rely on the practical checked cotton *gamcha*, worn tucked around the waist or draped over the shoulder for sweat absorption and sun protection.
+
+## Headgear, Jewellery, and Handloom Textiles
+In traditional Bengali Hindu weddings, ceremonial headgear takes center stage: the groom wears a conical white *topor* and the bride wears a delicate *mukut*, both intricately crafted by *malakar* artisans from spongy wetland *sholapith*. Married women wear white conch-shell *shakha* and red coral *pola* bangles alongside an iron *noa* band as auspicious markers of marriage. Classic Bengali gold ornaments include the *tikli* forehead pendant, *kanbala* earrings, *chik* choker, layered *sitahar* necklace, broad *chur* bangles, and the ornate *ratanchur* hand harness. West Bengal holds GI tags for *Santipuri* (Nadia), *Dhaniakhali* (Hooghly), *Baluchari* (Bankura), *Tangail* (Nadia and Purba Bardhaman), *Garad* and *Korial* (Murshidabad and Birbhum, 2024), and *Nakshi Kantha* (Birbhum, 2008)—a folk embroidery tradition quilting layered old sarees with running-stitch motifs—alongside celebrated *Murshidabad* printed silks.
+
+## Wedding and Bridal Attire
+Bengali brides traditionally walk down to the wedding mandap in a luminous crimson or maroon *Benarasi* silk saree richly woven with gold or silver *zari* *kalka* and floral motifs, though some ceremonies also feature auspicious red-and-white *Garad* or *Korial* silks. Bengali brides are adorned in heavy gold jewellery—including *chik* chokers, layered *sitahar* necklaces, *kanbala* or *jhumka* earrings, *choor* and *bala* bangles, and *ratanchur* hand harnesses—alongside mandatory white conch-shell *shakha*, red coral *pola*, and iron *noa* bangles. Bengali brides accentuate their eyes and forehead with delicate white and red *chandan* (sandalwood paste) dotwork painted above the brows around a bold crimson *bindi*. Bengali brides wear a lacy, semi-circular white *mukut* handcrafted by *malakar* artisans from lightweight *sholapith* sponge-wood and accented with subtle tinsel or pearl detailing. Bengali brides are accompanied by grooms dressed in a finely pleated silk or cotton *dhuti* paired with an ivory or gold *panjabi* tunic and a draped *uttorio* or *jorha* shoulder scarf, topped with a tall conical white *sholapith* *topor*.
+
+## Contemporary Usage
+Across Kolkata, Howrah, and Siliguri, Western attire and *salwar-kameez* dominate daily corporate and campus life, yet *tant* and *Murshidabad* silk sarees remain beloved everyday choices among educators, artists, and elders. During *Durga Puja*, *Saraswati Puja*, and Bengali weddings, *Jamdanis*, *Garads*, *Kantha*-stitched *panjabis*, and *dhotis* fill streets and pandals alike, while heritage enthusiasts actively support GI-certified handlooms against power-loom counterfeits.
+
+## Related Pages
+See also: Festivals of West Bengal, Food of West Bengal, Rituals of West Bengal, Traditional Clothing of Odisha, Traditional Clothing of Assam

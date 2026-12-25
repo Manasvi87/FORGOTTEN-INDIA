@@ -1,0 +1,26 @@
+# Traditional Clothing of Punjab
+Category: clothing
+Region: Punjab
+Also known as: Punjabi Pehnawa, Phulkari-Patiala Attire, Punjabi Libas
+Last updated: December 2026
+
+## Overview
+Set across the fertile alluvial plains of the five rivers, the traditional clothing of Punjab radiates energy, warmth, and agrarian abundance. Seasonal shifts from blazing summers to crisp, foggy winters shaped breathable cotton garments complemented by densely embroidered wool and *khaddar* wraps. Deeply intertwined with Sikh spiritual identity, folk dances like *Bhangra* and *Giddha*, and generations of women's domestic needlework, Punjabi attire remains one of South Asia's most recognizable and widely adapted dress traditions.
+
+## Women's Traditional Attire
+The defining ensemble of Punjabi women is the *salwar-kameez* paired with a flowing *dupatta*. The *kameez* is a tailored tunic ranging from knee-length to shorter cuts, while the *salwar* is a loose, gathered trouser narrowing at the ankle. Its most celebrated regional variant, the *Patiala salwar*, originated in the royal court of Patiala and uses yards of pleated cloth to create a billowy drape ideal for vigorous *Giddha* dancing. Older rural ensembles also included the *ghagra* worn with a short *kurti*, and festive occasions showcase vibrant *parandis* (colorful silk-tasseled braids woven into long hair). Across generations, women elevated their *dupattas* and shawls through *Phulkari* ("flower work")—floss-silk (*pat*) darning embroidery worked from the reverse side onto handspun *khaddar*—with heirloom bridal versions known as *bagh* (where embroidery completely covers the base), grandmother-stitched *chope*, and crimson *subhar* worn during the bride's *chooda* ceremony.
+
+## Men's Traditional Attire
+In rural Punjab, men's traditional everyday wear centered on the *kurta* paired with the *tehmat* or *tamba* (also called *lacha* when patterned in checks or bright stripes)—an unstitched waist-wrap resembling a folded lungi that offered maximum airflow in summer fields. Paired with a sleeveless waistcoat (*sadri* or *koti*) and a shoulder shawl (*loie* or *khes*) in winter, it formed the classic village look still celebrated on *Bhangra* stages. For formal, urban, and festive occasions, the *kurta-pajama*—often tailored in crisp cotton, linen, or silk—alongside the *achkan* or *sherwani* for grooms serves as standard dress.
+
+## Headgear, Jewellery, and Handloom Textiles
+At the heart of Punjabi menswear stands the *dastar* or *pagri* (turban), a sacred article of Sikh faith and a universal Punjabi emblem of honor, self-respect, and community responsibility. Tied layer by layer in distinct styles—from classic Patiala *shahi* folds to the towering *dumalla* of Nihang warriors—the *dastar* is complemented at weddings by a ceremonial *sehra* or *kalgi*. Traditional Punjabi jewellery includes the iconic *saggi phul* (a domed gold head ornament flanked by floral pins that anchor heavy bridal *dupattas*), fluttering leaf-shaped *pipal patti* earrings, *suggi* necklaces, *kalire* wrist hangings for brides, and the rigid *kaintha* torque necklace worn by men and folk performers. Handcrafted leather *Patiala* and *Muktsari juttis*—distinguished by upturned *nok* toes and intricate *tilla* embroidery—remain essential footwear. Officially, *Phulkari* received a Geographical Indication (GI) tag in 2010 protecting authentic craftsmanship across Punjab, Haryana, and Rajasthan.
+
+## Wedding and Bridal Attire
+Punjabi brides traditionally wear crimson, maroon, or magenta *lehenga-choli* sets or heavily embroidered *salwar-kameez* ensembles enriched with *zardozi*, *dabka*, and *gota patti* work, alongside heirloom *phulkari*, *bagh*, or crimson *subhar* shawls during the *chooda* ceremony. Punjabi brides adorn their wrists with a set of red-and-ivory *chooda* bangles gifted by the maternal uncle and dangling golden *kalire* charms, complemented by *pipal patti* earrings, *suggi* necklaces, and a *nath* nose ring. Punjabi brides crown their braided hair with the domed gold *saggi phul* and floral pins that anchor a heavy embroidered *dupatta* veil over a central *maang tikka*. Punjabi brides also weave vibrant silk-tasseled *parandis* into their braids as festive emblems of grace and good fortune. Punjabi brides are matched by grooms dressed in brocade or silk *sherwanis* over *churidars*, wearing a tied *dastar* or *pagri* embellished with a *kalgi* brooch and a floral or beaded *sehra* veil.
+
+## Contemporary Usage
+Across modern Chandigarh, Ludhiana, Amritsar, and the global Punjabi diaspora, *salwar-kameez*, *Patiala* suits, and *kurta-pajamas* remain everyday staples alongside Western clothing. Authentic antique *bagh* and *phulkari* shawls are treasured family heirlooms, and bridal enthusiasts frequently seek out vintage *saggi phul* and *pipal patti* sets to revive ancestral aesthetics—while artisans and cultural collectives actively advocate for hand-embroidered *phulkari* over machine-made imitations.
+
+## Related Pages
+See also: Festivals of Punjab, Food of Punjab, Rituals of Punjab, Traditional Clothing of Haryana, Vaisakhi
