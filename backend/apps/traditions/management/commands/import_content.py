@@ -303,6 +303,16 @@ class Command(BaseCommand):
                         merged["collection_slug"] = col_slug
                     if col_id and not col_slug:
                         merged["collection_id"] = col_id
+                    for col_key in (
+                        "collection_name_en",
+                        "collection_name_hi",
+                        "era_note_en",
+                        "era_note_hi",
+                        "description_en",
+                        "description_hi",
+                    ):
+                        if col_key not in merged and doc.get(col_key):
+                            merged[col_key] = doc[col_key]
                     yaml_verses.append((y_path, v_line, merged))
 
         if errors:
