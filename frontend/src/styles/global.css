@@ -9,6 +9,7 @@ body {
   margin: 0;
   padding: 0;
   min-height: 100%;
+  scroll-padding-top: 72px;
   background-color: var(--paper);
   color: var(--ink);
   font-family: var(--font-body);
@@ -90,7 +91,7 @@ html[lang='hi'] .site-header .nav-link {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 14px;
+  gap: 20px;
 }
 
 .brand-button {
@@ -130,7 +131,7 @@ html[lang='hi'] .site-header .nav-link {
 .primary-nav {
   display: flex;
   align-items: center;
-  gap: 18px;
+  gap: 22px;
 }
 
 .nav-link {
@@ -223,48 +224,63 @@ html[lang='hi'] .site-header .nav-link {
   cursor: pointer;
 }
 
-.site-lang-picker {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 4px 10px;
-  border-radius: var(--radius-pill);
-  border: 1px solid rgba(184, 137, 59, 0.52);
-  background: rgba(250, 247, 242, 0.1);
-  color: var(--paper);
-  flex-shrink: 0;
+/* Slim translator sub-bar right below the sticky plum header */
+.translator-subbar {
+  background-color: #F3ECE1;
+  border-bottom: 1px solid var(--line);
 }
 
-.site-lang-select {
+.translator-subbar-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 7px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.translator-subbar-note {
+  font-size: 0.8rem;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.site-lang-picker--subbar {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(184, 137, 59, 0.52);
+  background: var(--surface);
+  color: var(--ink);
+  flex-shrink: 0;
+  margin-left: auto;
+}
+
+.site-lang-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--plum);
+}
+
+.site-lang-select--subbar {
   appearance: auto;
   border: none;
   background: transparent;
-  color: var(--paper);
+  color: var(--ink);
   font-family: var(--font-body);
-  font-size: 0.79rem;
-  font-weight: 500;
-  line-height: 1.2;
-  white-space: nowrap;
-  max-width: 138px;
+  font-size: 0.81rem;
+  font-weight: 600;
+  line-height: 1.25;
   cursor: pointer;
   outline: none;
 }
 
-.site-lang-select option {
-  background-color: var(--plum);
-  color: var(--paper);
-}
-
-.site-lang-picker--mobile {
-  width: 100%;
-  padding: 8px 12px;
-  justify-content: flex-start;
-}
-
-.site-lang-picker--mobile .site-lang-select {
-  max-width: none;
-  width: 100%;
-  font-size: 0.88rem;
+.site-lang-select--subbar option {
+  background-color: var(--surface);
+  color: var(--ink);
 }
 
 /* Keep Google Translate's floating top toolbar hidden so the sticky header stays anchored */
@@ -288,13 +304,13 @@ body {
   background-color: rgba(250, 247, 242, 0.94);
   border-radius: var(--radius-pill);
   padding: 5px 12px 5px 10px;
-  width: 126px;
+  width: 148px;
   border: 1px solid rgba(184, 137, 59, 0.35);
   transition: width 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
 }
 
 .search-pill:focus-within {
-  width: 168px;
+  width: 192px;
   background-color: var(--surface);
   border-color: var(--teal);
 }
@@ -1197,12 +1213,74 @@ body {
   border-color: var(--plum);
 }
 
+.tradition-list--regional {
+  max-height: 72vh;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.traditions-region-select-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--ink);
+  flex-wrap: wrap;
+}
+
+.traditions-region-select {
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 0.86rem;
+  font-weight: 500;
+  cursor: pointer;
+  max-width: 100%;
+}
+
 /* AI Guide */
 .guide-shell {
   display: grid;
   grid-template-columns: 300px 1fr;
   gap: 20px;
   align-items: start;
+}
+
+.guide-sidebar-card {
+  padding: 20px;
+}
+
+.guide-chat-card {
+  padding: 22px 24px;
+}
+
+.guide-ask-form {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+.guide-ask-input {
+  flex: 1;
+  min-width: 0;
+  padding: 11px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  font-size: 0.94rem;
+  color: var(--ink);
+  outline: none;
+}
+
+.guide-ask-input:focus {
+  border-color: var(--teal);
+  background: var(--surface);
 }
 
 .chat-stream {
@@ -2457,26 +2535,41 @@ body {
   .auth-layout {
     grid-template-columns: 1fr;
   }
+
+  /* Put chat panel above starter questions on tablet & mobile */
+  .guide-chat-card {
+    order: 1;
+  }
+
+  .guide-sidebar-card {
+    order: 2;
+  }
 }
 
-@media (max-width: 1080px) {
-  .primary-nav {
-    gap: 12px;
+@media (max-width: 960px) {
+  /* Horizontal snap-scrolling picker keeps the selected tradition/state visible immediately on mobile */
+  .tradition-list,
+  .tradition-list--regional {
+    flex-direction: row;
+    max-height: none;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding-right: 0;
+    padding-bottom: 6px;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
   }
 
-  .header-actions .site-lang-select {
-    max-width: 106px;
-  }
-
-  .header-actions .search-pill {
-    width: 108px;
+  .tradition-item-btn {
+    flex: 0 0 auto;
+    width: 230px;
+    scroll-snap-align: start;
   }
 }
 
 @media (max-width: 880px) {
   .primary-nav,
   .header-actions .search-pill,
-  .header-actions .site-lang-picker,
   .header-actions .header-auth-group,
   .header-actions > .header-auth-btn {
     display: none;
@@ -2587,6 +2680,26 @@ body {
     gap: 10px;
   }
 
+  .translator-subbar-inner {
+    padding: 6px 12px;
+  }
+
+  .translator-subbar-note {
+    display: none;
+  }
+
+  .site-lang-picker--subbar {
+    width: 100%;
+    justify-content: space-between;
+    padding: 6px 12px;
+  }
+
+  .site-lang-select--subbar {
+    flex: 1;
+    min-width: 0;
+    font-size: 16px;
+  }
+
   .brand-button {
     gap: 8px;
     min-width: 0;
@@ -2636,16 +2749,43 @@ body {
   }
 
   .band--hero {
-    padding-top: 22px;
+    padding-top: 20px;
     padding-bottom: 28px;
   }
 
   .inner-page-shell {
-    padding-top: 20px;
+    padding-top: 18px;
     padding-bottom: 40px;
   }
 
-  .ways-grid,
+  .ways-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .way-card {
+    padding: 12px;
+    gap: 10px;
+  }
+
+  .way-card-head {
+    gap: 8px;
+  }
+
+  .way-card-head h3 {
+    font-size: 0.96rem !important;
+  }
+
+  .way-icon-wrap {
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+  }
+
+  .way-card-thumb {
+    height: 82px;
+  }
+
   .text-collection-grid {
     grid-template-columns: 1fr;
   }
@@ -2668,13 +2808,63 @@ body {
 
   .shloka-spotlight,
   .texts-shloka-card {
-    padding: 20px 16px;
+    padding: 18px 14px;
   }
 
   .texts-section-card,
   .traditions-detail-body,
-  .debate-card {
-    padding: 18px 16px;
+  .debate-card,
+  .guide-sidebar-card,
+  .guide-chat-card {
+    padding: 16px 14px;
+  }
+
+  .chat-stream {
+    max-height: 54dvh;
+    min-height: 220px;
+  }
+
+  .chat-bubble-user {
+    max-width: 90%;
+    padding: 10px 14px;
+    font-size: 0.92rem;
+  }
+
+  .chat-bubble-guide {
+    padding: 13px 14px;
+  }
+
+  .guide-ask-form {
+    gap: 8px;
+    margin-top: 12px;
+    padding-top: 12px;
+  }
+
+  /* Prevent mobile Safari input auto-zoom (requires >= 16px) */
+  .guide-ask-input,
+  .search-pill-input,
+  .debate-input,
+  .debate-textarea,
+  .traditions-region-select,
+  .auth-field input {
+    font-size: 16px;
+  }
+
+  .guide-ask-input {
+    padding: 10px 14px;
+  }
+
+  .traditions-region-select-wrap {
+    width: 100%;
+  }
+
+  .traditions-region-select {
+    width: 100%;
+  }
+
+  .filter-chip {
+    padding: 5px 11px;
+    font-size: 0.8rem;
   }
 
   .folio-corners {
@@ -2687,7 +2877,7 @@ body {
   }
 
   .shloka-devanagari-hero {
-    font-size: clamp(1.62rem, 6.2vw, 2.3rem);
+    font-size: clamp(1.56rem, 6vw, 2.2rem);
     line-height: 1.38;
   }
 
@@ -2696,7 +2886,7 @@ body {
   }
 
   .texts-verse-devanagari {
-    font-size: clamp(1.5rem, 5.8vw, 2.05rem);
+    font-size: clamp(1.48rem, 5.6vw, 2rem);
   }
 
   .claim-citation {
@@ -2811,17 +3001,17 @@ body {
 
 @media (max-width: 680px) {
   .texts-card-stage {
-    grid-template-columns: 32px minmax(0, 1fr) 32px;
-    gap: 6px;
+    grid-template-columns: 28px minmax(0, 1fr) 28px;
+    gap: 4px;
   }
 
   .texts-side-nav-btn {
-    width: 32px;
-    height: 32px;
-    top: calc(50vh - 16px);
+    width: 28px;
+    height: 28px;
+    top: calc(50vh - 14px);
   }
 
   .texts-shloka-card {
-    padding: 18px 14px;
+    padding: 16px 12px;
   }
 }

@@ -211,32 +211,16 @@ export const TraditionsPage: React.FC<TraditionsPageProps> = ({
               )}
             </div>
 
-            <label
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: 8,
-                fontSize: '0.88rem',
-                fontWeight: 600,
-                color: 'var(--ink)',
-              }}
-            >
-              <MapPin size={15} color="var(--plum)" />
-              <span>{lang === 'hi' ? 'राज्य / क्षेत्र:' : 'State / Region:'}</span>
+            <label className="traditions-region-select-wrap">
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, flexShrink: 0 }}>
+                <MapPin size={15} color="var(--plum)" />
+                <span>{lang === 'hi' ? 'राज्य / क्षेत्र:' : 'State / Region:'}</span>
+              </span>
               <select
+                className="traditions-region-select"
                 aria-label="Filter by state or region"
                 value={selectedRegion}
                 onChange={(e) => setSelectedRegion(e.target.value)}
-                style={{
-                  padding: '6px 12px',
-                  borderRadius: 999,
-                  border: '1px solid var(--line)',
-                  background: 'var(--surface)',
-                  color: 'var(--ink)',
-                  fontSize: '0.86rem',
-                  fontWeight: 500,
-                  cursor: 'pointer',
-                }}
               >
                 <option value="All">
                   {lang === 'hi' ? 'सभी राज्य और केंद्रशासित प्रदेश' : 'All Regions (36 States & UTs)'}
@@ -470,9 +454,8 @@ export const TraditionsPage: React.FC<TraditionsPageProps> = ({
       ) : (
         <div className="traditions-layout">
           <aside
-            className="tradition-list"
+            className="tradition-list tradition-list--regional"
             aria-label="Regional traditions list"
-            style={{ maxHeight: '72vh', overflowY: 'auto', paddingRight: 4 }}
           >
             {filteredRegional.length === 0 ? (
               <div className="paper-card" style={{ padding: 16 }}>

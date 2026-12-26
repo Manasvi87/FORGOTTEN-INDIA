@@ -230,7 +230,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectTraditio
                   decoding="async"
                 />
                 <span className="saffron-tag">{t.home.livePreviewTag}</span>
-                <div style={{ display: 'flex', gap: 6 }}>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
                   {heroTraditions.map((item, idx) => (
                     <button
                       key={item.id}
@@ -248,6 +248,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onSelectTraditio
                         color: idx === demoIndex ? '#4A1D3F' : '#FAF7F2',
                         fontSize: '0.73rem',
                         fontWeight: 600,
+                        whiteSpace: 'nowrap',
                         cursor: 'pointer',
                       }}
                     >

@@ -434,7 +434,7 @@ export const UI_STRINGS: Record<
       traditionLabel: 'Tradition:',
       todayLabel: 'Today:',
       citationLabel: 'Citation:',
-      inputPlaceholder: 'Ask why a ritual, symbol, or custom exists...',
+      inputPlaceholder: 'Ask why a ritual or custom exists...',
       askBtn: 'Ask',
     },
     debate: {
@@ -676,7 +676,7 @@ export const UI_STRINGS: Record<
       traditionLabel: 'परंपरा:',
       todayLabel: 'आज:',
       citationLabel: 'स्रोत:',
-      inputPlaceholder: 'पूछें कि कोई रीति, प्रतीक या परंपरा क्यों है...',
+      inputPlaceholder: 'रीति या परंपरा का कारण पूछें...',
       askBtn: 'पूछें',
     },
     debate: {

@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Globe2, RefreshCw, RotateCcw, Send, Sparkles } from 'lucide-react';
+import { RefreshCw, RotateCcw, Send, Sparkles } from 'lucide-react';
 import { GuideChatTurn, guideApi } from '../api/client';
 import { EvidenceBadge } from '../components/EvidenceBadge';
 import {
@@ -8,15 +8,21 @@ import {
   GuideLanguage,
 } from '../data/guideAndDebates';
 import { localizeGuideExchange } from '../data/translationsHi';
-import { SiteLanguage, useSiteLanguage } from '../i18n/LanguageContext';
+import { SiteLanguage, TRANSLATOR_LANGUAGES, useSiteLanguage } from '../i18n/LanguageContext';
 import { UI_STRINGS } from '../i18n/uiStrings';
 
-const LANGUAGES: GuideLanguage[] = [
-  'English',
-  'हिन्दी (Hindi)',
-  'தமிழ் (Tamil)',
-  'Français (Visitor)',
-];
+function resolveGuideLanguage(translateLang: string, siteLang: SiteLanguage): GuideLanguage {
+  if (translateLang === 'hi' || siteLang === 'hi') return 'हिन्दी (Hindi)';
+  if (translateLang === 'ta') return 'தமிழ் (Tamil)';
+  if (translateLang === 'fr') return 'Français (Visitor)';
+  return 'English';
+}
+
+function getGuideDisplayLanguageLabel(translateLang: string, siteLang: SiteLanguage): string {
+  const matched = TRANSLATOR_LANGUAGES.find((item) => item.code === translateLang);
+  if (matched) return matched.nativeLabel;
+  return siteLang === 'hi' ? 'हिन्दी (Hindi)' : 'English';
+}
 
 function findGuideAnswer(query: string, siteLang: SiteLanguage): GuideExchange {
   const q = query.toLowerCase();
@@ -91,19 +97,8 @@ function matchCuratedFallback(query: string): GuideExchange | null {
 export const AskGuidePage: React.FC = () => {
   const { lang, translateLang } = useSiteLanguage();
   const t = UI_STRINGS[lang];
-  const [visitorLanguage, setVisitorLanguage] = useState<GuideLanguage>('English');
-
-  useEffect(() => {
-    if (translateLang === 'hi') {
-      setVisitorLanguage('हिन्दी (Hindi)');
-    } else if (translateLang === 'ta') {
-      setVisitorLanguage('தமிழ் (Tamil)');
-    } else if (translateLang === 'fr') {
-      setVisitorLanguage('Français (Visitor)');
-    } else if (translateLang === 'en') {
-      setVisitorLanguage('English');
-    }
-  }, [translateLang]);
+  const visitorLanguage = resolveGuideLanguage(translateLang, lang);
+  const activeLanguageLabel = getGuideDisplayLanguageLabel(translateLang, lang);
   const [inputValue, setInputValue] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [history, setHistory] = useState<GuideThreadItem[]>([]);
@@ -214,37 +209,11 @@ export const AskGuidePage: React.FC = () => {
       </header>
 
       <div className="guide-shell">
-        {/* Left sidebar: independent visitor language + quick questions */}
-        <aside className="paper-card" style={{ padding: '20px' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 8 }}>
-            <Globe2 size={17} color="var(--plum)" />
-            <h2 style={{ margin: 0, fontSize: '1rem', color: 'var(--ink)' }}>
-              {t.guide.visitorLanguageTitle}
-            </h2>
-          </div>
-          <p className="muted-meta" style={{ marginTop: 0, marginBottom: 12 }}>
-            {t.guide.visitorLanguageSub}
-          </p>
-
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 7, marginBottom: 20 }}>
-            {LANGUAGES.map((l) => (
-              <button
-                key={l}
-                type="button"
-                className={`filter-chip ${visitorLanguage === l ? 'filter-chip--active' : ''} ${
-                  l.includes('हिन्दी') ? 'devanagari-text' : ''
-                }`}
-                style={{ textAlign: 'left', borderRadius: 10 }}
-                onClick={() => setVisitorLanguage(l)}
-              >
-                {l}
-              </button>
-            ))}
-          </div>
-
-          <h3 style={{ margin: '0 0 10px', fontSize: '0.94rem', color: 'var(--ink)' }}>
+        {/* Left sidebar: quick starter questions (stacks below chat on mobile) */}
+        <aside className="paper-card guide-sidebar-card">
+          <h2 style={{ margin: '0 0 12px', fontSize: '0.98rem', color: 'var(--ink)' }}>
             {t.guide.tryCommonTitle}
-          </h3>
+          </h2>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
             {GUIDE_KNOWLEDGE_BASE.map((raw) => {
               const item = localizeGuideExchange(raw, lang);
@@ -273,7 +242,7 @@ export const AskGuidePage: React.FC = () => {
         </aside>
 
         {/* Conversation panel */}
-        <section className="paper-card" style={{ padding: '22px 24px' }}>
+        <section className="paper-card guide-chat-card">
           <div className="chat-stream" ref={chatStreamRef}>
             {history.length === 0 && (
               <div className="chat-bubble-guide">
@@ -290,7 +259,7 @@ export const AskGuidePage: React.FC = () => {
                     className={visitorLanguage.includes('हिन्दी') ? 'devanagari-text' : ''}
                     style={{ fontWeight: 700, color: 'var(--plum)', fontSize: '0.92rem' }}
                   >
-                    {t.guide.guideLabel} • {visitorLanguage}
+                    {t.guide.guideLabel} • {activeLanguageLabel}
                   </span>
                 </div>
 
@@ -378,7 +347,7 @@ export const AskGuidePage: React.FC = () => {
                         className={visitorLanguage.includes('हिन्दी') ? 'devanagari-text' : ''}
                         style={{ fontWeight: 700, color: 'var(--plum)', fontSize: '0.9rem' }}
                       >
-                        {t.guide.guideLabel} • {visitorLanguage}
+                        {t.guide.guideLabel} • {activeLanguageLabel}
                       </span>
                     </div>
 
@@ -508,34 +477,19 @@ export const AskGuidePage: React.FC = () => {
           </div>
 
           <form
+            className="guide-ask-form"
             onSubmit={(e) => {
               e.preventDefault();
               void handleAsk(inputValue);
             }}
-            style={{
-              display: 'flex',
-              gap: 10,
-              marginTop: 16,
-              paddingTop: 14,
-              borderTop: '1px solid var(--line)',
-            }}
           >
             <input
               type="text"
+              className="guide-ask-input"
               value={inputValue}
               onChange={(e) => setInputValue(e.target.value)}
               placeholder={t.guide.inputPlaceholder}
               aria-label={t.guide.inputPlaceholder}
-              style={{
-                flex: 1,
-                padding: '11px 16px',
-                borderRadius: 999,
-                border: '1px solid var(--line)',
-                background: 'var(--paper)',
-                fontSize: '0.94rem',
-                color: 'var(--ink)',
-                outline: 'none',
-              }}
             />
             <button type="submit" className="btn-primary" disabled={isSubmitting}>
               {t.guide.askBtn} <Send size={15} />

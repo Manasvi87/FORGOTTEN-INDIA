@@ -1,8 +1,8 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { Bell, CheckCheck, Globe2, LogIn, LogOut, Menu, Search, User, X } from 'lucide-react';
+import { Bell, CheckCheck, LogIn, LogOut, Menu, Search, User, X } from 'lucide-react';
 import { UserNotificationDto, authApi } from '../api/client';
 import { useAuth } from '../i18n/AuthContext';
-import { TRANSLATOR_LANGUAGES, useSiteLanguage } from '../i18n/LanguageContext';
+import { useSiteLanguage } from '../i18n/LanguageContext';
 import { UI_STRINGS } from '../i18n/uiStrings';
 import { EclipseLanguageToggle } from './EclipseLanguageToggle';
 import { LotusLogo } from './LotusLogo';
@@ -37,7 +37,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   const [notifications, setNotifications] = useState<UserNotificationDto[]>([]);
   const [unreadCount, setUnreadCount] = useState(0);
   const notifWrapRef = useRef<HTMLDivElement | null>(null);
-  const { lang, setLang, translateLang, setTranslateLang } = useSiteLanguage();
+  const { lang, setLang } = useSiteLanguage();
   const { user, token, logout } = useAuth();
   const t = UI_STRINGS[lang];
 
@@ -139,28 +139,6 @@ export const Navbar: React.FC<NavbarProps> = ({
               onChange={(e) => onSearchChange(e.target.value)}
             />
           </form>
-
-          {/* Top-right site translator dropdown (English, curated Hindi, and regional/world languages) */}
-          <label
-            className="site-lang-picker notranslate"
-            translate="no"
-            title={lang === 'hi' ? 'वेबसाइट की भाषा चुनें' : 'Select language'}
-          >
-            <Globe2 size={14} aria-hidden="true" style={{ flexShrink: 0, color: '#E8CFA0' }} />
-            <select
-              className="site-lang-select"
-              aria-label="Select Language"
-              value={translateLang}
-              onChange={(e) => setTranslateLang(e.target.value)}
-            >
-              <option value="en">Select Language</option>
-              {TRANSLATOR_LANGUAGES.filter((opt) => opt.code !== 'en').map((opt) => (
-                <option key={opt.code} value={opt.code}>
-                  {opt.nativeLabel}
-                </option>
-              ))}
-            </select>
-          </label>
 
           {/* Top-right site language toggle (English / Hindi Eclipse switch) */}
           <EclipseLanguageToggle lang={lang} onChange={setLang} />
@@ -376,29 +354,6 @@ export const Navbar: React.FC<NavbarProps> = ({
         >
           {user ? `${user.name} (${t.nav.logout})` : t.nav.login}
         </button>
-
-        <label
-          className="site-lang-picker site-lang-picker--mobile notranslate"
-          translate="no"
-        >
-          <Globe2 size={15} aria-hidden="true" style={{ flexShrink: 0, color: '#E8CFA0' }} />
-          <select
-            className="site-lang-select"
-            aria-label="Select Language"
-            value={translateLang}
-            onChange={(e) => {
-              setTranslateLang(e.target.value);
-              setMobileOpen(false);
-            }}
-          >
-            <option value="en">Select Language (English)</option>
-            {TRANSLATOR_LANGUAGES.filter((opt) => opt.code !== 'en').map((opt) => (
-              <option key={opt.code} value={opt.code}>
-                {opt.nativeLabel}
-              </option>
-            ))}
-          </select>
-        </label>
 
         <form className="search-pill" onSubmit={handleFormSubmit} role="search">
           <Search size={15} strokeWidth={2} className="search-pill-icon" aria-hidden="true" />

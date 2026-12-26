@@ -2,6 +2,7 @@ import React, { Suspense, lazy, useState } from 'react';
 import { Footer } from './components/Footer';
 import { LoadingSplash } from './components/LoadingSplash';
 import { Navbar, PageId } from './components/Navbar';
+import { SiteLanguageBar } from './components/SiteLanguageBar';
 import { TEXT_COLLECTIONS } from './data/texts';
 import { TRADITIONS } from './data/traditions';
 import { ArchiveDataProvider } from './i18n/ArchiveDataContext';
@@ -74,6 +75,8 @@ export const App: React.FC = () => {
             onSearchChange={handleSearchChange}
             onSearchSubmit={() => setActivePage('search')}
           />
+
+          <SiteLanguageBar />
 
           <main className="main-canvas">
             {activePage === 'home' ? (
